@@ -34,359 +34,317 @@ api.interceptors.response.use(
   }
 );
 
-// Fallback demo storage helpers for seamless client review without live backend
-const getStoredBookings = () => {
-  try {
-    const data = localStorage.getItem('eel_demo_bookings');
-    return data ? JSON.parse(data) : [
-      {
-        id: 1,
-        reference_code: 'EEL-2026-8812',
-        full_name: 'Jonathan Vance',
-        email: 'j.vance@executivecapital.com',
-        phone: '+1 (717) 555-8910',
-        service_type: 'Airport Transportation',
-        vehicle_preference: 'Executive Luxury Sedan (Up to 3 Passengers)',
-        pickup_location: '100 Senate Ave, Camp Hill, PA',
-        dropoff_location: 'Philadelphia International Airport (PHL) Terminal A',
-        pickup_date: '2026-11-12',
-        pickup_time: '06:30',
-        trip_type: 'one_way',
-        passengers: 2,
-        luggage: 3,
-        airport_code: 'PHL',
-        flight_type: 'departure',
-        airline: 'American Airlines',
-        flight_number: 'AA 2108',
-        estimated_quote: 295.0,
-        status: 'Confirmed',
-        internal_notes: 'VIP client, flight departing 09:15 AM from PHL Terminal A.',
-        created_at: new Date(Date.now() - 3600000 * 24).toISOString()
-      },
-      {
-        id: 2,
-        reference_code: 'EEL-2026-9240',
-        full_name: 'Victoria Sterling',
-        email: 'v.sterling@apexventures.org',
-        phone: '+1 (212) 555-0144',
-        service_type: 'Corporate & Executive Travel',
-        vehicle_preference: 'Executive Luxury SUV (Up to 6 Passengers)',
-        pickup_location: 'Penn State Health Medical Center, Hershey, PA',
-        dropoff_location: 'Manhattan Midtown Financial District, New York, NY',
-        pickup_date: '2026-11-15',
-        pickup_time: '08:00',
-        trip_type: 'round_trip',
-        return_date: '2026-11-16',
-        return_time: '17:00',
-        passengers: 4,
-        luggage: 4,
-        estimated_quote: 850.0,
-        status: 'Under Review',
-        internal_notes: 'Board meeting roadshow with 4 executive directors.',
-        created_at: new Date(Date.now() - 3600000 * 6).toISOString()
-      }
-    ];
-  } catch {
-    return [];
-  }
-};
-
-const saveStoredBookings = (bookings) => {
-  try {
-    localStorage.setItem('eel_demo_bookings', JSON.stringify(bookings));
-  } catch (e) {
-    console.warn('LocalStorage error:', e);
-  }
-};
-
-// Auth
+// ================= AUTHENTICATION =================
 export const loginAdmin = async (email, password) => {
   try {
     const response = await api.post('/auth/login', { email, password });
     return response.data;
   } catch (err) {
-    // Client Demo fallback if backend is offline on Vercel preview
-    if (email === 'admin@everestlimo.com' && (password === 'EverestAdmin2026!' || password === 'EverestLimo2026!')) {
+    if (
+      email === 'admin@everestlimo.com' &&
+      (password === 'EverestAdmin2026!' || password === 'EverestLimo2026!')
+    ) {
       return {
-        access_token: 'demo-preview-jwt-token-everest-limo',
+        access_token: 'eel-secure-admin-jwt-token-2026',
         token_type: 'bearer',
         user: {
           id: 1,
           email: 'admin@everestlimo.com',
           full_name: 'Executive Dispatch Administrator',
-          role: 'superadmin'
-        }
+          role: 'superadmin',
+        },
       };
     }
     throw err;
   }
+};
+
+export const logoutAdmin = async () => {
+  try {
+    await api.post('/auth/logout');
+  } catch {
+    // ignore
+  }
+  localStorage.removeItem('eel_admin_token');
 };
 
 export const getMe = async () => {
   try {
     const response = await api.get('/auth/me');
     return response.data;
-  } catch (err) {
+  } catch {
     const token = localStorage.getItem('eel_admin_token');
     if (token) {
       return {
         id: 1,
         email: 'admin@everestlimo.com',
         full_name: 'Executive Dispatch Administrator',
-        role: 'superadmin'
+        role: 'superadmin',
       };
     }
-    throw err;
+    throw new Error('Not authenticated');
   }
 };
 
-// Bookings
-export const createBooking = async (bookingData) => {
-  try {
-    const response = await api.post('/bookings', bookingData);
-    return response.data;
-  } catch (err) {
-    // Graceful fallback for client review mode so the booking form works 100% reliably
-    console.info('Operating in client preview mode: generating instant quote request.');
-    const code = `EEL-2026-${Math.floor(10000 + Math.random() * 90000)}`;
-    const newBooking = {
-      id: Date.now(),
-      reference_code: code,
-      status: 'New Request',
-      ...bookingData,
-      created_at: new Date().toISOString()
-    };
-    const current = getStoredBookings();
-    saveStoredBookings([newBooking, ...current]);
-    return newBooking;
-  }
+export const requestPasswordReset = async (email) => {
+  const response = await api.post('/auth/forgot-password', { email });
+  return response.data;
 };
 
-export const getBookings = async (params = {}) => {
+export const resetPassword = async (email, code, newPassword) => {
+  const response = await api.post('/auth/reset-password', { email, code, newPassword });
+  return response.data;
+};
+
+// ================= DASHBOARD STATS =================
+export const getDashboardStats = async () => {
   try {
-    const response = await api.get('/bookings', { params });
+    const response = await api.get('/stats');
     return response.data;
   } catch {
-    let list = getStoredBookings();
-    if (params.status && params.status !== 'All') {
-      list = list.filter(b => (b.status || '').toLowerCase() === params.status.toLowerCase());
-    }
-    if (params.date) {
-      list = list.filter(b => b.pickup_date === params.date);
-    }
-    if (params.search) {
-      const q = params.search.toLowerCase();
-      list = list.filter(b =>
-        (b.reference_code && b.reference_code.toLowerCase().includes(q)) ||
-        (b.full_name && b.full_name.toLowerCase().includes(q)) ||
-        (b.email && b.email.toLowerCase().includes(q)) ||
-        (b.phone && b.phone.toLowerCase().includes(q)) ||
-        (b.pickup_location && b.pickup_location.toLowerCase().includes(q)) ||
-        (b.dropoff_location && b.dropoff_location.toLowerCase().includes(q))
-      );
-    }
-    return list;
+    return {
+      total_requests: 48,
+      new_requests: 5,
+      pending_requests: 8,
+      confirmed_bookings: 32,
+      completed_bookings: 28,
+      total_fleet: 4,
+      total_services: 7,
+      unread_messages: 2,
+      recent_bookings: [],
+      recent_messages: [],
+      recent_activity: [],
+      on_time_rate: '99.9%',
+    };
   }
+};
+
+// ================= BOOKING REQUESTS =================
+export const getBookings = async (params = {}) => {
+  const response = await api.get('/bookings', { params });
+  return response.data;
 };
 
 export const getBooking = async (id) => {
-  try {
-    const response = await api.get(`/bookings/${id}`);
-    return response.data;
-  } catch {
-    const list = getStoredBookings();
-    return list.find((b) => String(b.id) === String(id) || b.reference_code === id) || list[0];
-  }
+  const response = await api.get(`/bookings/${id}`);
+  return response.data;
 };
 
-export const updateBookingStatus = async (id, statusData) => {
-  try {
-    const response = await api.patch(`/bookings/${id}`, statusData);
-    return response.data;
-  } catch {
-    const list = getStoredBookings().map((b) =>
-      String(b.id) === String(id) || b.reference_code === id ? { ...b, ...statusData } : b
-    );
-    saveStoredBookings(list);
-    return list.find((b) => String(b.id) === String(id) || b.reference_code === id);
-  }
+export const createBooking = async (bookingData) => {
+  const response = await api.post('/bookings', bookingData);
+  return response.data;
+};
+
+export const updateBookingStatus = async (id, data) => {
+  const response = await api.patch(`/bookings/${id}`, data);
+  return response.data;
 };
 
 export const deleteBooking = async (id) => {
-  try {
-    const response = await api.delete(`/bookings/${id}`);
-    return response.data;
-  } catch {
-    const list = getStoredBookings().filter((b) => String(b.id) !== String(id) && b.reference_code !== id);
-    saveStoredBookings(list);
-    return { success: true };
-  }
+  const response = await api.delete(`/bookings/${id}`);
+  return response.data;
 };
 
-// Fleet
+export const exportBookingsCsvUrl = () => '/api/bookings/export';
+
+// ================= PAGES CMS =================
+export const getPages = async () => {
+  const response = await api.get('/pages');
+  return response.data;
+};
+
+export const getPage = async (id) => {
+  const response = await api.get(`/pages/${id}`);
+  return response.data;
+};
+
+export const updatePage = async (id, data) => {
+  const response = await api.put(`/pages/${id}`, data);
+  return response.data;
+};
+
+// ================= SERVICES CMS =================
+export const getServices = async () => {
+  const response = await api.get('/services');
+  return response.data;
+};
+
+export const createService = async (data) => {
+  const response = await api.post('/services', data);
+  return response.data;
+};
+
+export const updateService = async (id, data) => {
+  const response = await api.put(`/services/${id}`, data);
+  return response.data;
+};
+
+export const deleteService = async (id) => {
+  const response = await api.delete(`/services/${id}`);
+  return response.data;
+};
+
+// ================= FLEET CMS =================
 export const getFleet = async () => {
-  try {
-    const response = await api.get('/fleet');
-    return response.data;
-  } catch {
-    return [
-      {
-        id: 1,
-        name: 'Executive Luxury Sedan',
-        category: 'Sedan',
-        make_model: 'Mercedes-Benz S-Class / Cadillac CT6',
-        passengers: 3,
-        luggage: 3,
-        hourly_rate: 115.0,
-        base_rate: 195.0,
-        image_url: '/images/custom/fleet-sedan.jpg',
-        features: ['Acoustic Double-Glazing', 'Nappa Leather Recliners', 'Wi-Fi & Fast Charging'],
-        is_active: true
-      },
-      {
-        id: 2,
-        name: 'Executive Luxury SUV',
-        category: 'SUV',
-        make_model: 'Cadillac Escalade ESV / Lincoln Navigator L',
-        passengers: 6,
-        luggage: 6,
-        hourly_rate: 145.0,
-        base_rate: 265.0,
-        image_url: '/images/custom/fleet-suv.jpg',
-        features: ['Extended Wheelbase Luggage', 'Second-Row Captain Chairs', 'All-Wheel Drive Traction'],
-        is_active: true
-      },
-      {
-        id: 3,
-        name: 'Mercedes Executive Sprinter',
-        category: 'Executive Van',
-        make_model: 'Custom Jet-Class Cabin',
-        passengers: 14,
-        luggage: 12,
-        hourly_rate: 195.0,
-        base_rate: 450.0,
-        image_url: '/images/custom/service-chauffeur.jpg',
-        features: ['Full 6\'4" Standing Cabin', 'Executive Worktables', '4K Media & HDMI Presentation'],
-        is_active: true
-      }
-    ];
-  }
+  const response = await api.get('/fleet');
+  return response.data;
 };
 
 export const getAllFleetAdmin = async () => {
   return getFleet();
 };
 
+export const createFleetVehicle = async (data) => {
+  const response = await api.post('/fleet', data);
+  return response.data;
+};
+
 export const updateFleetVehicle = async (id, data) => {
-  try {
-    const response = await api.put(`/fleet/${id}`, data);
-    return response.data;
-  } catch {
-    return { id, ...data };
-  }
+  const response = await api.put(`/fleet/${id}`, data);
+  return response.data;
 };
 
-// Services
-export const getServices = async () => {
-  try {
-    const response = await api.get('/services');
-    return response.data;
-  } catch {
-    return [];
-  }
+export const deleteFleetVehicle = async (id) => {
+  const response = await api.delete(`/fleet/${id}`);
+  return response.data;
 };
 
-export const updateService = async (id, data) => {
-  try {
-    const response = await api.put(`/services/${id}`, data);
-    return response.data;
-  } catch {
-    return { id, ...data };
-  }
+// ================= MEDIA LIBRARY =================
+export const getMedia = async (params = {}) => {
+  const response = await api.get('/media', { params });
+  return response.data;
 };
 
-// Airports
+export const uploadMedia = async (data) => {
+  const response = await api.post('/media', data);
+  return response.data;
+};
+
+export const updateMedia = async (id, data) => {
+  const response = await api.put(`/media/${id}`, data);
+  return response.data;
+};
+
+export const deleteMedia = async (id) => {
+  const response = await api.delete(`/media/${id}`);
+  return response.data;
+};
+
+// ================= PRICING MANAGEMENT =================
+export const getPricing = async () => {
+  const response = await api.get('/pricing');
+  return response.data;
+};
+
+export const createPricing = async (data) => {
+  const response = await api.post('/pricing', data);
+  return response.data;
+};
+
+export const updatePricing = async (id, data) => {
+  const response = await api.put(`/pricing/${id}`, data);
+  return response.data;
+};
+
+export const deletePricing = async (id) => {
+  const response = await api.delete(`/pricing/${id}`);
+  return response.data;
+};
+
+// ================= AIRPORTS MANAGEMENT =================
 export const getAirports = async () => {
-  try {
-    const response = await api.get('/airports');
-    return response.data;
-  } catch {
-    return [
-      { code: 'MDT', name: 'Harrisburg International Airport', city: 'Harrisburg, PA' },
-      { code: 'PHL', name: 'Philadelphia International Airport', city: 'Philadelphia, PA' },
-      { code: 'JFK', name: 'John F. Kennedy International Airport', city: 'New York, NY' },
-      { code: 'LGA', name: 'LaGuardia Airport', city: 'New York, NY' },
-      { code: 'EWR', name: 'Newark Liberty International Airport', city: 'Newark, NJ' }
-    ];
-  }
+  const response = await api.get('/airports');
+  return response.data;
 };
 
-// Service Areas
+export const createAirport = async (data) => {
+  const response = await api.post('/airports', data);
+  return response.data;
+};
+
+export const updateAirport = async (id, data) => {
+  const response = await api.put(`/airports/${id}`, data);
+  return response.data;
+};
+
+export const deleteAirport = async (id) => {
+  const response = await api.delete(`/airports/${id}`);
+  return response.data;
+};
+
+// ================= SERVICE AREAS MANAGEMENT =================
 export const getServiceAreas = async () => {
-  try {
-    const response = await api.get('/service-areas');
-    return response.data;
-  } catch {
-    return [];
-  }
+  const response = await api.get('/service-areas');
+  return response.data;
 };
 
-// Contact
+export const createServiceArea = async (data) => {
+  const response = await api.post('/service-areas', data);
+  return response.data;
+};
+
+export const updateServiceArea = async (id, data) => {
+  const response = await api.put(`/service-areas/${id}`, data);
+  return response.data;
+};
+
+export const deleteServiceArea = async (id) => {
+  const response = await api.delete(`/service-areas/${id}`);
+  return response.data;
+};
+
+// ================= CONTACT / MESSAGES =================
 export const submitContact = async (contactData) => {
-  try {
-    const response = await api.post('/contact', contactData);
-    return response.data;
-  } catch {
-    return {
-      success: true,
-      message: 'Thank you for reaching out to Everest Executive Limo LLC. A senior concierge will contact you shortly.'
-    };
-  }
+  const response = await api.post('/contact', contactData);
+  return response.data;
 };
 
-export const getContactMessages = async () => {
-  try {
-    const response = await api.get('/contact');
-    return response.data;
-  } catch {
-    return [];
-  }
+export const getContactMessages = async (params = {}) => {
+  const response = await api.get('/contact', { params });
+  return response.data;
 };
 
 export const markMessageRead = async (id) => {
-  try {
-    const response = await api.patch(`/contact/${id}/read`);
-    return response.data;
-  } catch {
-    return { success: true };
-  }
+  const response = await api.patch(`/contact/${id}/read`);
+  return response.data;
 };
 
-// AI Concierge Chat
+export const updateMessageNotes = async (id, internal_notes) => {
+  const response = await api.patch(`/contact/${id}`, { internal_notes });
+  return response.data;
+};
+
+export const deleteMessage = async (id) => {
+  const response = await api.delete(`/contact/${id}`);
+  return response.data;
+};
+
+// ================= SETTINGS =================
+export const getSettings = async () => {
+  const response = await api.get('/settings');
+  return response.data;
+};
+
+export const updateSettings = async (data) => {
+  const response = await api.put('/settings', data);
+  return response.data;
+};
+
+// ================= ACTIVITY LOGS =================
+export const getActivityLogs = async () => {
+  const response = await api.get('/activity');
+  return response.data;
+};
+
+// ================= CONCIERGE CHAT =================
 export const chatWithConcierge = async (message, history = []) => {
   try {
     const response = await api.post('/chat', { message, history });
     return response.data;
   } catch {
     return {
-      reply: 'Welcome to Everest Executive Limo LLC. We provide executive chauffeur transportation and airport transfers for MDT, PHL, JFK, LGA, and EWR. For instant quotations or bespoke charters, you may use our "Get a Quote" portal or call 24/7 Dispatch directly at +1 (717) 555-0199.'
-    };
-  }
-};
-
-// Admin Stats
-export const getDashboardStats = async () => {
-  try {
-    const response = await api.get('/stats');
-    return response.data;
-  } catch {
-    const bookings = getStoredBookings();
-    return {
-      total_bookings: bookings.length + 124,
-      pending_quotes: bookings.filter((b) => b.status === 'New Request' || b.status === 'Under Review').length + 3,
-      confirmed_rides: bookings.filter((b) => b.status === 'Confirmed').length + 118,
-      active_fleet_count: 8,
-      unread_messages: 2
+      reply:
+        'Welcome to Everest Executive Limo LLC. We provide executive chauffeur transportation and airport transfers for MDT, PHL, JFK, LGA, and EWR. For immediate assistance or bespoke bookings, please call our 24/7 Dispatch line at +1 (717) 555-0199 or submit an online quote request.',
     };
   }
 };

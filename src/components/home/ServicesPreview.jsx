@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import { getServices } from '../../services/api';
 
-const services = [
+const defaultServices = [
   {
     title: 'Airport Transfers',
     subtitle: 'Punctual, stress-free terminal & FBO connections.',
@@ -30,6 +31,25 @@ const services = [
 ];
 
 const ServicesPreview = () => {
+  const [servicesList, setServicesList] = useState(defaultServices);
+
+  useEffect(() => {
+    getServices()
+      .then(data => {
+        if (Array.isArray(data) && data.length > 0) {
+          const activeOnly = data.filter(s => s.is_active !== false);
+          if (activeOnly.length > 0) {
+            setServicesList(activeOnly.slice(0, 4).map(s => ({
+              title: s.title,
+              subtitle: s.description ? s.description.slice(0, 60) + '...' : 'Executive chauffeur transportation.',
+              image: s.image || '/images/custom/service-corporate.jpg',
+              path: s.slug === 'airport-transfers' ? '/airport-transportation' : '/services'
+            })));
+          }
+        }
+      })
+      .catch(err => console.warn('Could not load services preview:', err));
+  }, []);
   return (
     <section id="services-section" className="py-20 md:py-28 bg-[#0B0B0C] text-white border-t border-[#1F1F24]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -62,7 +82,7 @@ const ServicesPreview = () => {
 
         {/* 4 Service Cards Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {services.map((service, idx) => (
+          {servicesList.map((service, idx) => (
             <Link
               key={idx}
               to={service.path}

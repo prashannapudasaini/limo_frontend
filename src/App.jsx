@@ -24,10 +24,16 @@ import AdminLayout from './components/admin/AdminLayout';
 import AdminLoginPage from './pages/admin/AdminLoginPage';
 import AdminDashboardPage from './pages/admin/AdminDashboardPage';
 import AdminBookingsPage from './pages/admin/AdminBookingsPage';
-import AdminFleetPage from './pages/admin/AdminFleetPage';
+import AdminPagesPage from './pages/admin/AdminPagesPage';
 import AdminServicesPage from './pages/admin/AdminServicesPage';
+import AdminFleetPage from './pages/admin/AdminFleetPage';
+import AdminMediaPage from './pages/admin/AdminMediaPage';
+import AdminPricingPage from './pages/admin/AdminPricingPage';
 import AdminAirportsPage from './pages/admin/AdminAirportsPage';
+import AdminServiceAreasPage from './pages/admin/AdminServiceAreasPage';
 import AdminMessagesPage from './pages/admin/AdminMessagesPage';
+import AdminActivityPage from './pages/admin/AdminActivityPage';
+import AdminSettingsPage from './pages/admin/AdminSettingsPage';
 
 // Scroll to top on route change
 function ScrollToTop() {
@@ -99,11 +105,19 @@ function App() {
         {/* Protected Admin Routes */}
         <Route path="/admin" element={<ProtectedRoute />}>
           <Route index element={<AdminDashboardPage />} />
+          <Route path="dashboard" element={<AdminDashboardPage />} />
+          <Route path="booking-requests" element={<AdminBookingsPage />} />
           <Route path="bookings" element={<AdminBookingsPage />} />
-          <Route path="fleet" element={<AdminFleetPage />} />
+          <Route path="pages" element={<AdminPagesPage />} />
           <Route path="services" element={<AdminServicesPage />} />
+          <Route path="fleet" element={<AdminFleetPage />} />
+          <Route path="media" element={<AdminMediaPage />} />
+          <Route path="pricing" element={<AdminPricingPage />} />
           <Route path="airports" element={<AdminAirportsPage />} />
+          <Route path="service-areas" element={<AdminServiceAreasPage />} />
           <Route path="messages" element={<AdminMessagesPage />} />
+          <Route path="activity" element={<AdminActivityPage />} />
+          <Route path="settings" element={<AdminSettingsPage />} />
         </Route>
       </Routes>
     </AuthProvider>

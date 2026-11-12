@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   Plane, Briefcase, Clock, Building2, Heart, Award, 
   Compass, ArrowRight, Check, ShieldCheck 
 } from 'lucide-react';
 import PageHero from '../components/common/PageHero';
+import { getServices } from '../services/api';
 
 const services = [
   {
@@ -114,7 +115,43 @@ const services = [
   }
 ];
 
+const iconMap = {
+  "Airport Transfers": Plane,
+  "Corporate Transportation": Briefcase,
+  "Private Chauffeur Service": Clock,
+  "Hotel Transfers": Building2,
+  "Weddings": Heart,
+  "Special Events & Galas": Award,
+  "Long-Distance Travel": Compass
+};
+
 const ServicesPage = () => {
+  const [servicesList, setServicesList] = useState(services);
+
+  useEffect(() => {
+    getServices()
+      .then(data => {
+        if (Array.isArray(data) && data.length > 0) {
+          const activeOnly = data.filter(s => s.is_active !== false);
+          if (activeOnly.length > 0) {
+            const formatted = activeOnly.map((s, idx) => ({
+              id: s.slug || `service-${s.id}`,
+              num: String(idx + 1).padStart(2, '0'),
+              serviceParam: s.serviceParam || s.title,
+              title: s.title,
+              icon: iconMap[s.title] || Briefcase,
+              image: s.image || '/images/custom/service-corporate.jpg',
+              description: s.description,
+              benefits: Array.isArray(s.benefits) ? s.benefits : [],
+              price_display: s.price_display
+            }));
+            setServicesList(formatted);
+          }
+        }
+      })
+      .catch(err => console.warn('Could not load dynamic services:', err));
+  }, []);
+
   return (
     <div className="bg-[#0B0B0C] text-white">
       {/* 1. Hero */}
@@ -143,11 +180,11 @@ const ServicesPage = () => {
         </div>
       </section>
 
-      {/* 3. The 7 Alternating Service Sections */}
+      {/* 3. The Alternating Service Sections */}
       <div className="space-y-16 md:space-y-28 pb-24 md:pb-32">
-        {services.map((service, index) => {
+        {servicesList.map((service, index) => {
           const isEven = index % 2 === 0;
-          const IconComp = service.icon;
+          const IconComp = service.icon || Briefcase;
 
           return (
             <section

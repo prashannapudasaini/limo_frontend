@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Navigation, CheckCircle2, ArrowRight, ShieldCheck, Plane } from 'lucide-react';
 import PageHero from '../components/common/PageHero';
+import { getServiceAreas } from '../services/api';
 
 const regions = [
   {
@@ -61,8 +62,30 @@ const regions = [
 ];
 
 const ServiceAreasPage = () => {
+  const [regionsList, setRegionsList] = useState(regions);
   const [selectedRegion, setSelectedRegion] = useState("pa");
-  const activeRegion = regions.find((r) => r.id === selectedRegion) || regions[0];
+
+  useEffect(() => {
+    getServiceAreas()
+      .then(data => {
+        if (Array.isArray(data) && data.length > 0) {
+          const activeOnly = data.filter(r => r.is_active !== false);
+          if (activeOnly.length > 0) {
+            setRegionsList(activeOnly.map(r => ({
+              id: r.key || String(r.id),
+              state: r.state,
+              status: r.status,
+              cities: Array.isArray(r.cities) ? r.cities : [],
+              airports: Array.isArray(r.airports) ? r.airports : [],
+              description: r.description
+            })));
+          }
+        }
+      })
+      .catch(err => console.warn('Could not load dynamic service areas:', err));
+  }, []);
+
+  const activeRegion = regionsList.find((r) => r.id === selectedRegion) || regionsList[0];
 
   return (
     <div className="bg-luxury-bg text-white">
@@ -97,7 +120,7 @@ const ServiceAreasPage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Region Selector Tabs */}
           <div className="flex flex-wrap items-center justify-center gap-3 mb-12 sm:mb-16">
-            {regions.map((region) => (
+            {regionsList.map((region) => (
               <button
                 key={region.id}
                 onClick={() => setSelectedRegion(region.id)}

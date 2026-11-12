@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { 
   X, Calendar, Clock, MapPin, Users, Briefcase, 
   Plane, User, Phone, Mail, FileText, CheckCircle2, 
-  ShieldCheck, AlertCircle, Trash2 
+  ShieldCheck, AlertCircle, Trash2, Check, Send, AlertTriangle
 } from 'lucide-react';
 import Badge from '../common/Badge';
 import Button from '../common/Button';
@@ -23,14 +23,34 @@ const BookingDetailModal = ({ booking, onClose, onUpdated, onDeleted }) => {
   const [internalNotes, setInternalNotes] = useState(booking?.internal_notes || '');
   const [estimatedQuote, setEstimatedQuote] = useState(booking?.estimated_quote || '');
   const [loading, setLoading] = useState(false);
-  const [deleteLoading, setDeleteLoading] = useState(false);
-  const [successMsg, setSuccessMsg] = useState(false);
+  const [actionLoading, setActionLoading] = useState(null); // 'accept' | 'review' | 'quote' | 'save' | 'delete'
+  const [successMsg, setSuccessMsg] = useState('');
 
   if (!booking) return null;
 
-  const handleSave = async () => {
-    setLoading(true);
-    setSuccessMsg(false);
+  const handleUpdateWithStatus = async (newStatus, actionKey) => {
+    setActionLoading(actionKey);
+    try {
+      const quoteVal = estimatedQuote ? parseFloat(estimatedQuote) : null;
+      const updated = await updateBookingStatus(booking.id, {
+        status: newStatus,
+        internal_notes: internalNotes,
+        estimated_quote: quoteVal
+      });
+      setStatus(newStatus);
+      setSuccessMsg(`Status updated to "${newStatus}" successfully.`);
+      setTimeout(() => setSuccessMsg(''), 3000);
+      if (onUpdated) onUpdated(updated);
+    } catch (err) {
+      console.error("Failed to update status:", err);
+      alert("Error updating booking status.");
+    } finally {
+      setActionLoading(null);
+    }
+  };
+
+  const handleSaveNotes = async () => {
+    setActionLoading('save');
     try {
       const quoteVal = estimatedQuote ? parseFloat(estimatedQuote) : null;
       const updated = await updateBookingStatus(booking.id, {
@@ -38,20 +58,20 @@ const BookingDetailModal = ({ booking, onClose, onUpdated, onDeleted }) => {
         internal_notes: internalNotes,
         estimated_quote: quoteVal
       });
-      setSuccessMsg(true);
-      setTimeout(() => setSuccessMsg(false), 2500);
+      setSuccessMsg('Booking details and notes saved.');
+      setTimeout(() => setSuccessMsg(''), 3000);
       if (onUpdated) onUpdated(updated);
     } catch (err) {
-      console.error("Failed to update booking:", err);
-      alert("Error updating booking enquiry. Please try again.");
+      console.error("Failed to save booking:", err);
+      alert("Error saving booking details.");
     } finally {
-      setLoading(false);
+      setActionLoading(null);
     }
   };
 
   const handleDelete = async () => {
-    if (window.confirm(`Are you sure you want to permanently delete booking enquiry ${booking.reference_code}? This cannot be undone.`)) {
-      setDeleteLoading(true);
+    if (window.confirm(`Are you sure you want to permanently delete booking enquiry ${booking.reference_code}? This action cannot be undone.`)) {
+      setActionLoading('delete');
       try {
         await deleteBooking(booking.id);
         if (onDeleted) onDeleted(booking.id);
@@ -60,45 +80,89 @@ const BookingDetailModal = ({ booking, onClose, onUpdated, onDeleted }) => {
         console.error("Failed to delete booking:", err);
         alert("Failed to delete booking record.");
       } finally {
-        setDeleteLoading(false);
+        setActionLoading(null);
       }
     }
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-      <div className="bg-luxury-surface border border-luxury-border rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl animate-fade-in">
-        {/* Header */}
-        <div className="p-6 border-b border-luxury-border flex items-center justify-between sticky top-0 bg-luxury-surface z-10">
+    <div 
+      className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
+      onClick={onClose}
+    >
+      <div 
+        className="bg-luxury-surface border border-luxury-border rounded-2xl max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl animate-scale-up"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Pinned Header */}
+        <div className="shrink-0 p-4 sm:p-5 border-b border-luxury-border flex items-center justify-between bg-luxury-surface z-10">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="font-mono text-base font-bold text-luxury-gold">
+              <span className="font-mono text-base sm:text-lg font-bold text-luxury-gold">
                 {booking.reference_code}
               </span>
-              <Badge variant={booking.status}>{booking.status}</Badge>
+              <Badge variant={status}>{status}</Badge>
             </div>
-            <span className="text-xs text-luxury-textSecondary">
+            <span className="text-[11px] text-luxury-textSecondary">
               Submitted: {new Date(booking.created_at).toLocaleString()}
             </span>
           </div>
 
           <button
             onClick={onClose}
-            className="p-2 rounded-lg text-luxury-textSecondary hover:text-luxury-textPrimary hover:bg-white/5"
-            aria-label="Close"
+            className="p-2 rounded-xl text-luxury-textSecondary hover:text-luxury-textPrimary hover:bg-luxury-card transition-colors min-h-[40px] min-w-[40px] flex items-center justify-center"
+            aria-label="Close modal"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Modal Body */}
-        <div className="p-6 space-y-6 text-xs sm:text-sm">
+        {/* Scrollable Modal Body */}
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 text-xs sm:text-sm">
           {successMsg && (
-            <div className="p-3 bg-emerald-950/40 border border-emerald-800/60 rounded-xl text-emerald-300 flex items-center gap-2">
+            <div className="p-3 bg-emerald-950/50 border border-emerald-800/70 rounded-xl text-emerald-300 flex items-center gap-2 animate-fade-in text-xs">
               <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>Status and dispatch notes saved successfully.</span>
+              <span>{successMsg}</span>
             </div>
           )}
+
+          {/* Quick Action Decision Bar */}
+          <div className="bg-luxury-card/90 border border-luxury-gold/30 rounded-xl p-3 sm:p-4 space-y-2">
+            <span className="text-[11px] uppercase tracking-wider font-semibold text-luxury-gold block">
+              Quick Dispatch Decision:
+            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => handleUpdateWithStatus('Confirmed', 'accept')}
+                disabled={actionLoading !== null}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition-all shadow-md active:scale-95 disabled:opacity-50"
+              >
+                <Check className="w-3.5 h-3.5" />
+                <span>{actionLoading === 'accept' ? 'Accepting...' : 'Accept & Confirm Request'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleUpdateWithStatus('Under Review', 'review')}
+                disabled={actionLoading !== null}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-semibold text-xs transition-all active:scale-95 disabled:opacity-50"
+              >
+                <Clock className="w-3.5 h-3.5" />
+                <span>{actionLoading === 'review' ? 'Updating...' : 'Put Under Review'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleUpdateWithStatus('Quote Sent', 'quote')}
+                disabled={actionLoading !== null}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-purple-700 hover:bg-purple-600 text-white font-semibold text-xs transition-all active:scale-95 disabled:opacity-50"
+              >
+                <Send className="w-3.5 h-3.5" />
+                <span>{actionLoading === 'quote' ? 'Updating...' : 'Mark Quote Sent'}</span>
+              </button>
+            </div>
+          </div>
 
           {/* Customer Information */}
           <div className="bg-luxury-card border border-luxury-border rounded-xl p-4 space-y-3">
@@ -130,7 +194,7 @@ const BookingDetailModal = ({ booking, onClose, onUpdated, onDeleted }) => {
             <h4 className="text-xs uppercase tracking-wider font-semibold text-luxury-gold flex items-center gap-1.5">
               <MapPin className="w-4 h-4" /> Itinerary & Journey Details
             </h4>
-            <div className="space-y-2 text-xs">
+            <div className="space-y-2.5 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pb-2 border-b border-luxury-border/60">
                 <div>
                   <span className="text-luxury-textMuted block text-[11px]">Service Category:</span>
@@ -155,7 +219,7 @@ const BookingDetailModal = ({ booking, onClose, onUpdated, onDeleted }) => {
                 )}
               </div>
 
-              <div className="space-y-1.5 pb-2 border-b border-luxury-border/60">
+              <div className="space-y-2 pb-2 border-b border-luxury-border/60">
                 <div>
                   <span className="text-luxury-textMuted block text-[11px]">Pickup Address:</span>
                   <span className="font-medium text-luxury-textPrimary">{booking.pickup_location}</span>
@@ -184,7 +248,7 @@ const BookingDetailModal = ({ booking, onClose, onUpdated, onDeleted }) => {
 
               {/* Airport & Flight details if present */}
               {booking.airport_code && (
-                <div className="bg-luxury-elevated/80 p-3 rounded-lg space-y-1.5">
+                <div className="bg-luxury-surface/90 p-3 rounded-lg border border-luxury-gold/30 space-y-1.5">
                   <span className="text-[10px] uppercase font-bold text-luxury-gold flex items-center gap-1">
                     <Plane className="w-3.5 h-3.5" /> Airport Transfer Information
                   </span>
@@ -223,11 +287,11 @@ const BookingDetailModal = ({ booking, onClose, onUpdated, onDeleted }) => {
 
               {/* Special Requests & Client Notes */}
               {(booking.special_requests || booking.customer_notes) && (
-                <div className="space-y-2 pt-2">
+                <div className="space-y-2 pt-1">
                   {booking.special_requests && (
                     <div>
                       <span className="text-luxury-textMuted block text-[11px]">Special Requests:</span>
-                      <p className="p-2.5 rounded-lg bg-luxury-elevated text-xs text-luxury-textSecondary">
+                      <p className="p-2.5 rounded-lg bg-luxury-surface border border-luxury-border text-xs text-luxury-textSecondary">
                         {booking.special_requests}
                       </p>
                     </div>
@@ -235,7 +299,7 @@ const BookingDetailModal = ({ booking, onClose, onUpdated, onDeleted }) => {
                   {booking.customer_notes && (
                     <div>
                       <span className="text-luxury-textMuted block text-[11px]">Customer Dispatch Notes:</span>
-                      <p className="p-2.5 rounded-lg bg-luxury-elevated text-xs text-luxury-textSecondary">
+                      <p className="p-2.5 rounded-lg bg-luxury-surface border border-luxury-border text-xs text-luxury-textSecondary">
                         {booking.customer_notes}
                       </p>
                     </div>
@@ -246,7 +310,7 @@ const BookingDetailModal = ({ booking, onClose, onUpdated, onDeleted }) => {
           </div>
 
           {/* Dispatch Control & Status Management */}
-          <div className="bg-luxury-elevated/70 border border-luxury-border rounded-xl p-4 space-y-4">
+          <div className="bg-luxury-card/90 border border-luxury-border rounded-xl p-4 space-y-4">
             <h4 className="text-xs uppercase tracking-wider font-semibold text-luxury-gold flex items-center gap-1.5">
               <FileText className="w-4 h-4" /> Dispatch Management & Internal Notes
             </h4>
@@ -259,7 +323,7 @@ const BookingDetailModal = ({ booking, onClose, onUpdated, onDeleted }) => {
                 <select
                   value={status}
                   onChange={(e) => setStatus(e.target.value)}
-                  className="w-full bg-luxury-card border border-luxury-border rounded-xl px-3 py-2 text-xs text-luxury-textPrimary focus:outline-none focus:border-luxury-gold min-h-[40px]"
+                  className="w-full bg-luxury-surface border border-luxury-border rounded-xl px-3 py-2 text-xs text-luxury-textPrimary focus:outline-none focus:border-luxury-gold min-h-[40px]"
                 >
                   {STATUS_OPTIONS.map(opt => (
                     <option key={opt} value={opt} className="bg-luxury-card text-luxury-textPrimary">
@@ -279,7 +343,7 @@ const BookingDetailModal = ({ booking, onClose, onUpdated, onDeleted }) => {
                   value={estimatedQuote || ''}
                   onChange={(e) => setEstimatedQuote(e.target.value)}
                   placeholder="e.g. 350.00"
-                  className="w-full bg-luxury-card border border-luxury-border rounded-xl px-3 py-2 text-xs text-luxury-textPrimary focus:outline-none focus:border-luxury-gold min-h-[40px]"
+                  className="w-full bg-luxury-surface border border-luxury-border rounded-xl px-3 py-2 text-xs text-luxury-textPrimary focus:outline-none focus:border-luxury-gold min-h-[40px]"
                 />
               </div>
             </div>
@@ -293,21 +357,22 @@ const BookingDetailModal = ({ booking, onClose, onUpdated, onDeleted }) => {
                 value={internalNotes}
                 onChange={(e) => setInternalNotes(e.target.value)}
                 placeholder="Private dispatch notes, assigned chauffeur, toll estimates, client phone call log..."
-                className="w-full bg-luxury-card border border-luxury-border rounded-xl p-3 text-xs text-luxury-textPrimary focus:outline-none focus:border-luxury-gold placeholder-luxury-textMuted"
+                className="w-full bg-luxury-surface border border-luxury-border rounded-xl p-3 text-xs text-luxury-textPrimary focus:outline-none focus:border-luxury-gold placeholder-luxury-textMuted"
               />
             </div>
           </div>
         </div>
 
-        {/* Modal Footer */}
-        <div className="p-4 sm:p-6 border-t border-luxury-border flex items-center justify-between gap-3 sticky bottom-0 bg-luxury-surface">
+        {/* Pinned Modal Footer */}
+        <div className="shrink-0 p-4 sm:p-5 border-t border-luxury-border flex items-center justify-between gap-3 bg-luxury-surface">
           <button
             type="button"
             onClick={handleDelete}
-            disabled={deleteLoading}
+            disabled={actionLoading === 'delete'}
             className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs text-red-400 hover:bg-red-950/40 border border-transparent hover:border-red-900/50 transition-colors"
           >
-            <Trash2 className="w-3.5 h-3.5" /> Delete Enquiry
+            <Trash2 className="w-3.5 h-3.5" />
+            <span>{actionLoading === 'delete' ? 'Deleting...' : 'Delete Request'}</span>
           </button>
 
           <div className="flex items-center gap-2">
@@ -317,9 +382,9 @@ const BookingDetailModal = ({ booking, onClose, onUpdated, onDeleted }) => {
             <Button
               variant="primary"
               size="sm"
-              onClick={handleSave}
-              loading={loading}
-              className="font-bold"
+              onClick={handleSaveNotes}
+              loading={actionLoading === 'save'}
+              className="font-bold text-xs"
             >
               Save Changes
             </Button>

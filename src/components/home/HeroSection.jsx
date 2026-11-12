@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ShieldCheck, Car, Plane, Building2, Plus, Radio } from 'lucide-react';
+import { getPage } from '../../services/api';
 
 const trustItems = [
   {
@@ -26,6 +27,31 @@ const trustItems = [
 ];
 
 const HeroSection = () => {
+  const [heroData, setHeroData] = useState({
+    eyebrow: 'PREMIUM CHAUFFEUR SERVICES',
+    title: 'Arrive in Comfort.',
+    highlight: 'Excellence.',
+    description: 'Executive transportation designed for your time, comfort, and peace of mind. Exceptional service for corporate, personal, and airport travel.',
+    primary_cta_text: 'Book a Ride',
+    primary_cta_link: '/book-now',
+    secondary_cta_text: 'Explore Our Fleet',
+    secondary_cta_link: '/fleet',
+    background_image: '/images/custom/hero-jet-limo.jpg'
+  });
+
+  useEffect(() => {
+    getPage('home')
+      .then(page => {
+        if (page?.sections?.hero) {
+          setHeroData(prev => ({
+            ...prev,
+            ...page.sections.hero
+          }));
+        }
+      })
+      .catch(err => console.warn('Could not load hero CMS data:', err));
+  }, []);
+
   const handleScrollDown = () => {
     const servicesSection = document.getElementById('services-section');
     if (servicesSection) {
@@ -38,7 +64,7 @@ const HeroSection = () => {
       {/* Background Photography: Jet & Chauffeur holding door with Gentle Ken Burns Motion */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <img
-          src="/images/custom/hero-jet-limo.jpg"
+          src={heroData.background_image || '/images/custom/hero-jet-limo.jpg'}
           alt="Everest Executive Chauffeur & Private Jet on Tarmac"
           className="w-full h-full object-cover object-[75%_center] lg:object-center filter brightness-[0.62] contrast-[1.12] animate-kenburns origin-center will-change-transform"
           loading="eager"
@@ -65,44 +91,44 @@ const HeroSection = () => {
           {/* Eyebrow */}
           <div className="mb-3 block">
             <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.28em] text-[#C5A46D]">
-              PREMIUM CHAUFFEUR SERVICES
+              {heroData.eyebrow || 'PREMIUM CHAUFFEUR SERVICES'}
             </span>
           </div>
 
           {/* Main Headline with Ambient Gold Glow */}
           <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-[4.75rem] font-normal tracking-tight text-white leading-[1.08] mb-5">
-            Arrive in Comfort.<br />
+            {heroData.title || 'Arrive in Comfort.'}<br />
             Travel in{' '}
             <span className="relative inline-block">
               {/* Soft Ambient Gold Backlight Glow */}
               <span className="absolute -inset-6 bg-[#C5A46D]/25 blur-3xl rounded-full -z-10 animate-subtle-glow pointer-events-none" />
-              <span className="italic text-[#C5A46D] font-serif">Excellence.</span>
+              <span className="italic text-[#C5A46D] font-serif">{heroData.highlight || 'Excellence.'}</span>
             </span>
           </h1>
 
           {/* Subtitle */}
           <p className="text-sm sm:text-base md:text-lg text-zinc-300 leading-relaxed max-w-xl mb-8 font-normal">
-            Executive transportation designed for your time, comfort, and peace of mind.
+            {heroData.description || 'Executive transportation designed for your time, comfort, and peace of mind.'}
           </p>
 
           {/* Action Pill Buttons with Metallic Light Sheen */}
           <div className="flex flex-wrap items-center gap-4">
             <Link
-              to="/book-now"
+              to={heroData.primary_cta_link || '/book-now'}
               className="relative overflow-hidden group inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#C5A46D] hover:bg-[#D5B982] text-[#0B0B0C] font-semibold text-xs sm:text-sm tracking-wider uppercase transition-all duration-300 shadow-luxury-gold hover:shadow-luxury-glow active:scale-95"
             >
               {/* Metallic Light Sweep Sheen */}
               <span className="absolute inset-0 w-1/3 h-full bg-gradient-to-r from-transparent via-white/40 to-transparent -skew-x-12 animate-shimmer pointer-events-none" />
               
-              <span className="relative z-10">Request a Ride</span>
+              <span className="relative z-10">{heroData.primary_cta_text || 'Request a Ride'}</span>
               <ArrowRight className="w-4 h-4 relative z-10 group-hover:translate-x-1 transition-transform" />
             </Link>
 
             <Link
-              to="/fleet"
+              to={heroData.secondary_cta_link || '/fleet'}
               className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-black/40 hover:bg-white/10 border border-white/20 hover:border-[#C5A46D]/50 text-white font-medium text-xs sm:text-sm tracking-wider transition-all duration-200 active:scale-95 backdrop-blur-md"
             >
-              <span>Explore Our Fleet</span>
+              <span>{heroData.secondary_cta_text || 'Explore Our Fleet'}</span>
             </Link>
           </div>
         </div>

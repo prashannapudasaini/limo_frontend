@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Plane, MapPin, Clock, ShieldCheck, ArrowRight, HelpCircle, ChevronDown, CheckCircle2, Car, Compass } from 'lucide-react';
 import PageHero from '../components/common/PageHero';
+import { getAirports } from '../services/api';
 
 const confirmedAirports = [
   {
@@ -86,7 +87,21 @@ const faqs = [
 ];
 
 const AirportPage = () => {
+  const [airportsList, setAirportsList] = useState(confirmedAirports);
   const [openFaq, setOpenFaq] = useState(null);
+
+  useEffect(() => {
+    getAirports()
+      .then(data => {
+        if (Array.isArray(data) && data.length > 0) {
+          const activeOnly = data.filter(a => a.is_active !== false);
+          if (activeOnly.length > 0) {
+            setAirportsList(activeOnly);
+          }
+        }
+      })
+      .catch(err => console.warn('Could not load dynamic airports:', err));
+  }, []);
 
   const toggleFaq = (idx) => {
     setOpenFaq(openFaq === idx ? null : idx);
@@ -138,9 +153,9 @@ const AirportPage = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {confirmedAirports.map((airport, idx) => (
+            {airportsList.map((airport, idx) => (
               <div
-                key={idx}
+                key={airport.id || idx}
                 className="bg-[#1D1D20] border border-[#2A2A2E] rounded-3xl overflow-hidden flex flex-col justify-between hover:border-[#C5A46D]/50 transition-all duration-300 shadow-2xl group"
               >
                 <div>

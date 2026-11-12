@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Plane, ArrowRight } from 'lucide-react';
+import { getAirports } from '../../services/api';
 
-const airports = [
+const defaultAirports = [
   {
     code: 'MDT',
     name: 'Harrisburg International Airport',
@@ -31,6 +32,24 @@ const airports = [
 ];
 
 const AirportCoverage = () => {
+  const [airportsList, setAirportsList] = useState(defaultAirports);
+
+  useEffect(() => {
+    getAirports()
+      .then(data => {
+        if (Array.isArray(data) && data.length > 0) {
+          const activeOnly = data.filter(a => a.is_active !== false);
+          if (activeOnly.length > 0) {
+            setAirportsList(activeOnly.map(a => ({
+              code: a.code,
+              name: a.name,
+              rate: a.rate || 'Confirmed Gateway'
+            })));
+          }
+        }
+      })
+      .catch(err => console.warn('Could not load home airports:', err));
+  }, []);
   return (
     <section className="py-20 md:py-28 bg-[#0B0B0C] text-white relative overflow-hidden border-t border-[#1E1E22]">
       {/* Background Airport Tarmac & Lights Photography */}
@@ -74,9 +93,9 @@ const AirportCoverage = () => {
 
           {/* Right Column: 5 Glass Airport Cards with Flat Rates */}
           <div className="lg:col-span-7">
-            {/* Desktop / Tablet Grid: 5 horizontal cards */}
+            {/* Desktop / Tablet Grid */}
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
-              {airports.map((airport, idx) => (
+              {airportsList.map((airport, idx) => (
                 <Link
                   key={idx}
                   to="/airport-transportation"

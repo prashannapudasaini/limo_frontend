@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Users, Briefcase, Check, ArrowRight, ShieldCheck, Wifi, Sparkles, Car } from 'lucide-react';
 import PageHero from '../components/common/PageHero';
+import { getFleet } from '../services/api';
 
 const fleetData = [
   {
@@ -79,11 +80,25 @@ const fleetData = [
 ];
 
 const FleetPage = () => {
+  const [fleetList, setFleetList] = useState(fleetData);
   const [activeFilter, setActiveFilter] = useState("All");
 
+  useEffect(() => {
+    getFleet()
+      .then(data => {
+        if (Array.isArray(data) && data.length > 0) {
+          const activeOnly = data.filter(v => v.is_active !== false);
+          if (activeOnly.length > 0) {
+            setFleetList(activeOnly);
+          }
+        }
+      })
+      .catch(err => console.warn('Could not load dynamic fleet:', err));
+  }, []);
+
   const filteredFleet = activeFilter === "All"
-    ? fleetData
-    : fleetData.filter(v => v.category.toLowerCase().includes(activeFilter.toLowerCase()));
+    ? fleetList
+    : fleetList.filter(v => (v.category || '').toLowerCase().includes(activeFilter.toLowerCase()));
 
   return (
     <div className="bg-[#0B0B0C] text-white">
@@ -198,7 +213,12 @@ const FleetPage = () => {
                     </div>
 
                     {/* Preselected Booking CTA */}
-                    <div className="pt-8">
+                    <div className="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      {vehicle.price_display && (
+                        <div className="font-mono text-xs text-[#C5A46D] font-semibold">
+                          Starting at: {vehicle.price_display}
+                        </div>
+                      )}
                       <Link
                         to={`/book-now?vehicle=${encodeURIComponent(vehicle.name)}`}
                         className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-7 py-3.5 rounded-full bg-[#C5A46D] text-[#0B0B0C] font-semibold text-xs uppercase tracking-wider hover:bg-[#D5B982] transition-all shadow-luxury-gold hover:shadow-luxury-glow"
