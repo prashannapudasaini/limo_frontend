@@ -13,6 +13,7 @@ import ServicesPage from './pages/ServicesPage';
 import AirportPage from './pages/AirportPage';
 import ServiceAreasPage from './pages/ServiceAreasPage';
 import FleetPage from './pages/FleetPage';
+import BookingPage from './pages/BookingPage';
 import QuotePage from './pages/QuotePage';
 import ContactPage from './pages/ContactPage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
@@ -87,9 +88,9 @@ function App() {
           <Route path="/airport-transportation" element={<AirportPage />} />
           <Route path="/service-areas" element={<ServiceAreasPage />} />
           <Route path="/fleet" element={<FleetPage />} />
+          <Route path="/booking" element={<BookingPage />} />
+          <Route path="/book" element={<BookingPage />} />
           <Route path="/book-now" element={<QuotePage />} />
-          <Route path="/book" element={<QuotePage />} />
-          <Route path="/booking" element={<QuotePage />} />
           <Route path="/quote" element={<QuotePage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />

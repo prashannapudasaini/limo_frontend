@@ -135,7 +135,10 @@ const Footer = () => {
                 <Link to="/contact" className="hover:text-[#C5A46D] transition-colors">Contact & Dispatch</Link>
               </li>
               <li>
-                <Link to="/book-now" className="hover:text-[#C5A46D] transition-colors font-semibold text-[#C5A46D]">Book a Ride</Link>
+                <Link to="/booking" className="hover:text-[#C5A46D] transition-colors font-semibold text-[#C5A46D]">Online Reservation (Booking)</Link>
+              </li>
+              <li>
+                <Link to="/quote" className="hover:text-[#C5A46D] transition-colors">Request a Quote</Link>
               </li>
             </ul>
           </div>

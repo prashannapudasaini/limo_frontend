@@ -2,12 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
   Search, Filter, Eye, Trash2, Calendar,
-  MapPin, Phone, Mail, RefreshCw, AlertCircle, X, Car, Download, Users, Check, Clock
+  MapPin, Phone, Mail, RefreshCw, AlertCircle, X, Car, Download, Users, Check, Clock, Plus, FileText, Plane
 } from 'lucide-react';
 import Badge from '../../components/common/Badge';
 import Button from '../../components/common/Button';
 import BookingDetailModal from '../../components/admin/BookingDetailModal';
-import { getBookings, deleteBooking, updateBookingStatus } from '../../services/api';
+import { getBookings, deleteBooking, updateBookingStatus, createBooking } from '../../services/api';
 
 const STATUS_FILTERS = [
   "All",
@@ -31,6 +31,32 @@ const AdminBookingsPage = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedBooking, setSelectedBooking] = useState(null);
   const [toastMessage, setToastMessage] = useState(null);
+
+  // Manual Booking Creation State
+  const [createModalOpen, setCreateModalOpen] = useState(false);
+  const [createLoading, setCreateLoading] = useState(false);
+  const [manualForm, setManualForm] = useState({
+    full_name: '',
+    email: '',
+    phone: '',
+    service_type: 'Airport Transportation',
+    trip_type: 'one_way',
+    pickup_location: '',
+    dropoff_location: '',
+    pickup_date: new Date().toISOString().split('T')[0],
+    pickup_time: '12:00',
+    return_date: '',
+    return_time: '',
+    passengers: 1,
+    luggage: 1,
+    vehicle_preference: 'Executive Luxury Sedan',
+    airport_code: 'MDT',
+    flight_type: 'arrival',
+    airline: '',
+    flight_number: '',
+    special_requests: '',
+    customer_notes: ''
+  });
 
   // Sync if URL search param changes
   useEffect(() => {
@@ -117,6 +143,50 @@ const AdminBookingsPage = () => {
     setSelectedBooking(null);
   };
 
+  const handleManualFormSubmit = async (e) => {
+    e.preventDefault();
+    if (!manualForm.full_name || !manualForm.email || !manualForm.phone || !manualForm.pickup_location || !manualForm.dropoff_location || !manualForm.pickup_date || !manualForm.pickup_time) {
+      alert("Please fill in all required customer, route, and timing details.");
+      return;
+    }
+
+    setCreateLoading(true);
+    try {
+      const created = await createBooking(manualForm);
+      setBookings(prev => [created, ...prev]);
+      setCreateModalOpen(false);
+      showToast(`Manual booking ${created.reference_code} created successfully.`);
+      // Reset form
+      setManualForm({
+        full_name: '',
+        email: '',
+        phone: '',
+        service_type: 'Airport Transportation',
+        trip_type: 'one_way',
+        pickup_location: '',
+        dropoff_location: '',
+        pickup_date: new Date().toISOString().split('T')[0],
+        pickup_time: '12:00',
+        return_date: '',
+        return_time: '',
+        passengers: 1,
+        luggage: 1,
+        vehicle_preference: 'Executive Luxury Sedan',
+        airport_code: 'MDT',
+        flight_type: 'arrival',
+        airline: '',
+        flight_number: '',
+        special_requests: '',
+        customer_notes: ''
+      });
+    } catch (err) {
+      console.error("Manual booking creation failed:", err);
+      alert("Failed to create manual booking.");
+    } finally {
+      setCreateLoading(false);
+    }
+  };
+
   const hasActiveFilters = statusFilter !== "All" || Boolean(dateFilter) || Boolean(searchTerm);
 
   return (
@@ -172,6 +242,15 @@ const AdminBookingsPage = () => {
             className="text-xs"
           >
             <RefreshCw className="w-3.5 h-3.5 mr-1.5" /> Refresh List
+          </Button>
+
+          <Button
+            variant="primary"
+            size="sm"
+            onClick={() => setCreateModalOpen(true)}
+            className="text-xs font-semibold"
+          >
+            <Plus className="w-3.5 h-3.5 mr-1.5" /> New Manual Booking
           </Button>
         </div>
       </div>
@@ -470,6 +549,304 @@ const AdminBookingsPage = () => {
           onUpdated={handleBookingUpdated}
           onDeleted={handleBookingDeleted}
         />
+      )}
+
+      {/* Manual Booking Creation Modal */}
+      {createModalOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
+          onClick={() => setCreateModalOpen(false)}
+        >
+          <div
+            className="bg-luxury-surface border border-luxury-border rounded-2xl max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl animate-scale-up"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Header */}
+            <div className="shrink-0 p-4 sm:p-5 border-b border-luxury-border flex items-center justify-between bg-luxury-surface">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-lg bg-luxury-gold/10 border border-luxury-gold/30 flex items-center justify-center text-luxury-gold">
+                  <Plus className="w-4 h-4" />
+                </div>
+                <div>
+                  <h3 className="font-serif text-lg font-bold text-luxury-textPrimary">
+                    Create Manual Booking Request
+                  </h3>
+                  <span className="text-[11px] text-luxury-textSecondary">
+                    Record telephone or walk-in executive journey reservation directly into dispatch log.
+                  </span>
+                </div>
+              </div>
+
+              <button
+                onClick={() => setCreateModalOpen(false)}
+                className="p-1.5 rounded-lg text-luxury-textSecondary hover:text-luxury-textPrimary hover:bg-luxury-card"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Scrollable Form Body */}
+            <form onSubmit={handleManualFormSubmit} className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 text-xs">
+              {/* Customer Contact */}
+              <div className="bg-luxury-card border border-luxury-border rounded-xl p-4 space-y-3">
+                <span className="text-[11px] uppercase tracking-wider font-semibold text-luxury-gold block">
+                  1. Customer Contact Details
+                </span>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label className="block text-[11px] text-luxury-textSecondary mb-1 font-medium">
+                      Full Name *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={manualForm.full_name}
+                      onChange={(e) => setManualForm(prev => ({ ...prev, full_name: e.target.value }))}
+                      placeholder="e.g. John Doe"
+                      className="w-full bg-luxury-surface border border-luxury-border rounded-lg px-3 py-2 text-xs text-luxury-textPrimary focus:border-luxury-gold focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] text-luxury-textSecondary mb-1 font-medium">
+                      Email Address *
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      value={manualForm.email}
+                      onChange={(e) => setManualForm(prev => ({ ...prev, email: e.target.value }))}
+                      placeholder="client@domain.com"
+                      className="w-full bg-luxury-surface border border-luxury-border rounded-lg px-3 py-2 text-xs text-luxury-textPrimary focus:border-luxury-gold focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] text-luxury-textSecondary mb-1 font-medium">
+                      Phone Number *
+                    </label>
+                    <input
+                      type="tel"
+                      required
+                      value={manualForm.phone}
+                      onChange={(e) => setManualForm(prev => ({ ...prev, phone: e.target.value }))}
+                      placeholder="+1 (717) 555-0100"
+                      className="w-full bg-luxury-surface border border-luxury-border rounded-lg px-3 py-2 text-xs text-luxury-textPrimary focus:border-luxury-gold focus:outline-none"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Journey Itinerary */}
+              <div className="bg-luxury-card border border-luxury-border rounded-xl p-4 space-y-3">
+                <span className="text-[11px] uppercase tracking-wider font-semibold text-luxury-gold block">
+                  2. Journey Itinerary & Timing
+                </span>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-[11px] text-luxury-textSecondary mb-1 font-medium">
+                      Service Type
+                    </label>
+                    <select
+                      value={manualForm.service_type}
+                      onChange={(e) => setManualForm(prev => ({ ...prev, service_type: e.target.value }))}
+                      className="w-full bg-luxury-surface border border-luxury-border rounded-lg px-3 py-2 text-xs text-luxury-textPrimary focus:border-luxury-gold focus:outline-none"
+                    >
+                      <option value="Airport Transportation">Airport Transportation</option>
+                      <option value="Corporate & Executive Travel">Corporate & Executive Travel</option>
+                      <option value="Private Hourly Chauffeur">Private Hourly Chauffeur</option>
+                      <option value="Hotel Transfers">Hotel Transfers</option>
+                      <option value="Weddings">Weddings & Special Events</option>
+                      <option value="Long-Distance Travel">Long-Distance Travel</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] text-luxury-textSecondary mb-1 font-medium">
+                      Trip Type
+                    </label>
+                    <select
+                      value={manualForm.trip_type}
+                      onChange={(e) => setManualForm(prev => ({ ...prev, trip_type: e.target.value }))}
+                      className="w-full bg-luxury-surface border border-luxury-border rounded-lg px-3 py-2 text-xs text-luxury-textPrimary focus:border-luxury-gold focus:outline-none"
+                    >
+                      <option value="one_way">One-Way Journey</option>
+                      <option value="round_trip">Round-Trip Itinerary</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-[11px] text-luxury-textSecondary mb-1 font-medium">
+                      Pickup Address *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={manualForm.pickup_location}
+                      onChange={(e) => setManualForm(prev => ({ ...prev, pickup_location: e.target.value }))}
+                      placeholder="e.g. 100 Hotel Rd, Hershey, PA"
+                      className="w-full bg-luxury-surface border border-luxury-border rounded-lg px-3 py-2 text-xs text-luxury-textPrimary focus:border-luxury-gold focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] text-luxury-textSecondary mb-1 font-medium">
+                      Destination Address *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={manualForm.dropoff_location}
+                      onChange={(e) => setManualForm(prev => ({ ...prev, dropoff_location: e.target.value }))}
+                      placeholder="e.g. Philadelphia International Airport (PHL)"
+                      className="w-full bg-luxury-surface border border-luxury-border rounded-lg px-3 py-2 text-xs text-luxury-textPrimary focus:border-luxury-gold focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div>
+                    <label className="block text-[11px] text-luxury-textSecondary mb-1 font-medium">
+                      Pickup Date *
+                    </label>
+                    <input
+                      type="date"
+                      required
+                      value={manualForm.pickup_date}
+                      onChange={(e) => setManualForm(prev => ({ ...prev, pickup_date: e.target.value }))}
+                      className="w-full bg-luxury-surface border border-luxury-border rounded-lg px-2.5 py-2 text-xs text-luxury-textPrimary focus:border-luxury-gold focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] text-luxury-textSecondary mb-1 font-medium">
+                      Pickup Time *
+                    </label>
+                    <input
+                      type="time"
+                      required
+                      value={manualForm.pickup_time}
+                      onChange={(e) => setManualForm(prev => ({ ...prev, pickup_time: e.target.value }))}
+                      className="w-full bg-luxury-surface border border-luxury-border rounded-lg px-2.5 py-2 text-xs text-luxury-textPrimary focus:border-luxury-gold focus:outline-none"
+                    />
+                  </div>
+
+                  {manualForm.trip_type === 'round_trip' && (
+                    <>
+                      <div>
+                        <label className="block text-[11px] text-luxury-textSecondary mb-1 font-medium">
+                          Return Date *
+                        </label>
+                        <input
+                          type="date"
+                          required
+                          value={manualForm.return_date}
+                          onChange={(e) => setManualForm(prev => ({ ...prev, return_date: e.target.value }))}
+                          className="w-full bg-luxury-surface border border-luxury-border rounded-lg px-2.5 py-2 text-xs text-luxury-textPrimary focus:border-luxury-gold focus:outline-none"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] text-luxury-textSecondary mb-1 font-medium">
+                          Return Time *
+                        </label>
+                        <input
+                          type="time"
+                          required
+                          value={manualForm.return_time}
+                          onChange={(e) => setManualForm(prev => ({ ...prev, return_time: e.target.value }))}
+                          className="w-full bg-luxury-surface border border-luxury-border rounded-lg px-2.5 py-2 text-xs text-luxury-textPrimary focus:border-luxury-gold focus:outline-none"
+                        />
+                      </div>
+                    </>
+                  )}
+                </div>
+              </div>
+
+              {/* Vehicle & Specs */}
+              <div className="bg-luxury-card border border-luxury-border rounded-xl p-4 space-y-3">
+                <span className="text-[11px] uppercase tracking-wider font-semibold text-luxury-gold block">
+                  3. Vehicle & Passenger Capacity
+                </span>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label className="block text-[11px] text-luxury-textSecondary mb-1 font-medium">
+                      Preferred Vehicle
+                    </label>
+                    <select
+                      value={manualForm.vehicle_preference}
+                      onChange={(e) => setManualForm(prev => ({ ...prev, vehicle_preference: e.target.value }))}
+                      className="w-full bg-luxury-surface border border-luxury-border rounded-lg px-3 py-2 text-xs text-luxury-textPrimary focus:border-luxury-gold focus:outline-none"
+                    >
+                      <option value="Executive Luxury Sedan">Executive Luxury Sedan (3 Pax)</option>
+                      <option value="Executive Luxury SUV">Executive Luxury SUV (6 Pax)</option>
+                      <option value="Executive Jet Sprinter">Executive Jet Sprinter (14 Pax)</option>
+                      <option value="Executive Stretch Limousine">Executive Stretch Limousine (10 Pax)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-[11px] text-luxury-textSecondary mb-1 font-medium">
+                      Passengers
+                    </label>
+                    <input
+                      type="number"
+                      min="1"
+                      max="20"
+                      value={manualForm.passengers}
+                      onChange={(e) => setManualForm(prev => ({ ...prev, passengers: parseInt(e.target.value) || 1 }))}
+                      className="w-full bg-luxury-surface border border-luxury-border rounded-lg px-3 py-2 text-xs text-luxury-textPrimary focus:border-luxury-gold focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] text-luxury-textSecondary mb-1 font-medium">
+                      Luggage Items
+                    </label>
+                    <input
+                      type="number"
+                      min="0"
+                      max="30"
+                      value={manualForm.luggage}
+                      onChange={(e) => setManualForm(prev => ({ ...prev, luggage: parseInt(e.target.value) || 0 }))}
+                      className="w-full bg-luxury-surface border border-luxury-border rounded-lg px-3 py-2 text-xs text-luxury-textPrimary focus:border-luxury-gold focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] text-luxury-textSecondary mb-1 font-medium">
+                    Special Chauffeur / Itinerary Requests
+                  </label>
+                  <textarea
+                    rows="2"
+                    value={manualForm.special_requests}
+                    onChange={(e) => setManualForm(prev => ({ ...prev, special_requests: e.target.value }))}
+                    placeholder="Child seats, meet & greet, intermediate stops, toll preferences..."
+                    className="w-full bg-luxury-surface border border-luxury-border rounded-lg p-2.5 text-xs text-luxury-textPrimary focus:border-luxury-gold focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              {/* Modal Footer */}
+              <div className="pt-2 flex items-center justify-end gap-3">
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => setCreateModalOpen(false)}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  type="submit"
+                  variant="primary"
+                  size="sm"
+                  loading={createLoading}
+                  className="font-bold text-xs"
+                >
+                  Create & Record Booking
+                </Button>
+              </div>
+            </form>
+          </div>
+        </div>
       )}
     </div>
   );
