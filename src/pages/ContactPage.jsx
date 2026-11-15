@@ -52,7 +52,7 @@ const ContactPage = () => {
         title="We're Here to Assist Your Journey."
         subtitle="Our dispatch team and client concierge are at your service for corporate inquiries, custom regional itineraries, and reservation assistance."
         breadcrumb={[{ name: "Contact" }]}
-        backgroundImage="/images/custom/service-chauffeur.jpg"
+        backgroundImage="/images/custom/service-chauffeur.webp"
       />
 
       {/* Main Contact Section */}

@@ -171,4 +171,27 @@
     font-size: clamp(1.85rem, 3.5vw + 0.5rem, 3.25rem);
     line-height: 1.15;
   }
+
+  /* 60fps / 120fps GPU Hardware Acceleration Utilities */
+  .gpu-accelerate {
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+    will-change: transform, opacity;
+  }
+
+  /* Content Visibility for massive rendering speed boost on long pages */
+  .content-visibility-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 800px;
+  }
+
+  .optimize-composite {
+    contain: layout style paint;
+  }
+
+  .momentum-scroll {
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
 }

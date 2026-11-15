@@ -14,7 +14,7 @@ const services = [
     serviceParam: "Airport Transportation",
     title: "Airport Transfers",
     icon: Plane,
-    image: "/images/custom/service-airport.jpg",
+    image: "/images/custom/service-airport.webp",
     description: "Flawless arrivals and timely departures for all major regional commercial hubs including MDT, PHL, JFK, LGA, and EWR, as well as private aviation FBOs. Your chauffeur monitors flight radar, provides inside baggage-claim meet and greet, and handles all luggage with white-glove care.",
     benefits: [
       "Curbside or inside baggage-claim meet and greet with executive placard",
@@ -29,7 +29,7 @@ const services = [
     serviceParam: "Corporate & Executive Travel",
     title: "Corporate Transportation",
     icon: Briefcase,
-    image: "/images/custom/service-corporate.jpg",
+    image: "/images/custom/service-corporate.webp",
     description: "Engineered specifically for C-suite executives, board members, and visiting corporate delegations requiring seamless punctuality, mobile office productivity, and absolute discretion between meetings, headquarters, and financial districts.",
     benefits: [
       "Strict non-disclosure standards for confidential business conversations",
@@ -44,7 +44,7 @@ const services = [
     serviceParam: "Private Hourly Chauffeur",
     title: "Private Chauffeur Service",
     icon: Clock,
-    image: "/images/custom/service-chauffeur.jpg",
+    image: "/images/custom/service-chauffeur.webp",
     description: "Dedicated as-directed hourly service with an immaculate luxury vehicle and professional chauffeur on continuous standby. Depart at your leisure, alter stops dynamically, and experience complete flexibility without parking concerns or rideshare delays.",
     benefits: [
       "Chauffeur and vehicle remain exclusively dedicated on-site throughout your booking",
@@ -89,7 +89,7 @@ const services = [
     serviceParam: "Special Events Transportation",
     title: "Special Events & Galas",
     icon: Award,
-    image: "/images/custom/service-events.jpg",
+    image: "/images/custom/service-events.webp",
     description: "Red-carpet arrivals for milestone galas, charity balls, theatrical openings, sporting championships, and high-profile private celebrations. Arrive refreshed and make an unforgettable statement without traffic or parking stress.",
     benefits: [
       "Guaranteed priority venue drop-off and staged curbside departures",
@@ -104,7 +104,7 @@ const services = [
     serviceParam: "Corporate & Executive Travel",
     title: "Long-Distance Travel",
     icon: Compass,
-    image: "/images/custom/fleet-escalade-front.jpg",
+    image: "/images/custom/fleet-escalade-front.webp",
     description: "Private, comfortable intercity ground travel connecting Pennsylvania directly with New York City, New Jersey, Washington D.C., and Maryland. Skip crowded Amtrak trains, airport security queues, and regional flight cancellations in total private comfort.",
     benefits: [
       "Non-stop point-to-point transit on your exact schedule with zero layovers",
@@ -140,7 +140,7 @@ const ServicesPage = () => {
               serviceParam: s.serviceParam || s.title,
               title: s.title,
               icon: iconMap[s.title] || Briefcase,
-              image: s.image || '/images/custom/service-corporate.jpg',
+              image: s.image || '/images/custom/service-corporate.webp',
               description: s.description,
               benefits: Array.isArray(s.benefits) ? s.benefits : [],
               price_display: s.price_display
@@ -160,7 +160,7 @@ const ServicesPage = () => {
         title="Exceptional Transportation for Every Occasion."
         subtitle="Explore our comprehensive range of private chauffeur and executive ground transportation services across the Mid-Atlantic."
         breadcrumb={[{ name: "Services" }]}
-        backgroundImage="/images/custom/hero-jet-limo.jpg"
+        backgroundImage="/images/custom/hero-jet-limo.webp"
       />
 
       {/* 2. Introduction */}

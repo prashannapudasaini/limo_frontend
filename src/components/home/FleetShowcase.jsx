@@ -6,22 +6,22 @@ const fleetCards = [
   {
     id: 'sedan',
     name: 'Executive Sedan',
-    exteriorImage: '/images/custom/fleet-sedan.jpg',
-    cabinImage: '/images/custom/why-passenger.jpg',
+    exteriorImage: '/images/custom/fleet-sedan.webp',
+    cabinImage: '/images/custom/why-passenger.webp',
     cabinFeature: 'First-Class Nappa Leather Recliners • Acoustic Isolation',
     passengers: 3,
     luggage: 3,
-    link: '/fleet'
+    link: '/vehicles'
   },
   {
     id: 'suv',
     name: 'Luxury SUV',
-    exteriorImage: '/images/custom/fleet-suv.jpg',
-    cabinImage: '/images/custom/service-events.jpg',
+    exteriorImage: '/images/custom/fleet-suv.webp',
+    cabinImage: '/images/custom/service-events.webp',
     cabinFeature: 'VIP Executive Staging • Extended Wheelbase Legroom',
     passengers: 6,
     luggage: 6,
-    link: '/fleet'
+    link: '/vehicles'
   }
 ];
 
@@ -38,18 +38,24 @@ const FleetShowcase = () => {
   };
 
   return (
-    <section className="py-20 md:py-28 bg-[#0B0B0C] text-white relative overflow-hidden border-t border-[#1E1E22]">
+    <section 
+      className="py-20 md:py-28 bg-[#0B0B0C] text-white relative overflow-hidden border-t border-[#1E1E22] content-visibility-auto"
+      aria-label="Everest Executive Limousine - Luxury Chauffeur Fleet"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Column: Dramatic Escalade Front + Text Block */}
           <div className="lg:col-span-6 relative flex flex-col justify-between">
-            {/* Escalade Front Image */}
-            <div className="relative rounded-2xl overflow-hidden mb-8 border border-white/10 shadow-2xl bg-black group">
+            {/* Escalade Front Image with WebP & Async Decoding */}
+            <div className="relative rounded-2xl overflow-hidden mb-8 border border-white/10 shadow-2xl bg-black group gpu-accelerate">
               <img
-                src="/images/custom/fleet-escalade-front.jpg"
-                alt="Cadillac Escalade Executive Grille and LED Headlights"
+                src="/images/custom/fleet-escalade-front.webp"
+                alt="Cadillac Escalade ESV Executive Chauffeur SUV - Front Grille and LED Lighting"
                 className="w-full h-64 sm:h-80 object-cover object-center filter brightness-95 group-hover:scale-105 transition-transform duration-700"
                 loading="lazy"
+                decoding="async"
+                width="600"
+                height="320"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0C] via-transparent to-transparent opacity-80" />
             </div>

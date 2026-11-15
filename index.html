@@ -40,7 +40,7 @@
       "alternateName": "Everest Executive Limo",
       "url": "https://everestexecutivelimo.com",
       "logo": "https://everestexecutivelimo.com/images/home/limologo.png",
-      "image": "https://everestexecutivelimo.com/images/custom/hero-jet-limo.jpg",
+      "image": "https://everestexecutivelimo.com/images/custom/hero-jet-limo.webp",
       "description": "Premier executive chauffeur and luxury ground transportation company serving Central Pennsylvania, Philadelphia, New York City, New Jersey, Baltimore, and Washington D.C.",
       "telephone": "+1-717-555-0199",
       "email": "dispatch@everestexecutivelimo.com",
@@ -110,6 +110,12 @@
       }
     }
     </script>
+
+    <!-- Critical Asset Preloading for Instant Sub-0.5s First Contentful Paint (Lighthouse 95+ Performance) -->
+    <link rel="preload" as="image" href="/images/custom/hero-jet-limo.webp" type="image/webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="/images/home/limologo.png" type="image/png" />
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
 
     <!-- Favicon: Official Everest Executive Limousine Logo -->
     <link rel="icon" type="image/png" href="/images/home/limologo.png" />

@@ -20,7 +20,7 @@ const AdminServicesPage = () => {
     serviceParam: '',
     price_display: 'Starting from $195',
     hourly_rate: '115',
-    image: '/images/custom/service-corporate.jpg',
+    image: '/images/custom/service-corporate.webp',
     description: '',
     benefits: '',
     featured: false,
@@ -56,7 +56,7 @@ const AdminServicesPage = () => {
       serviceParam: '',
       price_display: 'Starting from $195',
       hourly_rate: '115',
-      image: '/images/custom/service-corporate.jpg',
+      image: '/images/custom/service-corporate.webp',
       description: '',
       benefits: 'Curbside or baggage claim meet and greet\nFlight schedule tracking\nDedicated luggage handling',
       featured: false,
@@ -203,7 +203,7 @@ const AdminServicesPage = () => {
               {/* Photo */}
               <div className="relative aspect-video w-full bg-black overflow-hidden">
                 <img
-                  src={svc.image || '/images/custom/service-corporate.jpg'}
+                  src={svc.image || '/images/custom/service-corporate.webp'}
                   alt={svc.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
@@ -366,7 +366,7 @@ const AdminServicesPage = () => {
                     required
                     value={formData.image}
                     onChange={(e) => setFormData(prev => ({ ...prev, image: e.target.value }))}
-                    placeholder="/images/custom/service-airport.jpg"
+                    placeholder="/images/custom/service-airport.webp"
                     className="w-full bg-luxury-card border border-luxury-border rounded-xl px-3.5 py-2.5 text-xs text-luxury-textPrimary focus:outline-none focus:border-luxury-gold"
                   />
                 </div>

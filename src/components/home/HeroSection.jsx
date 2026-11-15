@@ -37,7 +37,7 @@ const HeroSection = () => {
     primary_cta_link: '/book-now',
     secondary_cta_text: 'Explore Vehicles',
     secondary_cta_link: '/vehicles',
-    background_image: '/images/custom/hero-jet-limo.jpg'
+    background_image: '/images/custom/hero-jet-limo.webp'
   });
 
   useEffect(() => {
@@ -61,15 +61,25 @@ const HeroSection = () => {
   };
 
   return (
-    <section className="relative min-h-screen flex flex-col justify-between pt-32 pb-6 overflow-hidden bg-[#0B0B0C] text-white">
-      {/* Background Photography: Jet & Chauffeur holding door with Gentle Ken Burns Motion */}
+    <section 
+      className="relative min-h-screen flex flex-col justify-between pt-32 pb-6 overflow-hidden bg-[#0B0B0C] text-white"
+      aria-label="Everest Executive Limousine - Premier Airport & Corporate Chauffeur Transportation"
+    >
+      {/* Background Photography: Jet & Chauffeur holding door with Gentle Ken Burns Motion (WebP Optimized) */}
       <div className="absolute inset-0 z-0 overflow-hidden">
-        <img
-          src={heroData.background_image || '/images/custom/hero-jet-limo.jpg'}
-          alt="Everest Executive Chauffeur & Private Jet on Tarmac"
-          className="w-full h-full object-cover object-[75%_center] lg:object-center filter brightness-[0.62] contrast-[1.12] animate-kenburns origin-center will-change-transform"
-          loading="eager"
-        />
+        <picture>
+          <source srcSet="/images/custom/hero-jet-limo.webp" type="image/webp" />
+          <img
+            src={heroData.background_image || '/images/custom/hero-jet-limo.webp'}
+            alt="Everest Executive Limousine - Private Jet Tarmac Chauffeur Service for MDT, PHL, JFK, EWR"
+            className="w-full h-full object-cover object-[75%_center] lg:object-center filter brightness-[0.62] contrast-[1.12] animate-kenburns origin-center will-change-transform gpu-accelerate"
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+            width="1920"
+            height="1080"
+          />
+        </picture>
         {/* Cinematic gradients framing the typography */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#0B0B0C]/95 via-[#0B0B0C]/75 to-transparent w-full lg:w-[65%]" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0C] via-transparent to-black/60" />

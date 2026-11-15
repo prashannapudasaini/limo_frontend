@@ -68,22 +68,25 @@ const WhyChooseUs = () => {
             </div>
           </div>
 
-          {/* Right Column: Passenger in Executive Leather Rear Cabin */}
+          {/* Right Column: Passenger in Executive Leather Rear Cabin (WebP & GPU Accelerated) */}
           <div className="lg:col-span-5 relative">
-            <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-[#2A2A2E] bg-zinc-900 group">
+            <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-[#2A2A2E] bg-zinc-900 group gpu-accelerate">
               <img
-                src="/images/custom/why-passenger.jpg"
-                alt="Executive passenger relaxing in luxury leather chauffeur cabin"
+                src="/images/custom/why-passenger.webp"
+                alt="Executive VIP passenger relaxing in luxury leather rear cabin - Everest Executive Limousine"
                 className="w-full h-[400px] sm:h-[480px] lg:h-[520px] object-cover object-center group-hover:scale-105 transition-transform duration-700 filter brightness-95"
                 loading="lazy"
+                decoding="async"
+                width="600"
+                height="520"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
               <div className="absolute bottom-6 left-6 right-6 p-4 rounded-xl bg-black/80 backdrop-blur-md border border-white/10">
                 <span className="text-[10px] uppercase tracking-widest text-[#C5A46D] font-bold block mb-1">
-                  FIRST-CLASS CABIN
+                  FIRST-CLASS EXECUTIVE CABIN
                 </span>
                 <p className="text-xs text-zinc-300">
-                  Quiet acoustic isolation, Nappa leather seating, and USB-C laptop power.
+                  Quiet acoustic isolation, Nappa leather seating, complimentary bottled water, and USB-C laptop power.
                 </p>
               </div>
             </div>

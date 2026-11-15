@@ -51,14 +51,20 @@ const AirportCoverage = () => {
       .catch(err => console.warn('Could not load home airports:', err));
   }, []);
   return (
-    <section className="py-20 md:py-28 bg-[#0B0B0C] text-white relative overflow-hidden border-t border-[#1E1E22]">
-      {/* Background Airport Tarmac & Lights Photography */}
+    <section 
+      className="py-20 md:py-28 bg-[#0B0B0C] text-white relative overflow-hidden border-t border-[#1E1E22] content-visibility-auto"
+      aria-label="Airport Transportation and Commercial FBO Terminal Transfers"
+    >
+      {/* Background Airport Tarmac & Lights Photography (WebP & GPU Accelerated) */}
       <div className="absolute inset-0 z-0">
         <img
-          src="/images/custom/airport-tarmac.jpg"
-          alt="Airport Runway and Tarmac Twilight"
-          className="w-full h-full object-cover object-center filter brightness-[0.22] contrast-[1.2]"
+          src="/images/custom/airport-tarmac.webp"
+          alt="Everest Executive Limousine - Airport Runway and FBO Private Tarmac Twilight Staging"
+          className="w-full h-full object-cover object-center filter brightness-[0.22] contrast-[1.2] gpu-accelerate"
           loading="lazy"
+          decoding="async"
+          width="1920"
+          height="1080"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0B0B0C] via-[#0B0B0C]/90 to-[#0B0B0C]/75" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0C] via-transparent to-[#0B0B0C]" />

@@ -16,7 +16,7 @@ const VEHICLES_DATABASE = [
     priceFlat: 195,
     priceHourly: 115,
     priceDisplay: 'From $195 Flat • $115/hr',
-    image: '/images/custom/fleet-sedan.jpg',
+    image: '/images/custom/fleet-sedan.webp',
     legroom: '42.5 in Executive Lounge',
     noiseLevel: '< 61 dB Acoustic Glass',
     amenities: ['In-Cabin Wi-Fi 6', 'Nappa Leather Recliners', 'Fiji® Water', 'Acoustic Glass'],
@@ -33,7 +33,7 @@ const VEHICLES_DATABASE = [
     priceFlat: 265,
     priceHourly: 145,
     priceDisplay: 'From $265 Flat • $145/hr',
-    image: '/images/custom/fleet-escalade-front.jpg',
+    image: '/images/custom/fleet-escalade-front.webp',
     legroom: '44.0 in ESV Long Wheelbase',
     noiseLevel: '< 63 dB Acoustic Cabin',
     amenities: ['Extended Trunk Luggage Hold', 'Ventilated Captain Chairs', '110V Laptop Power', 'Privacy Tint'],
@@ -50,7 +50,7 @@ const VEHICLES_DATABASE = [
     priceFlat: 255,
     priceHourly: 140,
     priceDisplay: 'From $255 Flat • $140/hr',
-    image: '/images/custom/fleet-suv.jpg',
+    image: '/images/custom/fleet-suv.webp',
     legroom: '43.8 in Extended Cabin',
     noiseLevel: '< 62 dB Whisper Quiet',
     amenities: ['Perfect Position Seating', 'Revel Ultima Audio', 'Panoramic Vista Roof', 'Wi-Fi Hotspot'],
@@ -67,7 +67,7 @@ const VEHICLES_DATABASE = [
     priceFlat: 195,
     priceHourly: 115,
     priceDisplay: 'From $195 Flat • $115/hr',
-    image: '/images/custom/service-corporate.jpg',
+    image: '/images/custom/service-corporate.webp',
     legroom: '42.8 in Rear Executive Lounge',
     noiseLevel: '< 60 dB Dual Acoustic Panes',
     amenities: ['Executive Rear Lounge', 'Sky Lounge LED Roof', 'Bowers & Wilkins Sound', 'Fast USB-C'],
@@ -84,7 +84,7 @@ const VEHICLES_DATABASE = [
     priceFlat: 395,
     priceHourly: 225,
     priceDisplay: 'From $395 Flat • $225/hr',
-    image: '/images/custom/service-chauffeur.jpg',
+    image: '/images/custom/service-chauffeur.webp',
     legroom: '6\'4" Standing Headroom',
     noiseLevel: '< 64 dB Partition Isolated',
     amenities: ['6\'4" Standing Height', '43" 4K Smart Media Monitor', 'Executive Worktables', 'Partition'],
@@ -101,7 +101,7 @@ const VEHICLES_DATABASE = [
     priceFlat: 350,
     priceHourly: 185,
     priceDisplay: 'From $350 Flat • $185/hr',
-    image: '/images/custom/hero-jet-limo.jpg',
+    image: '/images/custom/hero-jet-limo.webp',
     legroom: 'Presidential J-Lounge',
     noiseLevel: '< 60 dB Full Partition',
     amenities: ['Fiber-Optic Starlight Ceiling', 'Champagne Beverage Console', 'Full Privacy Partition', 'Surround Sound'],
@@ -118,7 +118,7 @@ const VEHICLES_DATABASE = [
     priceFlat: 235,
     priceHourly: 130,
     priceDisplay: 'From $235 Flat • $130/hr',
-    image: '/images/custom/fleet-suv.jpg',
+    image: '/images/custom/fleet-suv.webp',
     legroom: '42.0 in Extended Cabin',
     noiseLevel: '< 64 dB Acoustic Glass',
     amenities: ['Max Cargo Volume', 'Magnetic Ride Control', 'Tri-Zone Climate', 'Device Power Strip'],
@@ -135,7 +135,7 @@ const VEHICLES_DATABASE = [
     priceFlat: 185,
     priceHourly: 105,
     priceDisplay: 'From $185 Flat • $105/hr',
-    image: '/images/custom/fleet-sedan.jpg',
+    image: '/images/custom/fleet-sedan.webp',
     legroom: '40.4 in Executive Rear',
     noiseLevel: '< 62 dB Bose Active Noise Cancel',
     amenities: ['Bose Panaray 34-Speaker Audio', 'Rear Sunshades', 'Quad-Zone Climate', 'Pure Leather'],
@@ -152,7 +152,7 @@ const VEHICLES_DATABASE = [
     priceFlat: 245,
     priceHourly: 135,
     priceDisplay: 'From $245 Flat • $135/hr',
-    image: '/images/custom/fleet-escalade-front.jpg',
+    image: '/images/custom/fleet-escalade-front.webp',
     legroom: '43.5 in High-Roof Executive',
     noiseLevel: '< 63 dB QuietTuning Tech',
     amenities: ['Alpine Umber Leather', 'Dual Rear Touchscreens', 'Air Ride Adaptive Suspension', 'Wi-Fi 6'],
@@ -169,7 +169,7 @@ const VEHICLES_DATABASE = [
     priceFlat: 285,
     priceHourly: 165,
     priceDisplay: 'From $285 Flat • $165/hr',
-    image: '/images/custom/service-chauffeur.jpg',
+    image: '/images/custom/service-chauffeur.webp',
     legroom: 'Conference Face-to-Face Cabin',
     noiseLevel: '< 64 dB Luxury Passenger Van',
     amenities: ['Conference-Style Seating', 'Dual Electric Sliding Doors', 'Dedicated Luggage Bay', 'Wi-Fi'],
@@ -186,7 +186,7 @@ const VEHICLES_DATABASE = [
     priceFlat: 375,
     priceHourly: 195,
     priceDisplay: 'From $375 Flat • $195/hr',
-    image: '/images/custom/service-events.jpg',
+    image: '/images/custom/service-events.webp',
     legroom: '12-Passenger Extended Lounge',
     noiseLevel: '< 61 dB Privacy Partition',
     amenities: ['Color-Changing Neon Lights', 'Mirrored Starlight Ceiling', 'High-Output Subwoofers', 'Bar Console'],
@@ -203,7 +203,7 @@ const VEHICLES_DATABASE = [
     priceFlat: 550,
     priceHourly: 275,
     priceDisplay: 'From $550 Flat • $275/hr',
-    image: '/images/custom/airport-tarmac.jpg',
+    image: '/images/custom/airport-tarmac.webp',
     legroom: 'First-Class Coach Pitch (38 in)',
     noiseLevel: '< 65 dB Commercial Tour Grade',
     amenities: ['High-Back Leather Recliners', 'Overhead Parcel Racks', 'PA Sound System', 'Underfloor Cargo Hold'],
@@ -253,7 +253,7 @@ const VehiclesPage = () => {
         "@context": "https://schema.org",
         "@type": "AutoRental",
         "name": "Everest Executive Limousine Vehicles",
-        "image": "https://everestexecutivelimo.com/images/custom/hero-jet-limo.jpg",
+        "image": "https://everestexecutivelimo.com/images/custom/hero-jet-limo.webp",
         "description": "Executive chauffeur transportation, airport transfers, Cadillac Escalade ESV, and Mercedes-Benz S-Class rentals in PA, NY, NJ, and Washington D.C.",
         "telephone": "+1-717-555-0199",
         "priceRange": "$$$$",
@@ -326,7 +326,7 @@ const VehiclesPage = () => {
         title="Curated Chauffeur Fleet."
         subtitle="Explore our fleet of immaculate sedans, long-wheelbase SUVs, jet sprinters, and presidential stretch limousines. Transparent flat rates, verified passenger & baggage capacities, and instant online reservations."
         breadcrumb={[{ name: "Vehicles" }]}
-        backgroundImage="/images/custom/fleet-escalade-front.jpg"
+        backgroundImage="/images/custom/fleet-escalade-front.webp"
       />
 
       {/* 2. Search, Filter & Live Counter Strip */}
@@ -401,8 +401,8 @@ const VehiclesPage = () => {
         </div>
       </section>
 
-      {/* 3. The 12-Vehicle Grid: 4 per row on Desktop, 3 per row on Mobile! */}
-      <section className="py-10 sm:py-16 bg-[#0B0B0C] relative z-10">
+      {/* 3. The 12-Vehicle Grid: 4 per row on Desktop, 3 per row on Mobile (GPU Accelerated) */}
+      <section className="py-10 sm:py-16 bg-[#0B0B0C] relative z-10 content-visibility-auto">
         <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
           
           {/* Exact Required Grid: grid-cols-3 on mobile, lg:grid-cols-4 on desktop */}
@@ -413,16 +413,19 @@ const VehiclesPage = () => {
               return (
                 <article
                   key={vehicle.id}
-                  className="bg-[#141418] border border-[#24242C] rounded-xl sm:rounded-2xl lg:rounded-3xl overflow-hidden flex flex-col justify-between hover:border-[#C5A46D]/60 hover-luxury-glow transition-all duration-300 shadow-xl group hover:shadow-[0_12px_30px_rgba(197,164,109,0.15)]"
+                  className="bg-[#141418] border border-[#24242C] rounded-xl sm:rounded-2xl lg:rounded-3xl overflow-hidden flex flex-col justify-between hover:border-[#C5A46D]/60 hover-luxury-glow transition-all duration-300 shadow-xl group hover:shadow-[0_12px_30px_rgba(197,164,109,0.15)] gpu-accelerate"
                 >
                   <div>
                     {/* Vehicle Image Container */}
                     <div className="relative aspect-[16/11] w-full overflow-hidden bg-black/60">
                       <img
                         src={vehicle.image}
-                        alt={`${vehicle.name} executive chauffeur vehicle`}
+                        alt={`${vehicle.name} executive chauffeur vehicle - Everest Executive Limousine`}
                         className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 filter brightness-95"
                         loading="lazy"
+                        decoding="async"
+                        width="360"
+                        height="248"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#141418] via-transparent to-transparent opacity-85" />
                       

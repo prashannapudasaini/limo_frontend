@@ -12,7 +12,7 @@ const PrivacyPolicyPage = () => {
         title="Privacy Policy"
         subtitle="How Everest Executive Limousine collects, protects, and handles your personal and itinerary information."
         breadcrumb={[{ name: "Privacy Policy" }]}
-        backgroundImage="/images/custom/service-corporate.jpg"
+        backgroundImage="/images/custom/service-corporate.webp"
       />
 
       {/* Main Document Section */}

@@ -14,7 +14,7 @@ const confirmedAirports = [
     serviceDetails: "Direct executive sedan and SUV service connecting Harrisburg, Hershey, Lancaster, York, and the State Capitol. Full FBO support for AvFlight and private arrivals.",
     pickupInfo: "Curbside staging or inside baggage claim meet-and-greet with executive digital name placard.",
     dropoffInfo: "Direct terminal drop-off right outside airline ticketing counters with immediate luggage unloading.",
-    image: "/images/custom/service-airport.jpg"
+    image: "/images/custom/service-airport.webp"
   },
   {
     code: "PHL",
@@ -24,7 +24,7 @@ const confirmedAirports = [
     serviceDetails: "Serving Terminals A through F and Atlantic Aviation private FBO. Point-to-point non-stop transfers between Central PA, Philadelphia Center City, and South Jersey.",
     pickupInfo: "Baggage claim meet-and-greet or pre-arranged limousine lane pickup outside designated baggage claim zones.",
     dropoffInfo: "Expedited upper-level departures ramp drop-off adjacent to your carrier's check-in gates.",
-    image: "/images/custom/airport-tarmac.jpg"
+    image: "/images/custom/airport-tarmac.webp"
   },
   {
     code: "JFK",
@@ -34,7 +34,7 @@ const confirmedAirports = [
     serviceDetails: "Interstate long-distance transfers connecting Pennsylvania directly to JFK's international terminals. Pre-arranged limousine permits for smooth staging.",
     pickupInfo: "Driver staged in commercial holding lot, dispatched to curbside pickup zone the moment you clear customs and retrieve luggage.",
     dropoffInfo: "Front-row terminal curbside departure drop-off tailored to your airline terminal (Terminals 1, 4, 5, 7, or 8).",
-    image: "/images/custom/hero-jet-limo.jpg"
+    image: "/images/custom/hero-jet-limo.webp"
   },
   {
     code: "LGA",
@@ -44,7 +44,7 @@ const confirmedAirports = [
     serviceDetails: "Serving modernized Terminals A, B, and C. Quiet, stress-free road travel between New York financial centers and Pennsylvania corporate offices.",
     pickupInfo: "Terminal B and C dedicated limousine staging facilities with prompt meet-up coordination via SMS or phone.",
     dropoffInfo: "Direct drop-off at departure gates with driver baggage retrieval and curbside assistance.",
-    image: "/images/custom/service-airport.jpg"
+    image: "/images/custom/service-airport.webp"
   },
   {
     code: "EWR",
@@ -54,7 +54,7 @@ const confirmedAirports = [
     serviceDetails: "Serving Terminals A, B, and C as well as Signature Flight Support FBO. Direct transit along the I-78 and I-95 corridors without train transfers.",
     pickupInfo: "Inside arrivals hall greeting or fast-track ground transportation curbside passenger pickup.",
     dropoffInfo: "Level 3 departure curbside positioning for rapid security access and luggage transfer.",
-    image: "/images/custom/fleet-suv.jpg"
+    image: "/images/custom/fleet-suv.webp"
   },
   {
     code: "BWI",
@@ -64,7 +64,7 @@ const confirmedAirports = [
     serviceDetails: "Serving Central Pennsylvania travelers departing or arriving through BWI Thurgood Marshall Airport and Signature Flight Support.",
     pickupInfo: "Lower level baggage claim passenger loading zones with active flight coordination.",
     dropoffInfo: "Upper level departures roadway with swift unloading directly at ticketing.",
-    image: "/images/custom/fleet-sedan.jpg"
+    image: "/images/custom/fleet-sedan.webp"
   }
 ];
 
@@ -117,7 +117,7 @@ const AirportPage = () => {
         title="Airport Transfers, Elevated."
         subtitle="Enjoy a smooth, quiet, and dependable journey with professional executive ground transportation."
         breadcrumb={[{ name: "Airport Transportation" }]}
-        backgroundImage="/images/custom/hero-jet-limo.jpg"
+        backgroundImage="/images/custom/hero-jet-limo.webp"
       />
 
       {/* 2. Introduction */}
@@ -246,7 +246,7 @@ const AirportPage = () => {
             <div className="lg:col-span-6 relative">
               <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-[#242428] group">
                 <img
-                  src="/images/custom/service-airport.jpg"
+                  src="/images/custom/service-airport.webp"
                   alt="Airport terminal pickup experience"
                   className="w-full h-[440px] sm:h-[500px] object-cover object-center group-hover:scale-105 transition-transform duration-700 filter brightness-95"
                 />

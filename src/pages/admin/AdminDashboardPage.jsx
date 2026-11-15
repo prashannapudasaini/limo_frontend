@@ -316,7 +316,7 @@ const AdminDashboardPage = () => {
                   >
                     <div className="aspect-video w-full rounded-lg overflow-hidden bg-black relative">
                       <img
-                        src={vehicle.image || '/images/custom/fleet-sedan.jpg'}
+                        src={vehicle.image || '/images/custom/fleet-sedan.webp'}
                         alt={vehicle.name}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />

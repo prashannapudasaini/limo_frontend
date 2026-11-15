@@ -23,8 +23,8 @@ const AdminFleetPage = () => {
     base_rate: '195',
     hourly_rate: '115',
     price_display: '$115/hr or from $195',
-    image: '/images/custom/fleet-sedan.jpg',
-    gallery: '/images/custom/fleet-sedan.jpg',
+    image: '/images/custom/fleet-sedan.webp',
+    gallery: '/images/custom/fleet-sedan.webp',
     description: '',
     features: '',
     featured: false,
@@ -63,8 +63,8 @@ const AdminFleetPage = () => {
       base_rate: '195',
       hourly_rate: '115',
       price_display: '$115/hr or from $195',
-      image: '/images/custom/fleet-sedan.jpg',
-      gallery: '/images/custom/fleet-sedan.jpg',
+      image: '/images/custom/fleet-sedan.webp',
+      gallery: '/images/custom/fleet-sedan.webp',
       description: '',
       features: 'Acoustic noise-insulated double glazing\nHandcrafted leather seating\nComplimentary Wi-Fi\nChilled bottled water',
       featured: false,
@@ -224,7 +224,7 @@ const AdminFleetPage = () => {
               {/* Photo */}
               <div className="relative aspect-video w-full bg-black overflow-hidden">
                 <img
-                  src={v.image || '/images/custom/fleet-sedan.jpg'}
+                  src={v.image || '/images/custom/fleet-sedan.webp'}
                   alt={v.name}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
@@ -431,7 +431,7 @@ const AdminFleetPage = () => {
                     required
                     value={formData.image}
                     onChange={(e) => setFormData(prev => ({ ...prev, image: e.target.value }))}
-                    placeholder="/images/custom/fleet-sedan.jpg"
+                    placeholder="/images/custom/fleet-sedan.webp"
                     className="w-full bg-luxury-card border border-luxury-border rounded-xl px-3.5 py-2.5 text-xs text-luxury-textPrimary focus:outline-none focus:border-luxury-gold"
                   />
                 </div>

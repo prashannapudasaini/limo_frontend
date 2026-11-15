@@ -13,9 +13,9 @@ const fleetData = [
     category: "Sedan",
     passengers: 3,
     luggage: 3,
-    exteriorImage: "/images/custom/fleet-sedan.jpg",
-    cabinImage: "/images/custom/why-passenger.jpg",
-    image: "/images/custom/fleet-sedan.jpg",
+    exteriorImage: "/images/custom/fleet-sedan.webp",
+    cabinImage: "/images/custom/why-passenger.webp",
+    image: "/images/custom/fleet-sedan.webp",
     price_display: "From $195 (All-Inclusive)",
     largeBags: 3,
     carryOns: 3,
@@ -39,9 +39,9 @@ const fleetData = [
     category: "SUV",
     passengers: 6,
     luggage: 6,
-    exteriorImage: "/images/custom/fleet-suv.jpg",
-    cabinImage: "/images/custom/fleet-escalade-front.jpg",
-    image: "/images/custom/fleet-suv.jpg",
+    exteriorImage: "/images/custom/fleet-suv.webp",
+    cabinImage: "/images/custom/fleet-escalade-front.webp",
+    image: "/images/custom/fleet-suv.webp",
     price_display: "From $265 (All-Inclusive)",
     largeBags: 6,
     carryOns: 6,
@@ -65,9 +65,9 @@ const fleetData = [
     category: "Executive Van",
     passengers: 14,
     luggage: 12,
-    exteriorImage: "/images/custom/service-chauffeur.jpg",
-    cabinImage: "/images/custom/service-corporate.jpg",
-    image: "/images/custom/service-chauffeur.jpg",
+    exteriorImage: "/images/custom/service-chauffeur.webp",
+    cabinImage: "/images/custom/service-corporate.webp",
+    image: "/images/custom/service-chauffeur.webp",
     price_display: "From $395 (All-Inclusive)",
     largeBags: 12,
     carryOns: 14,
@@ -91,9 +91,9 @@ const fleetData = [
     category: "Limousine",
     passengers: 10,
     luggage: 6,
-    exteriorImage: "/images/custom/hero-jet-limo.jpg",
-    cabinImage: "/images/custom/service-events.jpg",
-    image: "/images/custom/hero-jet-limo.jpg",
+    exteriorImage: "/images/custom/hero-jet-limo.webp",
+    cabinImage: "/images/custom/service-events.webp",
+    image: "/images/custom/hero-jet-limo.webp",
     price_display: "From $350 (All-Inclusive)",
     largeBags: 6,
     carryOns: 6,
@@ -159,7 +159,7 @@ const FleetPage = () => {
         title="Travel in a Class of Its Own."
         subtitle="Discover the comfort and elegance of our executive transportation fleet."
         breadcrumb={[{ name: "Our Fleet" }]}
-        backgroundImage="/images/custom/fleet-escalade-front.jpg"
+        backgroundImage="/images/custom/fleet-escalade-front.webp"
       />
 
       {/* Fleet Introduction & Filter */}

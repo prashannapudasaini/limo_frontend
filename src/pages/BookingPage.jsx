@@ -426,7 +426,7 @@ const BookingPage = () => {
         breadcrumb={[
           { name: "Booking" }
         ]}
-        backgroundImage="/images/custom/hero-jet-limo.jpg"
+        backgroundImage="/images/custom/hero-jet-limo.webp"
       />
 
       <section className="py-12 sm:py-16 lg:py-20 bg-[#0B0B0C]">
@@ -816,11 +816,11 @@ const BookingPage = () => {
                             {/* Vehicle Photograph */}
                             <div className="relative h-48 overflow-hidden bg-black/60">
                               <img
-                                src={vehicle.image || "/images/custom/fleet-sedan.jpg"}
+                                src={vehicle.image || "/images/custom/fleet-sedan.webp"}
                                 alt={vehicle.name}
                                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                 onError={(e) => {
-                                  e.target.src = "/images/custom/fleet-sedan.jpg";
+                                  e.target.src = "/images/custom/fleet-sedan.webp";
                                 }}
                               />
                               <div className="absolute inset-0 bg-gradient-to-t from-luxury-card via-transparent to-transparent" />
@@ -1286,7 +1286,7 @@ const BookingPage = () => {
                     <div className="flex items-center gap-4">
                       <div className="w-24 h-16 rounded-xl overflow-hidden bg-black/70 shrink-0">
                         <img
-                          src={formData.selected_vehicle_obj?.image || "/images/custom/fleet-sedan.jpg"}
+                          src={formData.selected_vehicle_obj?.image || "/images/custom/fleet-sedan.webp"}
                           alt={formData.vehicle_preference}
                           className="w-full h-full object-cover"
                         />

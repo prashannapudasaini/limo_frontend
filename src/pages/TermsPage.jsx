@@ -12,7 +12,7 @@ const TermsPage = () => {
         title="Terms and Conditions"
         subtitle="General service guidelines, quotation processes, and reservation terms governing your ground travel."
         breadcrumb={[{ name: "Terms and Conditions" }]}
-        backgroundImage="/images/custom/service-airport.jpg"
+        backgroundImage="/images/custom/service-airport.webp"
       />
 
       {/* Main Content Section */}

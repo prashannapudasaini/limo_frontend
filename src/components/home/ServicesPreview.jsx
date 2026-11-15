@@ -6,26 +6,26 @@ import { getServices } from '../../services/api';
 const defaultServices = [
   {
     title: 'Airport Transfers',
-    subtitle: 'Punctual, stress-free terminal & FBO connections.',
-    image: '/images/custom/service-airport.jpg',
+    subtitle: 'Punctual, stress-free terminal & FBO private aviation connections.',
+    image: '/images/custom/service-airport.webp',
     path: '/airport-transportation'
   },
   {
     title: 'Corporate Transportation',
-    subtitle: 'Executive roadshows, board meetings & road travel.',
-    image: '/images/custom/service-corporate.jpg',
+    subtitle: 'Executive roadshows, board meetings & executive black car travel.',
+    image: '/images/custom/service-corporate.webp',
     path: '/services'
   },
   {
     title: 'Special Events & Galas',
-    subtitle: 'Arrive in red-carpet style for milestone evenings.',
-    image: '/images/custom/service-events.jpg',
+    subtitle: 'Arrive in red-carpet luxury style for milestone evenings & weddings.',
+    image: '/images/custom/service-events.webp',
     path: '/services'
   },
   {
     title: 'Private Chauffeur Service',
-    subtitle: 'Dedicated as-directed hourly luxury transportation.',
-    image: '/images/custom/service-chauffeur.jpg',
+    subtitle: 'Dedicated as-directed hourly luxury SUV and sedan transportation.',
+    image: '/images/custom/service-chauffeur.webp',
     path: '/services'
   }
 ];
@@ -42,7 +42,7 @@ const ServicesPreview = () => {
             setServicesList(activeOnly.slice(0, 4).map(s => ({
               title: s.title,
               subtitle: s.description ? s.description.slice(0, 60) + '...' : 'Executive chauffeur transportation.',
-              image: s.image || '/images/custom/service-corporate.jpg',
+              image: s.image ? s.image.replace('.jpg', '.webp') : '/images/custom/service-corporate.webp',
               path: s.slug === 'airport-transfers' ? '/airport-transportation' : '/services'
             })));
           }
@@ -51,13 +51,17 @@ const ServicesPreview = () => {
       .catch(err => console.warn('Could not load services preview:', err));
   }, []);
   return (
-    <section id="services-section" className="py-20 md:py-28 bg-[#0B0B0C] text-white border-t border-[#1F1F24]">
+    <section 
+      id="services-section" 
+      className="py-20 md:py-28 bg-[#0B0B0C] text-white border-t border-[#1F1F24] content-visibility-auto"
+      aria-label="Executive Chauffeur and Luxury Ground Transportation Services"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header: 2-column layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12 sm:mb-16">
           <div className="lg:col-span-7">
             <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.25em] text-[#C5A46D] block mb-3">
-              OUR SERVICES
+              PREMIUM CHAUFFEURED SERVICES
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-white leading-[1.12]">
               Exceptional Transportation<br />
@@ -86,16 +90,19 @@ const ServicesPreview = () => {
             <Link
               key={idx}
               to={service.path}
-              className="group bg-[#151517] text-white rounded-2xl overflow-hidden border border-[#242428] hover:border-[#C5A46D]/60 transition-all duration-300 flex flex-col justify-between shadow-2xl hover:-translate-y-1.5"
+              className="group bg-[#151517] text-white rounded-2xl overflow-hidden border border-[#242428] hover:border-[#C5A46D]/60 transition-all duration-300 flex flex-col justify-between shadow-2xl hover:-translate-y-1.5 gpu-accelerate"
             >
               <div>
-                {/* Card Image */}
+                {/* Card Image with WebP & Async Decoding */}
                 <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-black/50">
                   <img
                     src={service.image}
-                    alt={service.title}
+                    alt={`${service.title} - Everest Executive Limousine`}
                     className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 filter brightness-95"
                     loading="lazy"
+                    decoding="async"
+                    width="400"
+                    height="208"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#151517] via-transparent to-transparent opacity-90" />
                 </div>

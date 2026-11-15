@@ -11,7 +11,7 @@ const QuotePage = () => {
         title="Your Journey Begins Here."
         subtitle="Tell us about your transportation needs. Our team will review your request and provide a personalized response."
         breadcrumb={[{ name: "Book a Ride / Quote" }]}
-        backgroundImage="/images/custom/hero-jet-limo.jpg"
+        backgroundImage="/images/custom/hero-jet-limo.webp"
       />
 
       <section className="py-16 md:py-24 bg-[#0B0B0C]">
