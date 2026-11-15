@@ -14,6 +14,7 @@ import ServicesPage from './pages/ServicesPage';
 import AirportPage from './pages/AirportPage';
 import ServiceAreasPage from './pages/ServiceAreasPage';
 import FleetPage from './pages/FleetPage';
+import VehiclesPage from './pages/VehiclesPage';
 import BookingPage from './pages/BookingPage';
 import QuotePage from './pages/QuotePage';
 import ContactPage from './pages/ContactPage';
@@ -89,7 +90,8 @@ function App() {
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/airport-transportation" element={<AirportPage />} />
           <Route path="/service-areas" element={<ServiceAreasPage />} />
-          <Route path="/fleet" element={<FleetPage />} />
+          <Route path="/vehicles" element={<VehiclesPage />} />
+          <Route path="/fleet" element={<VehiclesPage />} />
           <Route path="/booking" element={<BookingPage />} />
           <Route path="/book" element={<BookingPage />} />
           <Route path="/book-now" element={<QuotePage />} />

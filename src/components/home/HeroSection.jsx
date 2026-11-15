@@ -35,8 +35,8 @@ const HeroSection = () => {
     description: 'Executive transportation designed for your time, comfort, and peace of mind. Exceptional service for corporate, personal, and airport travel.',
     primary_cta_text: 'Book a Ride',
     primary_cta_link: '/book-now',
-    secondary_cta_text: 'Explore Our Fleet',
-    secondary_cta_link: '/fleet',
+    secondary_cta_text: 'Explore Vehicles',
+    secondary_cta_link: '/vehicles',
     background_image: '/images/custom/hero-jet-limo.jpg'
   });
 

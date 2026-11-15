@@ -6,11 +6,9 @@ const navLinks = [
   { name: 'Home', path: '/' },
   { name: 'About', path: '/about' },
   { name: 'Services', path: '/services' },
-  { name: 'Airport Transportation', path: '/airport-transportation' },
-  { name: 'Service Areas', path: '/service-areas' },
-  { name: 'Our Fleet', path: '/fleet' },
+  { name: 'Vehicles', path: '/vehicles' },
+  { name: 'Booking', path: '/book-now' },
   { name: 'Contact', path: '/contact' },
-  { name: 'Booking', path: '/booking' },
 ];
 
 const Navbar = () => {

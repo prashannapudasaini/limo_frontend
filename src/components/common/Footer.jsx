@@ -119,7 +119,7 @@ const Footer = () => {
                 <Link to="/about" className="hover:text-[#C5A46D] transition-colors">About Our Company</Link>
               </li>
               <li>
-                <Link to="/fleet" className="hover:text-[#C5A46D] transition-colors">Our Luxury Fleet</Link>
+                <Link to="/vehicles" className="hover:text-[#C5A46D] transition-colors">Executive Vehicles</Link>
               </li>
               <li>
                 <Link to="/services" className="hover:text-[#C5A46D] transition-colors">All 7 Services</Link>
