@@ -10,7 +10,7 @@ const PrivacyPolicyPage = () => {
       <PageHero
         eyebrow="LEGAL & TRANSPARENCY"
         title="Privacy Policy"
-        subtitle="How Everest Executive Limo LLC collects, protects, and handles your personal and itinerary information."
+        subtitle="How Everest Executive Limousine collects, protects, and handles your personal and itinerary information."
         breadcrumb={[{ name: "Privacy Policy" }]}
         backgroundImage="/images/custom/service-corporate.jpg"
       />
@@ -25,7 +25,7 @@ const PrivacyPolicyPage = () => {
                 Official Company Policy
               </span>
               <h2 className="font-serif text-2xl font-normal text-white">
-                Everest Executive Limo LLC
+                Everest Executive Limousine
               </h2>
               <p className="text-xs text-zinc-400 mt-1">
                 Effective Date: January 1, 2026 &bull; Last Updated: November 2026
@@ -51,7 +51,7 @@ const PrivacyPolicyPage = () => {
                 </h3>
               </div>
               <p>
-                Everest Executive Limo LLC ("we," "our," or "the Company") collects information directly provided by clients and prospective passengers when requesting quotations, coordinating itineraries, or contacting our dispatch operations.
+                Everest Executive Limousine ("we," "our," or "the Company") collects information directly provided by clients and prospective passengers when requesting quotations, coordinating itineraries, or contacting our dispatch operations.
               </p>
               <p>
                 The personal data collected may include:
@@ -157,7 +157,7 @@ const PrivacyPolicyPage = () => {
                 We implement comprehensive administrative, technical, and physical safeguards designed to secure personal data from unauthorized access, accidental destruction, alteration, or disclosure. All web communications utilize TLS/SSL encryption.
               </p>
               <p>
-                Furthermore, all Everest Executive Limo chauffeurs and dispatch personnel are bound by strict non-disclosure obligations, ensuring high-profile and executive travelers enjoy total itinerary privacy.
+                Furthermore, all Everest Executive Limousine chauffeurs and dispatch personnel are bound by strict non-disclosure obligations, ensuring high-profile and executive travelers enjoy total itinerary privacy.
               </p>
             </div>
 
@@ -183,7 +183,7 @@ const PrivacyPolicyPage = () => {
                   Privacy Inquiries & Compliance Desk:
                 </div>
                 <div className="text-xs text-zinc-300 space-y-1">
-                  <div><strong>Company:</strong> Everest Executive Limo LLC</div>
+                  <div><strong>Company:</strong> Everest Executive Limousine</div>
                   <div><strong>Email:</strong> <a href="mailto:privacy@everestlimo.com" className="text-[#C5A46D] hover:underline">privacy@everestlimo.com</a></div>
                   <div><strong>Telephone:</strong> <a href="tel:+17175550199" className="text-white hover:underline">+1 (717) 555-0199</a></div>
                   <div><strong>Location:</strong> Harrisburg, Pennsylvania, United States</div>

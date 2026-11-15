@@ -50,15 +50,17 @@ const AdminLayout = () => {
         <div className="space-y-5">
           {/* Brand header */}
           <Link to="/admin/dashboard" className="flex items-center gap-3 px-2 py-1 group">
-            <div className="w-9 h-9 rounded-xl bg-luxury-card border border-luxury-gold/50 flex items-center justify-center text-luxury-gold shadow-sm group-hover:border-luxury-gold transition-colors">
-              <Shield className="w-5 h-5" />
-            </div>
+            <img
+              src="/images/home/limologo.png"
+              alt="Everest Executive Limousine"
+              className="h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+            />
             <div>
-              <span className="font-serif text-sm font-bold tracking-wider text-luxury-textPrimary block">
-                EVEREST LIMO
+              <span className="font-serif text-xs font-bold tracking-wider text-luxury-textPrimary block leading-tight">
+                EVEREST
               </span>
-              <span className="text-[9px] tracking-widest uppercase text-luxury-gold font-medium block">
-                Control Center
+              <span className="text-[8px] tracking-widest uppercase text-luxury-gold font-medium block">
+                Executive Limousine
               </span>
             </div>
           </Link>
@@ -123,15 +125,17 @@ const AdminLayout = () => {
       {/* Mobile Header Bar */}
       <div className="md:hidden bg-luxury-surface border-b border-luxury-border p-4 flex items-center justify-between sticky top-0 z-30">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-luxury-card border border-luxury-gold/40 flex items-center justify-center text-luxury-gold">
-            <Shield className="w-4 h-4" />
-          </div>
+          <img
+            src="/images/home/limologo.png"
+            alt="Everest Executive Limousine"
+            className="h-8 w-auto object-contain"
+          />
           <div>
-            <span className="font-serif text-sm font-bold text-luxury-textPrimary block">
-              EVEREST LIMO
+            <span className="font-serif text-xs font-bold text-luxury-textPrimary block leading-tight">
+              EVEREST
             </span>
-            <span className="text-[9px] uppercase tracking-widest text-luxury-gold font-medium">
-              Admin Portal
+            <span className="text-[8px] uppercase tracking-widest text-luxury-gold font-medium">
+              Executive Limousine
             </span>
           </div>
         </div>

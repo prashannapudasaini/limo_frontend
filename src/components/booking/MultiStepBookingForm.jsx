@@ -245,7 +245,7 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
         </h3>
 
         <p className="text-sm sm:text-base text-luxury-textSecondary leading-relaxed mb-6 max-w-xl mx-auto">
-          Thank you for choosing <strong className="text-luxury-textPrimary">Everest Executive Limo</strong>. Our team has received your request and will contact you shortly with your personalized quotation.
+          Thank you for choosing <strong className="text-luxury-textPrimary">Everest Executive Limousine</strong>. Our team has received your request and will contact you shortly with your personalized quotation.
         </p>
 
         {/* Clear Explanation that this is a request, not a confirmed reservation */}

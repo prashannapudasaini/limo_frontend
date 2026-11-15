@@ -45,7 +45,7 @@ const ServiceAreasMap = () => {
         <SectionHeading
           eyebrow="Regional Service Coverage"
           title="Connecting Key East Coast Corridors"
-          subtitle="Everest Executive Limo operates seamlessly throughout Pennsylvania, New York, New Jersey, and Washington D.C."
+          subtitle="Everest Executive Limousine operates seamlessly throughout Pennsylvania, New York, New Jersey, and Washington D.C."
           align="center"
         />
 

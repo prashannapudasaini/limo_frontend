@@ -62,22 +62,19 @@ const Navbar = () => {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
-            {/* Everest Mountain Geometric Crest & Brand */}
+            {/* Everest Executive Limousine Brand Logo */}
             <Link to="/" className="flex items-center gap-3 group focus:outline-none">
-              <div className="w-8 h-8 flex items-center justify-center text-[#C5A46D] shrink-0">
-                <svg className="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor">
-                  {/* Three Mountain Peaks Icon */}
-                  <path d="M4 24L16 6l12 18H4z" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                  <path d="M10 24l6-9 6 9H10z" fill="#C5A46D" fillOpacity="0.25" strokeWidth="1.5" />
-                  <path d="M16 15l-3 4.5h6L16 15z" fill="#C5A46D" />
-                </svg>
-              </div>
+              <img
+                src="/images/home/limologo.png"
+                alt="Everest Executive Limousine"
+                className="h-12 sm:h-14 md:h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+              />
               <div className="flex flex-col">
-                <span className="font-serif text-base sm:text-lg font-bold tracking-[0.2em] text-white uppercase leading-tight group-hover:text-[#C5A46D] transition-colors">
+                <span className="font-serif text-base sm:text-lg font-bold tracking-[0.16em] text-white uppercase leading-tight group-hover:text-[#C5A46D] transition-colors">
                   EVEREST
                 </span>
-                <span className="text-[9px] tracking-[0.3em] uppercase text-[#C5A46D] font-medium leading-none mt-0.5">
-                  EXECUTIVE LIMO
+                <span className="text-[9px] tracking-[0.22em] uppercase text-[#C5A46D] font-medium leading-none mt-0.5">
+                  EXECUTIVE LIMOUSINE
                 </span>
               </div>
             </Link>
@@ -152,18 +149,17 @@ const Navbar = () => {
           <div>
             <div className="flex items-center justify-between pb-6 border-b border-[#242428] mb-6">
               <div className="flex items-center gap-2.5">
-                <div className="w-7 h-7 text-[#C5A46D]">
-                  <svg className="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor">
-                    <path d="M4 24L16 6l12 18H4z" strokeWidth="2" />
-                    <path d="M10 24l6-9 6 9H10z" fill="#C5A46D" />
-                  </svg>
-                </div>
+                <img
+                  src="/images/home/limologo.png"
+                  alt="Everest Executive Limousine"
+                  className="h-12 w-auto object-contain"
+                />
                 <div className="flex flex-col">
                   <span className="font-serif text-sm font-bold text-white tracking-wider">
                     EVEREST
                   </span>
                   <span className="text-[9px] text-[#C5A46D] tracking-widest uppercase">
-                    EXECUTIVE LIMO
+                    EXECUTIVE LIMOUSINE
                   </span>
                 </div>
               </div>

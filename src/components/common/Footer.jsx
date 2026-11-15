@@ -36,18 +36,17 @@ const Footer = () => {
           {/* Brand Info */}
           <div className="lg:col-span-2 space-y-4">
             <Link to="/" className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-[#151517] border border-[#C5A46D]/50 flex items-center justify-center text-[#C5A46D]">
-                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                  <path d="M3 20L12 4l9 16H3z" />
-                  <path d="M8 20l4-7 4 7H8z" fill="currentColor" fillOpacity="0.2" />
-                </svg>
-              </div>
+              <img
+                src="/images/home/limologo.png"
+                alt="Everest Executive Limousine"
+                className="h-14 sm:h-16 w-auto object-contain"
+              />
               <div>
                 <span className="font-serif text-lg font-bold tracking-wider text-white block leading-none">
                   EVEREST EXECUTIVE
                 </span>
                 <span className="text-[10px] tracking-[0.2em] uppercase text-[#C5A46D] font-medium">
-                  Limousine LLC
+                  Limousine
                 </span>
               </div>
             </Link>
@@ -238,7 +237,7 @@ const Footer = () => {
         {/* Bottom Legal & Disclaimer */}
         <div className="pt-8 border-t border-[#242428] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
           <div>
-            &copy; {new Date().getFullYear()} Everest Executive Limo LLC. All rights reserved.
+            &copy; {new Date().getFullYear()} Everest Executive Limousine. All rights reserved.
           </div>
           
           <div className="flex items-center gap-6">

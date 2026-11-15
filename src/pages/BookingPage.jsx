@@ -382,7 +382,7 @@ const BookingPage = () => {
       <PageHero
         eyebrow="RESERVATION & QUOTE SYSTEM"
         title="Dedicated Online Booking"
-        subtitle="Schedule your luxury chauffeured transfer with Everest Executive Limo. Select your preferred executive vehicle, specify your journey itinerary, and receive your personalized quotation."
+        subtitle="Schedule your luxury chauffeured transfer with Everest Executive Limousine. Select your preferred executive vehicle, specify your journey itinerary, and receive your personalized quotation."
         breadcrumb={[
           { name: "Booking" }
         ]}
@@ -410,7 +410,7 @@ const BookingPage = () => {
 
               {/* Exact required confirmation message */}
               <p className="text-sm sm:text-base text-luxury-textSecondary leading-relaxed mb-8 max-w-2xl mx-auto">
-                Thank you for choosing <strong className="text-luxury-textPrimary">Everest Executive Limo</strong>. Your booking request has been received. Our team will review your journey details and contact you with a personalized quotation.
+                Thank you for choosing <strong className="text-luxury-textPrimary">Everest Executive Limousine</strong>. Your booking request has been received. Our team will review your journey details and contact you with a personalized quotation.
               </p>
 
               {/* Reference Code Card */}

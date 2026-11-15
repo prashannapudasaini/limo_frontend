@@ -181,7 +181,7 @@ const AdminPricingPage = () => {
             Manual Pricing Display Architecture Notice:
           </span>
           <p className="text-luxury-textMuted mt-0.5 leading-relaxed">
-            All prices managed here are exclusively for public website guidance and customer clarity. Everest Executive Limo operates as a personalized quotation request system. There is <strong>no automated distance fare calculation or direct credit card processing</strong>.
+            All prices managed here are exclusively for public website guidance and customer clarity. Everest Executive Limousine operates as a personalized quotation request system. There is <strong>no automated distance fare calculation or direct credit card processing</strong>.
           </p>
         </div>
       </div>

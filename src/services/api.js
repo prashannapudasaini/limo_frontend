@@ -344,7 +344,7 @@ export const chatWithConcierge = async (message, history = []) => {
   } catch {
     return {
       reply:
-        'Welcome to Everest Executive Limo LLC. We provide executive chauffeur transportation and airport transfers for MDT, PHL, JFK, LGA, and EWR. For immediate assistance or bespoke bookings, please call our 24/7 Dispatch line at +1 (717) 555-0199 or submit an online quote request.',
+        'Welcome to Everest Executive Limousine. We provide executive chauffeur transportation and airport transfers for MDT, PHL, JFK, LGA, and EWR. For immediate assistance or bespoke bookings, please call our 24/7 Dispatch line at +1 (717) 555-0199 or submit an online quote request.',
     };
   }
 };

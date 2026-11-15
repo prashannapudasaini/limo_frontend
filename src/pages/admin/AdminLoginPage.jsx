@@ -55,17 +55,16 @@ const AdminLoginPage = () => {
       <div className="max-w-md w-full bg-luxury-surface border border-luxury-border rounded-2xl p-6 sm:p-10 shadow-2xl animate-fade-in">
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="w-12 h-12 rounded-xl bg-luxury-card border border-luxury-gold/50 flex items-center justify-center text-luxury-gold mx-auto mb-4 shadow-luxury-glow">
-            <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-              <path d="M3 20L12 4l9 16H3z" />
-              <path d="M8 20l4-7 4 7H8z" fill="currentColor" fillOpacity="0.2" />
-            </svg>
-          </div>
+          <img
+            src="/images/home/limologo.png"
+            alt="Everest Executive Limousine"
+            className="h-16 w-auto object-contain mx-auto mb-4 drop-shadow-[0_4px_12px_rgba(197,164,109,0.3)]"
+          />
           <span className="text-[10px] uppercase tracking-widest text-luxury-gold font-bold block mb-1">
             Dispatch Administration
           </span>
           <h1 className="font-serif text-2xl sm:text-3xl font-normal text-luxury-textPrimary">
-            Everest Executive Console
+            Everest Executive Limousine Console
           </h1>
           <p className="text-xs text-luxury-textSecondary mt-1">
             Secure administrative access for quote management, fleet control, and CMS.

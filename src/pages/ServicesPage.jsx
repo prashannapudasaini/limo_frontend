@@ -174,7 +174,7 @@ const ServicesPage = () => {
               Crafted Around Your Schedule and Standards
             </h2>
             <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-normal">
-              Whether you require early-morning airport transfers, full-day corporate roadshow mobility, or dignified wedding arrivals, Everest Executive Limo LLC delivers consistent reliability and elevated comfort across every mile.
+              Whether you require early-morning airport transfers, full-day corporate roadshow mobility, or dignified wedding arrivals, Everest Executive Limousine delivers consistent reliability and elevated comfort across every mile.
             </p>
           </div>
         </div>

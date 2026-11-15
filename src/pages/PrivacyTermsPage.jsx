@@ -59,7 +59,7 @@ const PrivacyTermsPage = ({ defaultTab }) => {
               <div>
                 <h3 className="font-serif text-2xl text-luxury-textPrimary mb-3">1. Information We Collect</h3>
                 <p>
-                  Everest Executive Limo LLC ("we", "our", or "us") respects your privacy. When you submit a booking quotation request or contact message through our website, we collect necessary contact and travel information including your full name, email address, telephone number, pickup and drop-off addresses, requested travel dates and times, passenger counts, and optional airline flight numbers.
+                  Everest Executive Limousine ("we", "our", or "us") respects your privacy. When you submit a booking quotation request or contact message through our website, we collect necessary contact and travel information including your full name, email address, telephone number, pickup and drop-off addresses, requested travel dates and times, passenger counts, and optional airline flight numbers.
                 </p>
               </div>
 
@@ -129,7 +129,7 @@ const PrivacyTermsPage = ({ defaultTab }) => {
               <div>
                 <h3 className="font-serif text-2xl text-luxury-textPrimary mb-3">5. Limitation of Liability</h3>
                 <p>
-                  While we prioritize punctuality and monitor weather and traffic conditions with utmost diligence, Everest Executive Limo LLC cannot be held financially liable for delays caused by circumstances beyond reasonable operational control, including severe weather disruptions, unforeseen road closures, airport security lockdowns, or accidents on transit corridors.
+                  While we prioritize punctuality and monitor weather and traffic conditions with utmost diligence, Everest Executive Limousine cannot be held financially liable for delays caused by circumstances beyond reasonable operational control, including severe weather disruptions, unforeseen road closures, airport security lockdowns, or accidents on transit corridors.
                 </p>
               </div>
             </div>

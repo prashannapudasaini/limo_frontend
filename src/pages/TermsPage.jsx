@@ -25,7 +25,7 @@ const TermsPage = () => {
                 Standard Terms of Service
               </span>
               <h2 className="font-serif text-2xl font-normal text-white">
-                Everest Executive Limo LLC
+                Everest Executive Limousine
               </h2>
               <p className="text-xs text-zinc-400 mt-1">
                 Applicable to All Private Chauffeur & Executive Ground Charters &bull; Version 2026.1
@@ -51,7 +51,7 @@ const TermsPage = () => {
                 </h3>
               </div>
               <p>
-                By accessing, browsing, or submitting information through the Everest Executive Limo LLC website, you agree to comply with and be bound by these Terms and Conditions. This website is provided to facilitate executive ground transportation inquiries, fleet browsing, and dispatch coordination.
+                By accessing, browsing, or submitting information through the Everest Executive Limousine website, you agree to comply with and be bound by these Terms and Conditions. This website is provided to facilitate executive ground transportation inquiries, fleet browsing, and dispatch coordination.
               </p>
               <p>
                 Any transmission of itinerary data constitutes authorization for our dispatch desk to communicate with you via telephone, email, or SMS regarding your requested itinerary.
@@ -88,7 +88,7 @@ const TermsPage = () => {
                 </h3>
               </div>
               <p>
-                All quotations issued by Everest Executive Limo LLC are all-inclusive of vehicle, professional chauffeur, standard tolls, and base airport arrival fees, unless specifically itemized otherwise.
+                All quotations issued by Everest Executive Limousine are all-inclusive of vehicle, professional chauffeur, standard tolls, and base airport arrival fees, unless specifically itemized otherwise.
               </p>
               <ul className="list-disc pl-6 space-y-2 text-zinc-300 text-xs sm:text-sm">
                 <li><strong className="text-white">Route Alterations:</strong> Unscheduled stops, multi-city route modifications, or extended waiting time requested by the passenger during the trip will be billed at our standard hourly charter rate.</li>
@@ -148,7 +148,7 @@ const TermsPage = () => {
                 </h3>
               </div>
               <p>
-                Everest Executive Limo LLC operates in full compliance with Pennsylvania Public Utility Commission (PA PUC) carrier licensing, Federal Motor Carrier Safety Administration (FMCSA), and USDOT regulations.
+                Everest Executive Limousine operates in full compliance with Pennsylvania Public Utility Commission (PA PUC) carrier licensing, Federal Motor Carrier Safety Administration (FMCSA), and USDOT regulations.
               </p>
               <p>
                 While we employ proactive dispatch monitoring and backup vehicle staging, the Company is not liable for indirect transit delays resulting from unforeseen extreme traffic gridlock, highway closures, severe weather, or force majeure events beyond human control. In any rare mechanical incident, a replacement luxury vehicle is immediately mobilized.

@@ -15,7 +15,7 @@ const LuxuryConciergeChat = () => {
   const [messages, setMessages] = useState([
     {
       role: 'assistant',
-      content: 'Welcome to Everest Executive Limo LLC. I am your Executive AI Concierge. How may I assist you with your luxury travel arrangements, fleet selections, or airport transfers today?'
+      content: 'Welcome to Everest Executive Limousine. I am your Executive AI Concierge. How may I assist you with your luxury travel arrangements, fleet selections, or airport transfers today?'
     }
   ]);
   const [input, setInput] = useState('');

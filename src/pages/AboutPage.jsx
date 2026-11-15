@@ -78,7 +78,7 @@ const AboutPage = () => {
               </h2>
 
               <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-normal">
-                Everest Executive Limo LLC was created to bring calm, precision, and sophistication to executive ground travel. We believe ground transportation should never feel transactional; it should be a seamless continuation of your professional standards and personal comfort.
+                Everest Executive Limousine was created to bring calm, precision, and sophistication to executive ground travel. We believe ground transportation should never feel transactional; it should be a seamless continuation of your professional standards and personal comfort.
               </p>
 
               <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-normal">

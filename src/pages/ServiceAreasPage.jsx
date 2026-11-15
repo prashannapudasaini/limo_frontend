@@ -93,7 +93,7 @@ const ServiceAreasPage = () => {
       <PageHero
         eyebrow="SERVICE COVERAGE"
         title="Wherever Your Journey Takes You."
-        subtitle="Explore the locations and destinations served by Everest Executive Limo."
+        subtitle="Explore the locations and destinations served by Everest Executive Limousine."
         breadcrumb={[{ name: "Service Areas" }]}
         backgroundImage="/images/custom/service-chauffeur.jpg"
       />

@@ -15,7 +15,7 @@ const AdminSettingsPage = () => {
   const [notification, setNotification] = useState(null);
 
   const [settings, setSettings] = useState({
-    company_name: 'Everest Executive Limo LLC',
+    company_name: 'Everest Executive Limousine',
     phone: '+1 (717) 555-0199',
     email: 'reservations@everestlimo.com',
     dispatch_email: 'booking@everestlimo.com',
@@ -23,11 +23,11 @@ const AdminSettingsPage = () => {
     business_hours: '24/7 Operations & Dispatch',
     social_links: {
       instagram: 'https://instagram.com/everestexecutivelimo',
-      linkedin: 'https://linkedin.com/company/everest-executive-limo',
-      facebook: 'https://facebook.com/everestexecutivelimo'
+      linkedin: 'https://linkedin.com/company/everest-executive-limousine',
+      facebook: 'https://facebook.com/everestexecutivelimousine'
     },
     seo: {
-      default_meta_title: 'Everest Executive Limo LLC | Premium Chauffeur & Airport Transportation',
+      default_meta_title: 'Everest Executive Limousine | Premium Chauffeur & Airport Transportation',
       default_meta_description: 'First-class executive chauffeur services, airport transfers, corporate roadshows, and luxury event transportation across PA, NY, NJ, and Washington D.C.',
       keywords: 'limousine service, executive chauffeur, airport transportation MDT PHL JFK LGA EWR, corporate transportation, Harrisburg limo'
     },

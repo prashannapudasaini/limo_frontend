@@ -69,7 +69,7 @@ const confirmedAirports = [
 
 const faqs = [
   {
-    q: "How does Everest Executive Limo monitor flight schedules?",
+    q: "How does Everest Executive Limousine monitor flight schedules?",
     a: "When you provide your airline and flight number during your quotation request, our dispatch team actively monitors your flight's published schedule using live radar tracking. If your flight arrives early or is delayed, your chauffeur's staging schedule is adjusted automatically."
   },
   {
@@ -129,7 +129,7 @@ const AirportPage = () => {
               A Serene Beginning and Conclusion to Every Flight
             </h2>
             <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-normal">
-              Navigating airport traffic, crowded parking shuttles, and unpredictable rideshare availability adds unnecessary fatigue to your journey. Everest Executive Limo delivers door-to-terminal peace of mind, managing every ground transition with precision.
+              Navigating airport traffic, crowded parking shuttles, and unpredictable rideshare availability adds unnecessary fatigue to your journey. Everest Executive Limousine delivers door-to-terminal peace of mind, managing every ground transition with precision.
             </p>
           </div>
         </div>
