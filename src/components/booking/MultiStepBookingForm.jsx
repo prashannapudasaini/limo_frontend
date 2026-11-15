@@ -42,6 +42,7 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
   const [error, setError] = useState(null);
   const [submittedBooking, setSubmittedBooking] = useState(null);
   const [copied, setCopied] = useState(false);
+  const [isAssistantBooking, setIsAssistantBooking] = useState(false);
 
   // Form State
   const [formData, setFormData] = useState({
@@ -69,6 +70,12 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
     email: '',
     phone: '',
     customer_notes: '',
+    // Executive Assistant / Booker Details
+    booker_name: '',
+    booker_email: '',
+    passenger_name: '',
+    passenger_phone: '',
+    billing_reference: '',
   });
 
   // Support preselection from URL parameters
@@ -76,18 +83,49 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
     const urlService = searchParams.get('service');
     const urlVehicle = searchParams.get('vehicle');
     const urlAirport = searchParams.get('airport');
+    const urlPickup = searchParams.get('pickup');
+    const urlDropoff = searchParams.get('dropoff');
+    const urlDate = searchParams.get('date');
+    const urlTime = searchParams.get('time');
 
-    if (urlService || urlVehicle || urlAirport) {
+    if (urlService || urlVehicle || urlAirport || urlPickup || urlDropoff || urlDate || urlTime) {
       setFormData(prev => ({
         ...prev,
         service_type: urlAirport ? 'Airport Transportation' : (urlService || prev.service_type),
         vehicle_preference: urlVehicle 
           ? (VEHICLE_PREFERENCES.find(v => v.toLowerCase().includes(urlVehicle.toLowerCase())) || urlVehicle)
           : prev.vehicle_preference,
-        airport_code: urlAirport || prev.airport_code
+        airport_code: urlAirport || prev.airport_code,
+        pickup_location: urlPickup || prev.pickup_location,
+        dropoff_location: urlDropoff || prev.dropoff_location,
+        pickup_date: urlDate || prev.pickup_date,
+        pickup_time: urlTime || prev.pickup_time
       }));
     }
   }, [searchParams]);
+
+  // Dynamic estimated fare calculator for transparent rate guidance
+  const getEstimatedRate = () => {
+    let base = 195;
+    const dest = `${formData.pickup_location} ${formData.dropoff_location} ${formData.airport_code}`.toLowerCase();
+    
+    if (dest.includes('jfk') || dest.includes('john f. kennedy')) base = 495;
+    else if (dest.includes('lga') || dest.includes('laguardia')) base = 475;
+    else if (dest.includes('ewr') || dest.includes('newark')) base = 425;
+    else if (dest.includes('phl') || dest.includes('philadelphia')) base = 295;
+    else if (dest.includes('bwi') || dest.includes('baltimore')) base = 285;
+    else if (dest.includes('iad') || dest.includes('dulles') || dest.includes('washington') || dest.includes('dc')) base = 350;
+    else if (dest.includes('mdt') || dest.includes('harrisburg') || dest.includes('hershey')) base = 195;
+
+    let mult = 1.0;
+    const veh = (formData.vehicle_preference || '').toLowerCase();
+    if (veh.includes('suv')) mult = 1.35;
+    else if (veh.includes('sprinter')) mult = 2.1;
+    else if (veh.includes('limousine')) mult = 1.8;
+
+    const roundTripMult = formData.trip_type === 'round_trip' ? 1.95 : 1.0;
+    return Math.round(base * mult * roundTripMult);
+  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -440,6 +478,40 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
               />
             </div>
 
+            {/* Quick-Select Regional Hub Shortcuts */}
+            <div className="bg-[#141418] border border-[#26262F] rounded-2xl p-3.5 sm:p-4">
+              <span className="text-[10px] uppercase tracking-wider text-[#C5A46D] font-bold block mb-2">
+                1-Tap Regional Route Shortcuts
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {[
+                  { label: '✈️ MDT ⇄ Hershey / Harrisburg', pickup: 'The Hotel Hershey, Hershey, PA', dropoff: 'Harrisburg International Airport (MDT)', airport: 'MDT' },
+                  { label: '✈️ Central PA ⇄ PHL Airport', pickup: 'Harrisburg, PA', dropoff: 'Philadelphia International Airport (PHL)', airport: 'PHL' },
+                  { label: '✈️ Central PA ⇄ JFK New York', pickup: 'Harrisburg, PA', dropoff: 'John F. Kennedy International Airport (JFK)', airport: 'JFK' },
+                  { label: '✈️ Central PA ⇄ EWR Newark', pickup: 'Harrisburg, PA', dropoff: 'Newark Liberty International Airport (EWR)', airport: 'EWR' },
+                  { label: '✈️ Central PA ⇄ LGA Airport', pickup: 'Harrisburg, PA', dropoff: 'LaGuardia Airport (LGA)', airport: 'LGA' },
+                  { label: '🏛️ Central PA ⇄ Washington D.C.', pickup: 'Harrisburg, PA', dropoff: 'Downtown Washington D.C.', airport: 'IAD' },
+                ].map((route, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => {
+                      setFormData(prev => ({
+                        ...prev,
+                        service_type: 'Airport Transportation',
+                        pickup_location: route.pickup,
+                        dropoff_location: route.dropoff,
+                        airport_code: route.airport
+                      }));
+                    }}
+                    className="text-xs px-3 py-1.5 rounded-xl bg-[#1C1C24] hover:bg-[#252530] text-zinc-300 hover:text-white border border-[#2E2E3A] hover:border-[#C5A46D]/60 transition-colors"
+                  >
+                    {route.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             {/* Pickup Date & Time */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
@@ -577,11 +649,77 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
               <label className="block text-xs uppercase tracking-wider font-medium text-luxury-textSecondary mb-2">
                 Preferred Vehicle Class *
               </label>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                {[
+                  {
+                    name: "Executive Luxury Sedan (Up to 3 Passengers)",
+                    label: "Executive Sedan",
+                    sub: "Mercedes S-Class / BMW 7-Series",
+                    pax: "3 Passengers",
+                    bags: "3 Luggage",
+                    rate: "From $195"
+                  },
+                  {
+                    name: "Executive Luxury SUV (Up to 6 Passengers)",
+                    label: "Luxury SUV",
+                    sub: "Cadillac Escalade ESV / Suburban",
+                    pax: "6 Passengers",
+                    bags: "6 Luggage",
+                    rate: "From $265"
+                  },
+                  {
+                    name: "Executive Jet Sprinter (Up to 14 Passengers)",
+                    label: "Jet Sprinter",
+                    sub: "Mercedes-Benz High-Roof Sprinter",
+                    pax: "14 Passengers",
+                    bags: "14 Luggage",
+                    rate: "From $395"
+                  },
+                  {
+                    name: "Executive Stretch Limousine (Up to 8-10 Passengers)",
+                    label: "Stretch Limousine",
+                    sub: "Lincoln MKT / Royal Executive",
+                    pax: "8-10 Passengers",
+                    bags: "6 Luggage",
+                    rate: "From $350"
+                  }
+                ].map((veh, i) => {
+                  const isSelected = formData.vehicle_preference.includes(veh.label) || formData.vehicle_preference === veh.name;
+                  return (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={() => setFormData(p => ({ ...p, vehicle_preference: veh.name }))}
+                      className={`p-3.5 rounded-2xl text-left border transition-all ${
+                        isSelected
+                          ? 'bg-[#1E1E24] border-[#C5A46D] shadow-md ring-1 ring-[#C5A46D]/40'
+                          : 'bg-luxury-card border-luxury-border text-zinc-400 hover:border-zinc-600'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between mb-1">
+                        <span className="font-serif text-sm font-semibold text-white">
+                          {veh.label}
+                        </span>
+                        <span className="text-xs font-semibold text-[#C5A46D]">
+                          {veh.rate}
+                        </span>
+                      </div>
+                      <span className="text-[11px] text-zinc-400 block mb-2">{veh.sub}</span>
+                      <div className="flex items-center gap-3 text-[10px] text-zinc-400 border-t border-[#26262F] pt-2">
+                        <span>👥 {veh.pax}</span>
+                        <span>🧳 {veh.bags}</span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Accessible fallback selector */}
               <select
                 name="vehicle_preference"
                 value={formData.vehicle_preference}
                 onChange={handleChange}
-                className="w-full bg-luxury-card border border-luxury-border rounded-xl px-4 py-3 text-sm text-luxury-textPrimary focus:outline-none focus:border-luxury-gold min-h-[44px]"
+                className="w-full bg-luxury-card border border-luxury-border rounded-xl px-4 py-2 text-xs text-luxury-textSecondary focus:outline-none focus:border-luxury-gold min-h-[38px]"
               >
                 {VEHICLE_PREFERENCES.map((v, i) => (
                   <option key={i} value={v} className="bg-luxury-card text-luxury-textPrimary">
@@ -742,52 +880,152 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
               </p>
             </div>
 
-            <div>
-              <label className="block text-xs uppercase tracking-wider font-medium text-luxury-textSecondary mb-2">
-                Full Name *
-              </label>
-              <input
-                type="text"
-                name="full_name"
-                value={formData.full_name}
-                onChange={handleChange}
-                placeholder="e.g. Jonathan Vance"
-                required
-                className="w-full bg-luxury-card border border-luxury-border rounded-xl px-4 py-2.5 text-sm text-luxury-textPrimary placeholder-luxury-textMuted focus:outline-none focus:border-luxury-gold min-h-[44px]"
-              />
+            {/* VIP Assistant Mode Toggle */}
+            <div className="bg-[#15151A] border border-[#272730] rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <span className="text-xs font-semibold text-white block">
+                  Booking on Behalf of an Executive / VIP?
+                </span>
+                <span className="text-[11px] text-zinc-400 block">
+                  Enable Assistant Mode to provide separate booker and passenger contact details.
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsAssistantBooking(!isAssistantBooking)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors shrink-0 ${
+                  isAssistantBooking
+                    ? 'bg-[#C5A46D] text-[#0B0B0C] border-[#C5A46D] font-bold'
+                    : 'bg-[#1F1F26] text-zinc-300 border-[#30303C] hover:border-zinc-500'
+                }`}
+              >
+                {isAssistantBooking ? '✓ Assistant Mode Active' : '+ Enable Assistant Mode'}
+              </button>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs uppercase tracking-wider font-medium text-luxury-textSecondary mb-2">
-                  Email Address *
-                </label>
-                <input
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder="client@executive.com"
-                  required
-                  className="w-full bg-luxury-card border border-luxury-border rounded-xl px-4 py-2.5 text-sm text-luxury-textPrimary placeholder-luxury-textMuted focus:outline-none focus:border-luxury-gold min-h-[44px]"
-                />
-              </div>
+            {isAssistantBooking ? (
+              <div className="space-y-4 p-4 rounded-2xl bg-[#141418] border border-[#26262F]">
+                <div className="border-b border-[#24242C] pb-3 mb-2">
+                  <span className="text-[10px] uppercase tracking-wider text-[#C5A46D] font-bold block">
+                    Booker / Executive Assistant Details (Receives Quote & Invoicing)
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs uppercase tracking-wider font-medium text-luxury-textSecondary mb-2">
+                      Assistant / Booker Full Name *
+                    </label>
+                    <input
+                      type="text"
+                      name="full_name"
+                      value={formData.full_name}
+                      onChange={handleChange}
+                      placeholder="e.g. Sarah Jenkins (EA to CEO)"
+                      required
+                      className="w-full bg-luxury-card border border-luxury-border rounded-xl px-4 py-2.5 text-sm text-luxury-textPrimary placeholder-luxury-textMuted focus:outline-none focus:border-luxury-gold min-h-[44px]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs uppercase tracking-wider font-medium text-luxury-textSecondary mb-2">
+                      Booker Corporate Email *
+                    </label>
+                    <input
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      placeholder="assistant@enterprise.com"
+                      required
+                      className="w-full bg-luxury-card border border-luxury-border rounded-xl px-4 py-2.5 text-sm text-luxury-textPrimary placeholder-luxury-textMuted focus:outline-none focus:border-luxury-gold min-h-[44px]"
+                    />
+                  </div>
+                </div>
 
-              <div>
-                <label className="block text-xs uppercase tracking-wider font-medium text-luxury-textSecondary mb-2">
-                  Telephone Number (Direct / Mobile) *
-                </label>
-                <input
-                  type="tel"
-                  name="phone"
-                  value={formData.phone}
-                  onChange={handleChange}
-                  placeholder="+1 (717) 555-0199"
-                  required
-                  className="w-full bg-luxury-card border border-luxury-border rounded-xl px-4 py-2.5 text-sm text-luxury-textPrimary placeholder-luxury-textMuted focus:outline-none focus:border-luxury-gold min-h-[44px]"
-                />
+                <div className="border-b border-[#24242C] pb-3 mb-2 pt-2">
+                  <span className="text-[10px] uppercase tracking-wider text-[#C5A46D] font-bold block">
+                    VIP Passenger Information (Chauffeur SMS & Flight Pickup)
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs uppercase tracking-wider font-medium text-luxury-textSecondary mb-2">
+                      Passenger Full Name *
+                    </label>
+                    <input
+                      type="text"
+                      name="passenger_name"
+                      value={formData.passenger_name}
+                      onChange={handleChange}
+                      placeholder="e.g. Jonathan Vance"
+                      className="w-full bg-luxury-card border border-luxury-border rounded-xl px-4 py-2.5 text-sm text-luxury-textPrimary placeholder-luxury-textMuted focus:outline-none focus:border-luxury-gold min-h-[44px]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs uppercase tracking-wider font-medium text-luxury-textSecondary mb-2">
+                      Passenger Mobile Phone (For Driver Updates) *
+                    </label>
+                    <input
+                      type="tel"
+                      name="phone"
+                      value={formData.phone}
+                      onChange={handleChange}
+                      placeholder="+1 (717) 555-0199"
+                      required
+                      className="w-full bg-luxury-card border border-luxury-border rounded-xl px-4 py-2.5 text-sm text-luxury-textPrimary placeholder-luxury-textMuted focus:outline-none focus:border-luxury-gold min-h-[44px]"
+                    />
+                  </div>
+                </div>
               </div>
-            </div>
+            ) : (
+              <div>
+                <div>
+                  <label className="block text-xs uppercase tracking-wider font-medium text-luxury-textSecondary mb-2">
+                    Full Name *
+                  </label>
+                  <input
+                    type="text"
+                    name="full_name"
+                    value={formData.full_name}
+                    onChange={handleChange}
+                    placeholder="e.g. Jonathan Vance"
+                    required
+                    className="w-full bg-luxury-card border border-luxury-border rounded-xl px-4 py-2.5 text-sm text-luxury-textPrimary placeholder-luxury-textMuted focus:outline-none focus:border-luxury-gold min-h-[44px]"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+                  <div>
+                    <label className="block text-xs uppercase tracking-wider font-medium text-luxury-textSecondary mb-2">
+                      Email Address *
+                    </label>
+                    <input
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      placeholder="client@executive.com"
+                      required
+                      className="w-full bg-luxury-card border border-luxury-border rounded-xl px-4 py-2.5 text-sm text-luxury-textPrimary placeholder-luxury-textMuted focus:outline-none focus:border-luxury-gold min-h-[44px]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs uppercase tracking-wider font-medium text-luxury-textSecondary mb-2">
+                      Telephone Number (Direct / Mobile) *
+                    </label>
+                    <input
+                      type="tel"
+                      name="phone"
+                      value={formData.phone}
+                      onChange={handleChange}
+                      placeholder="+1 (717) 555-0199"
+                      required
+                      className="w-full bg-luxury-card border border-luxury-border rounded-xl px-4 py-2.5 text-sm text-luxury-textPrimary placeholder-luxury-textMuted focus:outline-none focus:border-luxury-gold min-h-[44px]"
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
 
             <div>
               <label className="block text-xs uppercase tracking-wider font-medium text-luxury-textSecondary mb-2">
@@ -990,6 +1228,54 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
               <p className="text-luxury-textSecondary leading-relaxed">
                 By submitting this request, you authorize our dispatch operations to calculate a personalized, all-inclusive quotation based on your itinerary. This is an inquiry request and does not incur any automated fees or credit card charges.
               </p>
+            </div>
+          </div>
+        )}
+
+        {/* Real-Time Live Fare Estimate & Trust Card */}
+        {step < totalSteps && (
+          <div className="mt-8 bg-[#121216] border border-[#C5A46D]/40 rounded-2xl p-4 sm:p-5 shadow-xl">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#24242C]">
+              <div>
+                <span className="text-[10px] uppercase tracking-widest text-[#C5A46D] font-bold block">
+                  Transparent Fare Guidance (Estimate)
+                </span>
+                <div className="flex items-baseline gap-2 mt-0.5">
+                  <span className="text-2xl sm:text-3xl font-serif font-bold text-white">
+                    ${getEstimatedRate()}
+                  </span>
+                  <span className="text-xs text-zinc-400">
+                    {formData.trip_type === 'round_trip' ? 'est. round-trip (all-inclusive)' : 'est. one-way (all-inclusive)'}
+                  </span>
+                </div>
+              </div>
+              <div className="text-left sm:text-right">
+                <span className="text-xs font-semibold text-white block">
+                  {formData.vehicle_preference.split(' (')[0]}
+                </span>
+                <span className="text-[11px] text-emerald-400 font-medium">
+                  ✓ Guaranteed Flat Rate • Zero Surge
+                </span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-3 text-[11px] text-zinc-300">
+              <div className="flex items-center gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A46D] shrink-0" />
+                <span>FlightAware® Radar Automated Chauffeur Staging</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A46D] shrink-0" />
+                <span>45-Min Grace Period & Baggage Meet-and-Greet</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A46D] shrink-0" />
+                <span>All Highway Tolls, Surcharges & Airport Fees Included</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A46D] shrink-0" />
+                <span>Strict Executive Discretion & Non-Disclosure Protocol</span>
+              </div>
             </div>
           </div>
         )}

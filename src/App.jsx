@@ -5,6 +5,7 @@ import Navbar from './components/common/Navbar';
 import Footer from './components/common/Footer';
 import LuxuryConciergeChat from './components/chatbot/LuxuryConciergeChat';
 import FloatingVipBar from './components/common/FloatingVipBar';
+import MobileVipDock from './components/common/MobileVipDock';
 
 // Public Pages
 import HomePage from './pages/HomePage';
@@ -71,6 +72,7 @@ const PublicLayout = () => {
       <Footer />
       <LuxuryConciergeChat />
       <FloatingVipBar />
+      <MobileVipDock />
     </div>
   );
 };

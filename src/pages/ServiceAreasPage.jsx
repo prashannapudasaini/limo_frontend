@@ -124,11 +124,10 @@ const ServiceAreasPage = () => {
               <button
                 key={region.id}
                 onClick={() => setSelectedRegion(region.id)}
-                className={`px-6 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all duration-200 focus:outline-none ${
-                  selectedRegion === region.id
+                className={`px-6 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all duration-200 focus:outline-none ${selectedRegion === region.id
                     ? 'bg-luxury-gold text-luxury-bg shadow-luxury-gold'
                     : 'bg-luxury-card text-zinc-400 hover:text-white border border-luxury-border'
-                }`}
+                  }`}
               >
                 {region.state}
               </button>

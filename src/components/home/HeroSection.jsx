@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ShieldCheck, Car, Plane, Building2, Plus, Radio } from 'lucide-react';
 import { getPage } from '../../services/api';
+import HeroQuickBookingWidget from './HeroQuickBookingWidget';
 
 const trustItems = [
   {
@@ -131,6 +132,11 @@ const HeroSection = () => {
               <span>{heroData.secondary_cta_text || 'Explore Our Fleet'}</span>
             </Link>
           </div>
+        </div>
+
+        {/* Live Fare Estimator & Quick Reservation Console */}
+        <div className="mt-8 lg:mt-10">
+          <HeroQuickBookingWidget />
         </div>
       </div>
 

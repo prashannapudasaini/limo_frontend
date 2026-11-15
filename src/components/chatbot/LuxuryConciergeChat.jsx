@@ -96,7 +96,7 @@ const LuxuryConciergeChat = () => {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 print:hidden">
+    <div className="fixed bottom-16 lg:bottom-5 right-4 sm:right-5 z-40 print:hidden">
       {/* Floating Launcher Button */}
       {!isOpen && (
         <button
