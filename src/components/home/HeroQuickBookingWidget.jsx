@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Plane, Navigation, Clock, Calendar, Car, ArrowRight, ShieldCheck, Sparkles, MapPin } from 'lucide-react';
+import { Plane, Navigation, Clock, Calendar, Car, ArrowRight, ShieldCheck, Sparkles, MapPin, Radio, History, RotateCcw } from 'lucide-react';
+import RouteMapPreview from '../common/RouteMapPreview';
+import { getRecentRoute, saveRecentRoute } from '../../utils/recentRoutes';
 
 const AIRPORT_PRESETS = [
   { code: 'MDT', name: 'Harrisburg (MDT)', rate: 195, time: '35m', dist: '18 mi' },
@@ -24,6 +26,8 @@ const HeroQuickBookingWidget = () => {
   const [tripType, setTripType] = useState('to_airport'); // 'to_airport' | 'from_airport'
   const [selectedVehicle, setSelectedVehicle] = useState(VEHICLE_TIERS[0]);
   const [pickupCity, setPickupCity] = useState('Harrisburg / Hershey Area');
+  const [showRouteRadar, setShowRouteRadar] = useState(false);
+  const [recentRoute, setRecentRoute] = useState(null);
   const [pickupDate, setPickupDate] = useState(() => {
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
@@ -31,6 +35,31 @@ const HeroQuickBookingWidget = () => {
   });
   const [pickupTime, setPickupTime] = useState('08:30');
   const [hourlyDuration, setHourlyDuration] = useState(4);
+
+  // Check for saved recent route on mount
+  useEffect(() => {
+    const saved = getRecentRoute();
+    if (saved && (saved.pickup || saved.dropoff)) {
+      setRecentRoute(saved);
+    }
+  }, []);
+
+  // Restore recent route into widget
+  const handleRestoreRecentRoute = () => {
+    if (!recentRoute) return;
+    if (recentRoute.pickup) setPickupCity(recentRoute.pickup);
+    if (recentRoute.airport_code) {
+      const match = AIRPORT_PRESETS.find(a => a.code.toLowerCase() === recentRoute.airport_code.toLowerCase());
+      if (match) {
+        setSelectedAirport(match);
+        setActiveTab('airport');
+      }
+    }
+    if (recentRoute.vehicle_preference) {
+      const vMatch = VEHICLE_TIERS.find(v => recentRoute.vehicle_preference.toLowerCase().includes(v.name.toLowerCase()));
+      if (vMatch) setSelectedVehicle(vMatch);
+    }
+  };
 
   // Dynamic estimated fare
   const calculateRate = () => {
@@ -48,11 +77,23 @@ const HeroQuickBookingWidget = () => {
     e.preventDefault();
     const params = new URLSearchParams();
 
+    const pickupTarget = tripType === 'from_airport' ? selectedAirport.name : pickupCity;
+    const dropoffTarget = tripType === 'to_airport' ? selectedAirport.name : pickupCity;
+
     if (activeTab === 'airport') {
       params.set('service', 'Airport Transportation');
       params.set('airport', selectedAirport.code);
-      params.set('pickup', tripType === 'from_airport' ? selectedAirport.name : pickupCity);
-      params.set('dropoff', tripType === 'to_airport' ? selectedAirport.name : pickupCity);
+      params.set('pickup', pickupTarget);
+      params.set('dropoff', dropoffTarget);
+
+      // Save to recent route memory for frictionless return booking
+      saveRecentRoute({
+        pickup: pickupTarget,
+        dropoff: dropoffTarget,
+        service_type: 'Airport Transportation',
+        airport_code: selectedAirport.code,
+        vehicle_preference: selectedVehicle.name
+      });
     } else if (activeTab === 'hourly') {
       params.set('service', 'Private Hourly Chauffeur');
       params.set('pickup', pickupCity);
@@ -91,46 +132,101 @@ const HeroQuickBookingWidget = () => {
       </div>
 
       {/* Service Category Tabs */}
-      <div className="flex flex-wrap gap-2 mb-6">
-        <button
-          type="button"
-          onClick={() => setActiveTab('airport')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-medium tracking-wide transition-all ${
-            activeTab === 'airport'
-              ? 'bg-[#C5A46D] text-[#0B0B0C] font-semibold shadow-luxury-gold'
-              : 'bg-[#18181C] text-zinc-300 hover:text-white hover:bg-[#202026] border border-[#27272F]'
-          }`}
-        >
-          <Plane className="w-3.5 h-3.5" />
-          <span>Airport Transfers</span>
-        </button>
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => setActiveTab('airport')}
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-medium tracking-wide transition-all ${
+              activeTab === 'airport'
+                ? 'bg-[#C5A46D] text-[#0B0B0C] font-semibold shadow-luxury-gold'
+                : 'bg-[#18181C] text-zinc-300 hover:text-white hover:bg-[#202026] border border-[#27272F]'
+            }`}
+          >
+            <Plane className="w-3.5 h-3.5" />
+            <span>Airport Transfers</span>
+          </button>
 
-        <button
-          type="button"
-          onClick={() => setActiveTab('point_to_point')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-medium tracking-wide transition-all ${
-            activeTab === 'point_to_point'
-              ? 'bg-[#C5A46D] text-[#0B0B0C] font-semibold shadow-luxury-gold'
-              : 'bg-[#18181C] text-zinc-300 hover:text-white hover:bg-[#202026] border border-[#27272F]'
-          }`}
-        >
-          <Navigation className="w-3.5 h-3.5" />
-          <span>Point-to-Point (City to City)</span>
-        </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('point_to_point')}
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-medium tracking-wide transition-all ${
+              activeTab === 'point_to_point'
+                ? 'bg-[#C5A46D] text-[#0B0B0C] font-semibold shadow-luxury-gold'
+                : 'bg-[#18181C] text-zinc-300 hover:text-white hover:bg-[#202026] border border-[#27272F]'
+            }`}
+          >
+            <Navigation className="w-3.5 h-3.5" />
+            <span>Point-to-Point (City to City)</span>
+          </button>
 
+          <button
+            type="button"
+            onClick={() => setActiveTab('hourly')}
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-medium tracking-wide transition-all ${
+              activeTab === 'hourly'
+                ? 'bg-[#C5A46D] text-[#0B0B0C] font-semibold shadow-luxury-gold'
+                : 'bg-[#18181C] text-zinc-300 hover:text-white hover:bg-[#202026] border border-[#27272F]'
+            }`}
+          >
+            <Clock className="w-3.5 h-3.5" />
+            <span>As-Directed Hourly Charter</span>
+          </button>
+        </div>
+
+        {/* Live Route Radar Toggle */}
         <button
           type="button"
-          onClick={() => setActiveTab('hourly')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-medium tracking-wide transition-all ${
-            activeTab === 'hourly'
-              ? 'bg-[#C5A46D] text-[#0B0B0C] font-semibold shadow-luxury-gold'
-              : 'bg-[#18181C] text-zinc-300 hover:text-white hover:bg-[#202026] border border-[#27272F]'
+          onClick={() => setShowRouteRadar(!showRouteRadar)}
+          className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium border transition-all cursor-pointer ${
+            showRouteRadar
+              ? 'bg-emerald-950/40 text-emerald-300 border-emerald-500/50 shadow-sm'
+              : 'bg-[#181820] text-zinc-300 hover:text-white border-[#2A2A38] hover:border-[#C5A46D]/60'
           }`}
+          title="Toggle interactive radar showing highway routes, live travel time, and airport radar coordinates"
         >
-          <Clock className="w-3.5 h-3.5" />
-          <span>As-Directed Hourly Charter</span>
+          <Radio className={`w-3.5 h-3.5 ${showRouteRadar ? 'text-emerald-400 animate-pulse' : 'text-[#C5A46D]'}`} />
+          <span>{showRouteRadar ? 'Hide Route Radar' : '🛰️ View Route Radar'}</span>
         </button>
       </div>
+
+      {/* 1-Tap Quick Re-Book / Recent Route Memory Pill */}
+      {recentRoute && (
+        <div className="mb-5 p-3 rounded-2xl bg-gradient-to-r from-[#171720] via-[#1E1E28] to-[#171720] border border-[#C5A46D]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg animate-fade-in">
+          <div className="flex items-center gap-2.5 text-xs text-zinc-300">
+            <div className="w-7 h-7 rounded-lg bg-[#C5A46D]/15 border border-[#C5A46D]/30 flex items-center justify-center text-[#C5A46D] shrink-0">
+              <History className="w-3.5 h-3.5" />
+            </div>
+            <div>
+              <span className="font-semibold text-white">
+                ⚡ 1-Tap Quick Re-Book:
+              </span>{' '}
+              <span className="text-zinc-300">
+                Resume recent route: <strong className="text-[#C5A46D]">{recentRoute.pickup}</strong> &rarr; <strong className="text-[#C5A46D]">{recentRoute.dropoff}</strong>
+              </span>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={handleRestoreRecentRoute}
+            className="flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#C5A46D] hover:bg-[#D5B982] text-[#0B0B0C] font-semibold text-xs transition-all whitespace-nowrap cursor-pointer shadow-luxury-gold"
+          >
+            <RotateCcw className="w-3 h-3" />
+            <span>Restore Route</span>
+          </button>
+        </div>
+      )}
+
+      {/* Collapsible Animated Interactive Route Radar */}
+      {showRouteRadar && (
+        <div className="mb-6 animate-scale-up">
+          <RouteMapPreview
+            pickup={pickupCity}
+            dropoff={selectedAirport?.name || 'Selected Airport Hub'}
+            airportCode={selectedAirport?.code || 'PHL'}
+          />
+        </div>
+      )}
 
       {/* Main Interactive Form Body */}
       <form onSubmit={handleLaunchBooking}>

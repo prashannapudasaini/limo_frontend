@@ -4,12 +4,16 @@ import {
   Car, Calendar, Clock, MapPin, Users, Briefcase, 
   Plane, CheckCircle2, AlertCircle, ArrowRight, ArrowLeft, 
   ShieldCheck, Copy, Check, Edit3, HelpCircle, Info, Sparkles,
-  Phone, Mail, User, FileText, ChevronRight, CheckCircle
+  Phone, Mail, User, FileText, ChevronRight, CheckCircle,
+  Radio, History, RotateCcw
 } from 'lucide-react';
 import PageHero from '../components/common/PageHero';
 import Button from '../components/common/Button';
 import GoogleAddressAutocomplete from '../components/booking/GoogleAddressAutocomplete';
+import RouteMapPreview from '../components/common/RouteMapPreview';
+import ExecutiveCalendarSyncCard from '../components/booking/ExecutiveCalendarSyncCard';
 import { getFleet, createBooking } from '../services/api';
+import { getRecentRoute, saveRecentRoute } from '../utils/recentRoutes';
 
 const AIRPORTS = [
   { code: "MDT", name: "Harrisburg International Airport (MDT)" },
@@ -49,6 +53,30 @@ const BookingPage = () => {
   const [error, setError] = useState(null);
   const [submittedBooking, setSubmittedBooking] = useState(null);
   const [copied, setCopied] = useState(false);
+  const [recentRoute, setRecentRoute] = useState(null);
+  const [showMapRadar, setShowMapRadar] = useState(false);
+
+  // Load saved recent route on mount for 1-tap re-booking
+  useEffect(() => {
+    const saved = getRecentRoute();
+    if (saved && (saved.pickup || saved.dropoff)) {
+      setRecentRoute(saved);
+    }
+  }, []);
+
+  const handleRestoreRecentRoute = () => {
+    if (!recentRoute) return;
+    setFormData(prev => ({
+      ...prev,
+      pickup_location: recentRoute.pickup || prev.pickup_location,
+      dropoff_location: recentRoute.dropoff || prev.dropoff_location,
+      service_type: recentRoute.service_type || prev.service_type,
+      airport_code: recentRoute.airport_code || prev.airport_code,
+      vehicle_preference: recentRoute.vehicle_preference || prev.vehicle_preference,
+      passengers: recentRoute.passengers || prev.passengers,
+      luggage: recentRoute.luggage || prev.luggage,
+    }));
+  };
 
   // Form State
   const [formData, setFormData] = useState({
@@ -314,6 +342,18 @@ const BookingPage = () => {
 
       const res = await createBooking(payload);
       setSubmittedBooking(res);
+
+      // Save recent route to localStorage for 1-tap re-booking
+      saveRecentRoute({
+        pickup: formData.pickup_location,
+        dropoff: formData.dropoff_location,
+        service_type: formData.service_type,
+        airport_code: formData.airport_code,
+        vehicle_preference: formData.vehicle_preference,
+        passengers: formData.passengers,
+        luggage: formData.luggage
+      });
+
       window.scrollTo({ top: 200, behavior: 'smooth' });
     } catch (err) {
       console.error("Booking submission error:", err);
@@ -460,6 +500,11 @@ const BookingPage = () => {
                 </div>
               </div>
 
+              {/* 1-Click Executive Calendar Sync (Google Calendar / Apple iCal / Outlook) */}
+              <div className="max-w-lg mx-auto mb-8">
+                <ExecutiveCalendarSyncCard booking={submittedBooking} />
+              </div>
+
               {/* Notice Banner */}
               <div className="p-4 rounded-xl bg-luxury-gold/10 border border-luxury-gold/30 text-xs text-luxury-gold max-w-lg mx-auto mb-8 flex items-start gap-2.5 text-left">
                 <Info className="w-4 h-4 shrink-0 mt-0.5" />
@@ -555,6 +600,31 @@ const BookingPage = () => {
                     </p>
                   </div>
 
+                  {/* 1-Tap Quick Re-Book / Recent Route Memory Pill */}
+                  {recentRoute && (
+                    <div className="p-3 sm:p-3.5 rounded-2xl bg-gradient-to-r from-[#171720] via-[#1E1E28] to-[#171720] border border-[#C5A46D]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg animate-fade-in">
+                      <div className="flex items-center gap-2.5 text-xs text-zinc-300">
+                        <div className="w-7 h-7 rounded-lg bg-[#C5A46D]/15 border border-[#C5A46D]/30 flex items-center justify-center text-[#C5A46D] shrink-0">
+                          <History className="w-3.5 h-3.5" />
+                        </div>
+                        <div>
+                          <span className="font-semibold text-white">⚡ 1-Tap Quick Re-Book:</span>{' '}
+                          <span className="text-zinc-300">
+                            Resume recent route: <strong className="text-[#C5A46D]">{recentRoute.pickup}</strong> &rarr; <strong className="text-[#C5A46D]">{recentRoute.dropoff}</strong>
+                          </span>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={handleRestoreRecentRoute}
+                        className="flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#C5A46D] hover:bg-[#D5B982] text-[#0B0B0C] font-semibold text-xs transition-all whitespace-nowrap cursor-pointer shadow-luxury-gold"
+                      >
+                        <RotateCcw className="w-3 h-3" />
+                        <span>Restore Route</span>
+                      </button>
+                    </div>
+                  )}
+
                   {/* Trip Type Toggle (One-Way vs Round-Trip) */}
                   <div className="bg-luxury-card border border-luxury-border rounded-2xl p-1.5 flex max-w-md">
                     <button
@@ -600,6 +670,33 @@ const BookingPage = () => {
                       onChange={(val) => handleAddressChange('dropoff_location', val)}
                       required
                     />
+                  </div>
+
+                  {/* Live Interactive Route Radar Toggle & Canvas */}
+                  <div className="pt-1">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-[10px] uppercase tracking-wider text-luxury-textMuted font-semibold">
+                        Aeronautical & Highway Navigation
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setShowMapRadar(!showMapRadar)}
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#181822] border border-[#2E2E3C] hover:border-[#C5A46D]/60 text-xs text-zinc-300 hover:text-white transition-all cursor-pointer"
+                      >
+                        <Radio className={`w-3.5 h-3.5 ${showMapRadar ? 'text-emerald-400 animate-pulse' : 'text-[#C5A46D]'}`} />
+                        <span>{showMapRadar ? 'Hide Route Radar' : '🛰️ View Interactive Route Radar'}</span>
+                      </button>
+                    </div>
+
+                    {showMapRadar && (
+                      <div className="animate-scale-up mt-2">
+                        <RouteMapPreview
+                          pickup={formData.pickup_location || 'Central PA / Harrisburg'}
+                          dropoff={formData.dropoff_location || 'Airport / City Destination'}
+                          airportCode={formData.airport_code || 'PHL'}
+                        />
+                      </div>
+                    )}
                   </div>
 
                   {/* Pickup Date & Time */}
