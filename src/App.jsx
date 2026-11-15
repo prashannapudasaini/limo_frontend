@@ -64,11 +64,15 @@ const ProtectedRoute = () => {
 
 // Public Website Layout
 const PublicLayout = () => {
+  const location = useLocation();
+
   return (
     <div className="flex flex-col min-h-screen bg-luxury-bg text-luxury-textPrimary">
       <Navbar />
       <main className="flex-grow">
-        <Outlet />
+        <div key={location.pathname} className="page-transition">
+          <Outlet />
+        </div>
       </main>
       <Footer />
       <LuxuryConciergeChat />
