@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Plane, MapPin, Clock, ShieldCheck, ArrowRight, HelpCircle, ChevronDown, CheckCircle2, Car, Compass } from 'lucide-react';
+import { Plane, MapPin, Clock, ShieldCheck, ArrowRight, HelpCircle, ChevronDown, CheckCircle2, Car, Compass, UserCheck, Smartphone } from 'lucide-react';
 import PageHero from '../components/common/PageHero';
+import ChauffeurStandardsSection from '../components/common/ChauffeurStandardsSection';
 import { getAirports } from '../services/api';
 
 const confirmedAirports = [
@@ -43,7 +44,7 @@ const confirmedAirports = [
     serviceDetails: "Serving modernized Terminals A, B, and C. Quiet, stress-free road travel between New York financial centers and Pennsylvania corporate offices.",
     pickupInfo: "Terminal B and C dedicated limousine staging facilities with prompt meet-up coordination via SMS or phone.",
     dropoffInfo: "Direct drop-off at departure gates with driver baggage retrieval and curbside assistance.",
-    image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1200&q=85"
+    image: "/images/custom/service-airport.jpg"
   },
   {
     code: "EWR",
@@ -89,6 +90,7 @@ const faqs = [
 const AirportPage = () => {
   const [airportsList, setAirportsList] = useState(confirmedAirports);
   const [openFaq, setOpenFaq] = useState(null);
+  const [arrivalProtocol, setArrivalProtocol] = useState('meet_greet'); // 'meet_greet' | 'curbside'
 
   useEffect(() => {
     getAirports()
@@ -257,41 +259,97 @@ const AirportPage = () => {
                 SEAMLESS TRANSITIONS
               </span>
               <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal text-white tracking-tight leading-[1.15]">
-                The Airport Meet & Greet Experience
+                Tailored Terminal Arrival Protocol
               </h2>
               <p className="text-sm text-zinc-300 leading-relaxed font-normal">
-                Whether arriving on a late transatlantic flight or catching an early morning departure, our team coordinates with terminal authorities and private FBO concierges for effortless passage.
+                Whether arriving on a late transatlantic flight or catching an early morning departure, choose your preferred airport pickup style.
               </p>
 
-              <div className="space-y-4 pt-2">
-                <div className="flex items-start gap-3.5 p-4 rounded-xl bg-[#151517] border border-[#242428]">
-                  <div className="w-9 h-9 rounded-lg bg-[#1D1D20] border border-[#C5A46D]/30 flex items-center justify-center text-[#C5A46D] shrink-0">
-                    <Plane className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-semibold text-white">Departure Drop-Offs</h4>
-                    <p className="text-xs text-zinc-400 mt-1">
-                      Curbside luggage unloading right outside your specific airline ticketing door.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3.5 p-4 rounded-xl bg-[#151517] border border-[#242428]">
-                  <div className="w-9 h-9 rounded-lg bg-[#1D1D20] border border-[#C5A46D]/30 flex items-center justify-center text-[#C5A46D] shrink-0">
-                    <Clock className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-semibold text-white">Arrival Meet & Greet</h4>
-                    <p className="text-xs text-zinc-400 mt-1">
-                      Chauffeur waiting at baggage claim with a customized digital tablet display.
-                    </p>
-                  </div>
-                </div>
+              {/* Protocol Toggle Buttons */}
+              <div className="flex items-center gap-2 p-1.5 bg-[#151518] border border-[#272730] rounded-2xl">
+                <button
+                  type="button"
+                  onClick={() => setArrivalProtocol('meet_greet')}
+                  className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold tracking-wide transition-all ${
+                    arrivalProtocol === 'meet_greet'
+                      ? 'bg-[#C5A46D] text-[#0B0B0C] shadow-sm'
+                      : 'text-zinc-400 hover:text-white'
+                  }`}
+                >
+                  Inside Baggage Claim Meet & Greet
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setArrivalProtocol('curbside')}
+                  className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold tracking-wide transition-all ${
+                    arrivalProtocol === 'curbside'
+                      ? 'bg-[#C5A46D] text-[#0B0B0C] shadow-sm'
+                      : 'text-zinc-400 hover:text-white'
+                  }`}
+                >
+                  Curbside Express Exit
+                </button>
               </div>
+
+              {/* Dynamic Protocol Guidance */}
+              {arrivalProtocol === 'meet_greet' ? (
+                <div className="space-y-3 pt-1 animate-fade-in">
+                  <div className="p-4 rounded-xl bg-[#151517] border border-[#C5A46D]/30 flex items-start gap-3">
+                    <UserCheck className="w-5 h-5 text-[#C5A46D] shrink-0 mt-0.5" />
+                    <div>
+                      <h4 className="text-xs font-semibold text-white uppercase tracking-wider">
+                        Personalized iPad Name Placard
+                      </h4>
+                      <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
+                        Your chauffeur waits at your airline carousel holding an executive digital tablet with your name or corporate logo.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="p-4 rounded-xl bg-[#151517] border border-white/5 flex items-start gap-3">
+                    <Clock className="w-5 h-5 text-[#C5A46D] shrink-0 mt-0.5" />
+                    <div>
+                      <h4 className="text-xs font-semibold text-white uppercase tracking-wider">
+                        Complimentary 45–60 Min Grace Period
+                      </h4>
+                      <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
+                        Ample time for deplaning, immigration, and luggage claim without waiting fees.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="space-y-3 pt-1 animate-fade-in">
+                  <div className="p-4 rounded-xl bg-[#151517] border border-[#C5A46D]/30 flex items-start gap-3">
+                    <Smartphone className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                    <div>
+                      <h4 className="text-xs font-semibold text-white uppercase tracking-wider">
+                        Real-Time SMS Coordination
+                      </h4>
+                      <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
+                        Chauffeur sends a text upon touchdown with exact holding lot location and vehicle license plate.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="p-4 rounded-xl bg-[#151517] border border-white/5 flex items-start gap-3">
+                    <Car className="w-5 h-5 text-[#C5A46D] shrink-0 mt-0.5" />
+                    <div>
+                      <h4 className="text-xs font-semibold text-white uppercase tracking-wider">
+                        60-Second Curbside Pull-Up
+                      </h4>
+                      <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
+                        Text your terminal door number as you walk out, and your vehicle arrives curbside in under a minute.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>
       </section>
+
+      {/* Chauffeur Standards & Security Protocol */}
+      <ChauffeurStandardsSection />
 
       {/* 5. Frequently Asked Questions */}
       <section className="py-20 md:py-28 bg-[#151517] border-t border-[#242428]">

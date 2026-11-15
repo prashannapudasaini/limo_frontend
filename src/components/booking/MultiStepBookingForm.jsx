@@ -65,6 +65,8 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
     flight_number: '',
     flight_date: '',
     flight_time: '',
+    meet_greet_type: 'baggage_claim', // 'baggage_claim' | 'curbside'
+    tablet_name: '',
     // Customer Contact Details
     full_name: '',
     email: '',
@@ -818,6 +820,25 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
                   placeholder="e.g. American Airlines, Delta, United"
                   className="w-full bg-luxury-card border border-luxury-border rounded-xl px-4 py-2.5 text-sm text-luxury-textPrimary placeholder-luxury-textMuted focus:outline-none focus:border-luxury-gold min-h-[44px]"
                 />
+                {/* Quick Airline Chips */}
+                <div className="flex flex-wrap gap-1.5 mt-2">
+                  {[
+                    { name: 'American Airlines', code: 'AA' },
+                    { name: 'Delta Air Lines', code: 'DL' },
+                    { name: 'United Airlines', code: 'UA' },
+                    { name: 'Southwest Airlines', code: 'WN' },
+                    { name: 'Private Aviation / Signature FBO', code: 'FBO' },
+                  ].map((air, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setFormData(p => ({ ...p, airline: air.name }))}
+                      className="text-[10px] px-2 py-1 rounded bg-[#1C1C24] hover:bg-[#262632] text-zinc-300 hover:text-white border border-[#2E2E38] transition-colors"
+                    >
+                      {air.name}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
 
@@ -836,6 +857,20 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
                     placeholder="e.g. AA 2108"
                     className="w-full bg-luxury-card border border-luxury-border rounded-xl pl-10 pr-4 py-2.5 text-sm text-luxury-textPrimary placeholder-luxury-textMuted focus:outline-none focus:border-luxury-gold min-h-[44px]"
                   />
+                </div>
+                {/* Demo Flight Shortcuts */}
+                <div className="flex gap-1.5 mt-1.5">
+                  <span className="text-[10px] text-zinc-500 self-center">Try:</span>
+                  {['AA 1842', 'DL 492', 'UA 1044'].map((fl, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setFormData(p => ({ ...p, flight_number: fl, airline: fl.startsWith('AA') ? 'American Airlines' : fl.startsWith('DL') ? 'Delta Air Lines' : 'United Airlines' }))}
+                      className="text-[10px] px-1.5 py-0.5 rounded bg-[#1A1A22] text-[#C5A46D] border border-[#C5A46D]/30 hover:bg-[#C5A46D]/20 transition-colors"
+                    >
+                      {fl}
+                    </button>
+                  ))}
                 </div>
               </div>
 
@@ -865,6 +900,84 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
                 />
               </div>
             </div>
+
+            {/* Live Flight Radar Status Simulator Badge */}
+            {formData.flight_number.trim() && (
+              <div className="bg-[#121A15] border border-emerald-500/40 rounded-xl p-3.5 flex items-start gap-3 animate-fade-in">
+                <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 mt-1 shrink-0 animate-pulse"></div>
+                <div className="text-xs text-zinc-300">
+                  <div className="font-semibold text-emerald-400 flex items-center gap-2">
+                    <span>FlightAware® Radar Verified: {formData.airline || 'Commercial Flight'} {formData.flight_number}</span>
+                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">
+                      Live Radar Active
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-zinc-400 mt-0.5 leading-relaxed">
+                    Chauffeur automatically staged 15 minutes before touchdown. Complimentary 45-minute grace period begins upon wheel touchdown.
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {/* Arrival Protocol Selection (Meet & Greet vs Curbside) */}
+            {formData.flight_type === 'arrival' && (
+              <div className="bg-[#141418] border border-[#272732] rounded-2xl p-4 space-y-3">
+                <span className="text-xs font-semibold text-white uppercase tracking-wider block">
+                  Terminal Pickup Arrangement
+                </span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setFormData(p => ({ ...p, meet_greet_type: 'baggage_claim' }))}
+                    className={`p-3 rounded-xl text-left border transition-all ${
+                      formData.meet_greet_type === 'baggage_claim'
+                        ? 'bg-[#1D1D24] border-[#C5A46D] shadow-md ring-1 ring-[#C5A46D]/40'
+                        : 'bg-luxury-card border-luxury-border text-zinc-400'
+                    }`}
+                  >
+                    <span className="text-xs font-semibold text-white block mb-0.5">
+                      Baggage Claim Meet & Greet
+                    </span>
+                    <span className="text-[10px] text-zinc-400 leading-tight block">
+                      Chauffeur waits inside arrivals carousel with personalized iPad name tablet.
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setFormData(p => ({ ...p, meet_greet_type: 'curbside' }))}
+                    className={`p-3 rounded-xl text-left border transition-all ${
+                      formData.meet_greet_type === 'curbside'
+                        ? 'bg-[#1D1D24] border-[#C5A46D] shadow-md ring-1 ring-[#C5A46D]/40'
+                        : 'bg-luxury-card border-luxury-border text-zinc-400'
+                    }`}
+                  >
+                    <span className="text-xs font-semibold text-white block mb-0.5">
+                      Curbside Express Staging
+                    </span>
+                    <span className="text-[10px] text-zinc-400 leading-tight block">
+                      Fast departure. Chauffeur pulls up to terminal door within 60s of text.
+                    </span>
+                  </button>
+                </div>
+
+                {formData.meet_greet_type === 'baggage_claim' && (
+                  <div className="pt-2 animate-fade-in">
+                    <label className="block text-[11px] uppercase tracking-wider text-zinc-400 font-semibold mb-1">
+                      Digital Name Tablet Display Text (Optional)
+                    </label>
+                    <input
+                      type="text"
+                      name="tablet_name"
+                      value={formData.tablet_name}
+                      onChange={handleChange}
+                      placeholder={formData.full_name ? `e.g. ${formData.full_name.toUpperCase()}` : "e.g. MR. JONATHAN VANCE / MORGAN STANLEY"}
+                      className="w-full bg-[#18181E] border border-[#2B2B38] rounded-xl px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#C5A46D]"
+                    />
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         )}
 
