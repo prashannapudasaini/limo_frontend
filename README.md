@@ -1,51 +1,59 @@
-# Everest Executive Limo LLC — Luxury Chauffeur Platform
+# Everest Executive Limo LLC — Frontend Application
 
 > **Premier Executive Ground Transportation & Airport Transfer Service**  
 > Servicing Harrisburg (MDT), Philadelphia (PHL), New York (JFK & LGA), Newark (EWR), and Washington D.C. corridors.
 
 ---
 
-## 🌟 Highlights
-- **1:1 Bespoke Luxury Visual Identity**: Editorial dark surfaces (`#0B0B0C`), warm metallic gold accents (`#C5A46D`), and refined light surfaces (`#F7F5F0`).
-- **High-Resolution Realistic Imagery**: Private aviation tarmac staging, Cadillac Escalade and Mercedes-Benz S-Class studio fleet photography, and first-class cabin passenger experience.
-- **Client Review Ready**: Built with standalone demo resilience for instant quotation generation, realistic booking references (`EEL-2026-XXXX`), and live concierge chat.
-- **Vercel Ready**: Includes `vercel.json` SPA rewrite rules and optimized production bundle.
+## 📁 Repository Structure
+All frontend source code, configuration files, and assets are housed in the [`frontend/`](./frontend) directory:
+```text
+limo_frontend/
+├── frontend/
+│   ├── public/              # High-resolution WebP images & static assets
+│   ├── src/                 # React components, pages, context, and services
+│   │   ├── components/      # UI components (booking, admin, common, home)
+│   │   ├── pages/           # Client & Admin pages
+│   │   ├── services/api.js  # SWR in-memory caching API client
+│   │   └── context/         # Auth and state contexts
+│   ├── index.html           # HTML template
+│   ├── package.json         # React 19, Tailwind, Lucide, GSAP dependencies
+│   ├── vite.config.js       # Vite build & /api reverse proxy configuration
+│   ├── tailwind.config.js   # Bespoke luxury theme styling
+│   └── vercel.json          # Production SPA rewrites
+└── README.md
+```
+
+* **Backend Repository**: The FastAPI REST backend is maintained in [limo_backend](https://github.com/prashannapudasaini/limo_backend).
 
 ---
 
 ## 🚀 Quick Start
 
-### 1. Install Dependencies
+### 1. Navigate to the Frontend Directory
+```bash
+cd frontend
+```
+
+### 2. Install Dependencies
 ```bash
 npm install
 ```
 
-### 2. Development Server
+### 3. Run Development Server
 ```bash
 npm run dev
 ```
+The application will launch at `http://localhost:5173`, automatically proxying `/api` requests to the FastAPI backend at `http://localhost:5000`.
 
-### 3. Production Build
+### 4. Production Build
 ```bash
 npm run build
 ```
 
 ---
 
-## 🚢 Vercel One-Click Deployment
-1. Connect this GitHub repository directly to [Vercel](https://vercel.com).
-2. Framework Preset: **Vite**
-3. Build Command: `npm run build`
-4. Output Directory: `dist`
-5. The bundled `vercel.json` ensures full client-side SPA route rewrites across all pages.
-
----
-
-## 🔒 Demo Admin Portal
+## 🔒 Admin Credentials
 - **Route**: `/admin/login`
 - **Email**: `admin@everestlimo.com`
 - **Password**: `EverestAdmin2026!`
-
----
-
-© 2026 Everest Executive Limo LLC. All rights reserved.
