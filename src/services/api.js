@@ -34,6 +34,49 @@ api.interceptors.response.use(
   }
 );
 
+// ================= IN-MEMORY DATA CACHING LAYER =================
+const clientDataCache = new Map();
+const DEFAULT_TTL_MS = 180 * 1000; // 3 minutes
+
+export const getCachedData = (key) => {
+  const item = clientDataCache.get(key);
+  if (!item) return null;
+  if (Date.now() > item.expiresAt) {
+    clientDataCache.delete(key);
+    return null;
+  }
+  return item.data;
+};
+
+export const setCachedData = (key, data, ttlMs = DEFAULT_TTL_MS) => {
+  clientDataCache.set(key, {
+    data,
+    expiresAt: Date.now() + ttlMs,
+  });
+};
+
+export const invalidateCache = (prefix) => {
+  if (!prefix) {
+    clientDataCache.clear();
+    return;
+  }
+  for (const key of clientDataCache.keys()) {
+    if (key.startsWith(prefix)) {
+      clientDataCache.delete(key);
+    }
+  }
+};
+
+export const clearApiCache = () => clientDataCache.clear();
+
+const cachedGet = async (url, cacheKey, ttlMs = DEFAULT_TTL_MS) => {
+  const cached = getCachedData(cacheKey);
+  if (cached !== null) return cached;
+  const res = await api.get(url);
+  setCachedData(cacheKey, res.data, ttlMs);
+  return res.data;
+};
+
 // ================= AUTHENTICATION =================
 export const loginAdmin = async (email, password) => {
   try {
@@ -149,45 +192,45 @@ export const exportBookingsCsvUrl = () => '/api/bookings/export';
 
 // ================= PAGES CMS =================
 export const getPages = async () => {
-  const response = await api.get('/pages');
-  return response.data;
+  return cachedGet('/pages', 'pages:all');
 };
 
 export const getPage = async (id) => {
-  const response = await api.get(`/pages/${id}`);
-  return response.data;
+  return cachedGet(`/pages/${id}`, `pages:${id}`);
 };
 
 export const updatePage = async (id, data) => {
   const response = await api.put(`/pages/${id}`, data);
+  invalidateCache('pages');
   return response.data;
 };
 
 // ================= SERVICES CMS =================
 export const getServices = async () => {
-  const response = await api.get('/services');
-  return response.data;
+  return cachedGet('/services', 'services:all');
 };
 
 export const createService = async (data) => {
   const response = await api.post('/services', data);
+  invalidateCache('services');
   return response.data;
 };
 
 export const updateService = async (id, data) => {
   const response = await api.put(`/services/${id}`, data);
+  invalidateCache('services');
   return response.data;
 };
 
 export const deleteService = async (id) => {
   const response = await api.delete(`/services/${id}`);
+  invalidateCache('services');
   return response.data;
 };
 
 // ================= FLEET CMS =================
 export const getFleet = async () => {
-  const response = await api.get('/fleet');
-  return response.data;
+  return cachedGet('/fleet', 'fleet:all');
 };
 
 export const getAllFleetAdmin = async () => {
@@ -196,16 +239,19 @@ export const getAllFleetAdmin = async () => {
 
 export const createFleetVehicle = async (data) => {
   const response = await api.post('/fleet', data);
+  invalidateCache('fleet');
   return response.data;
 };
 
 export const updateFleetVehicle = async (id, data) => {
   const response = await api.put(`/fleet/${id}`, data);
+  invalidateCache('fleet');
   return response.data;
 };
 
 export const deleteFleetVehicle = async (id) => {
   const response = await api.delete(`/fleet/${id}`);
+  invalidateCache('fleet');
   return response.data;
 };
 
@@ -232,64 +278,70 @@ export const deleteMedia = async (id) => {
 
 // ================= PRICING MANAGEMENT =================
 export const getPricing = async () => {
-  const response = await api.get('/pricing');
-  return response.data;
+  return cachedGet('/pricing', 'pricing:all');
 };
 
 export const createPricing = async (data) => {
   const response = await api.post('/pricing', data);
+  invalidateCache('pricing');
   return response.data;
 };
 
 export const updatePricing = async (id, data) => {
   const response = await api.put(`/pricing/${id}`, data);
+  invalidateCache('pricing');
   return response.data;
 };
 
 export const deletePricing = async (id) => {
   const response = await api.delete(`/pricing/${id}`);
+  invalidateCache('pricing');
   return response.data;
 };
 
 // ================= AIRPORTS MANAGEMENT =================
 export const getAirports = async () => {
-  const response = await api.get('/airports');
-  return response.data;
+  return cachedGet('/airports', 'airports:all');
 };
 
 export const createAirport = async (data) => {
   const response = await api.post('/airports', data);
+  invalidateCache('airports');
   return response.data;
 };
 
 export const updateAirport = async (id, data) => {
   const response = await api.put(`/airports/${id}`, data);
+  invalidateCache('airports');
   return response.data;
 };
 
 export const deleteAirport = async (id) => {
   const response = await api.delete(`/airports/${id}`);
+  invalidateCache('airports');
   return response.data;
 };
 
 // ================= SERVICE AREAS MANAGEMENT =================
 export const getServiceAreas = async () => {
-  const response = await api.get('/service-areas');
-  return response.data;
+  return cachedGet('/service-areas', 'service-areas:all');
 };
 
 export const createServiceArea = async (data) => {
   const response = await api.post('/service-areas', data);
+  invalidateCache('service-areas');
   return response.data;
 };
 
 export const updateServiceArea = async (id, data) => {
   const response = await api.put(`/service-areas/${id}`, data);
+  invalidateCache('service-areas');
   return response.data;
 };
 
 export const deleteServiceArea = async (id) => {
   const response = await api.delete(`/service-areas/${id}`);
+  invalidateCache('service-areas');
   return response.data;
 };
 
@@ -321,12 +373,12 @@ export const deleteMessage = async (id) => {
 
 // ================= SETTINGS =================
 export const getSettings = async () => {
-  const response = await api.get('/settings');
-  return response.data;
+  return cachedGet('/settings', 'settings:singleton');
 };
 
 export const updateSettings = async (data) => {
   const response = await api.put('/settings', data);
+  invalidateCache('settings');
   return response.data;
 };
 

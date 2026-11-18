@@ -18,3 +18,12 @@ Thumbs.db
 
 # Scratch scripts
 scratch/
+
+# Backend & Python (isolated in limo_backend repository)
+backend/
+.venv/
+requirements.txt
+__pycache__/
+*.pyc
+scripts/migrate.py
+scripts/test_api.py
