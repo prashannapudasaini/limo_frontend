@@ -8,8 +8,8 @@ import {
 import { useAuth } from '../../context/AuthContext';
 
 const adminNavItems = [
-  { name: 'Dashboard', path: '/admin/dashboard', icon: LayoutDashboard },
-  { name: 'Booking Requests', path: '/admin/booking-requests', icon: CalendarCheck },
+  { name: 'Dashboard', path: '/admin', icon: LayoutDashboard },
+  { name: 'Bookings & Requests', path: '/admin/bookings', icon: CalendarCheck },
   { name: 'Website Pages', path: '/admin/pages', icon: FileText },
   { name: 'Services', path: '/admin/services', icon: Briefcase },
   { name: 'Fleet Management', path: '/admin/fleet', icon: Car },
@@ -34,11 +34,8 @@ const AdminLayout = () => {
   };
 
   const isNavActive = (path) => {
-    if (path === '/admin/dashboard' && (location.pathname === '/admin' || location.pathname === '/admin/dashboard')) {
-      return true;
-    }
-    if (path === '/admin/booking-requests' && (location.pathname === '/admin/booking-requests' || location.pathname === '/admin/bookings')) {
-      return true;
+    if (path === '/admin') {
+      return location.pathname === '/admin' || location.pathname === '/admin/dashboard';
     }
     return location.pathname.startsWith(path);
   };

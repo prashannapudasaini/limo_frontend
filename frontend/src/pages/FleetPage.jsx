@@ -361,7 +361,7 @@ const FleetPage = () => {
                     {/* Preselected Booking CTA */}
                     <div className="pt-6 border-t border-[#26262F] mt-4 flex items-center justify-between gap-4">
                       <Link
-                        to={`/book-now?vehicle=${encodeURIComponent(vehicle.name)}`}
+                        to={`/booking?vehicle=${encodeURIComponent(vehicle.name)}`}
                         className="inline-flex items-center justify-center gap-2 w-full py-3.5 rounded-full bg-[#C5A46D] text-[#0B0B0C] font-semibold text-xs uppercase tracking-wider hover:bg-[#D5B982] transition-all shadow-luxury-gold hover:shadow-luxury-glow active:scale-95"
                       >
                         <span>Reserve This {vehicle.category}</span>
@@ -390,7 +390,7 @@ const FleetPage = () => {
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
-              to="/book-now"
+              to="/booking"
               className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#C5A46D] text-[#0B0B0C] font-semibold text-xs sm:text-sm uppercase tracking-wider hover:bg-[#D5B982] transition-all shadow-luxury-gold hover:shadow-luxury-glow"
             >
               <span>Instant Online Booking</span>

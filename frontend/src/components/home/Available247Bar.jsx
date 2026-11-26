@@ -22,7 +22,7 @@ const Available247Bar = () => {
           </div>
 
           <Link
-            to="/book-now"
+            to="/booking"
             className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[#C5A46D] hover:bg-[#D5B982] text-[#0B0B0C] text-xs font-semibold uppercase tracking-wider transition-all duration-200 shadow-luxury-gold shrink-0"
           >
             <span>Book Available</span>

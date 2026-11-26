@@ -1,14 +1,14 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ArrowRight } from 'lucide-react';
+import { Menu, X, ArrowRight, ShieldCheck, Phone } from 'lucide-react';
 import LiveDispatchTicker from './LiveDispatchTicker';
 
 const navLinks = [
   { name: 'Home', path: '/' },
   { name: 'About', path: '/about' },
   { name: 'Services', path: '/services' },
-  { name: 'Vehicles', path: '/vehicles' },
-  { name: 'Booking', path: '/book-now' },
+  { name: 'Fleet', path: '/fleet' },
+  { name: 'Booking', path: '/booking' },
   { name: 'Contact', path: '/contact' },
 ];
 
@@ -16,6 +16,9 @@ const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
+
+  const toggleButtonRef = useRef(null);
+  const drawerRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -41,9 +44,56 @@ const Navbar = () => {
     };
   }, [mobileMenuOpen]);
 
+  // Close mobile drawer on route change
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [location.pathname]);
+
+  // Keyboard accessibility: Escape key to close mobile drawer
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape' && mobileMenuOpen) {
+        setMobileMenuOpen(false);
+        if (toggleButtonRef.current) {
+          toggleButtonRef.current.focus();
+        }
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileMenuOpen]);
+
+  // Focus trap inside open mobile drawer
+  useEffect(() => {
+    if (mobileMenuOpen && drawerRef.current) {
+      const focusable = drawerRef.current.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusable.length > 0) {
+        focusable[0].focus();
+      }
+
+      const handleTab = (e) => {
+        if (e.key !== 'Tab') return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else {
+          if (document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      };
+
+      window.addEventListener('keydown', handleTab);
+      return () => window.removeEventListener('keydown', handleTab);
+    }
+  }, [mobileMenuOpen]);
 
   const isActive = (path) => {
     if (path === '/') return location.pathname === '/';
@@ -62,78 +112,84 @@ const Navbar = () => {
           }`}
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between">
-            {/* Everest Executive Limousine Brand Logo */}
-            <Link to="/" className="flex items-center gap-3 group focus:outline-none">
-              <img
-                src="/images/home/limologo.png"
-                alt="Everest Executive Limousine"
-                className="h-12 sm:h-14 md:h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-              />
-              <div className="flex flex-col">
-                <span className="font-serif text-base sm:text-lg font-bold tracking-[0.16em] text-white uppercase leading-tight group-hover:text-[#C5A46D] transition-colors">
-                  EVEREST
-                </span>
-                <span className="text-[9px] tracking-[0.22em] uppercase text-[#C5A46D] font-medium leading-none mt-0.5">
-                  EXECUTIVE LIMOUSINE
-                </span>
-              </div>
-            </Link>
-
-            {/* Desktop Navigation Links */}
-            <nav className="hidden lg:flex items-center gap-4 xl:gap-6">
-              {navLinks.map((link) => {
-                const active = isActive(link.path);
-                return (
-                  <Link
-                    key={link.path}
-                    to={link.path}
-                    className={`relative text-xs tracking-wider font-medium transition-colors py-1.5 ${
-                      active
-                        ? 'text-white font-semibold'
-                        : 'text-zinc-300 hover:text-white'
-                    }`}
-                  >
-                    {link.name}
-                    {active && (
-                      <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#C5A46D] rounded-full" />
-                    )}
-                  </Link>
-                );
-              })}
-            </nav>
-
-            {/* Header Right Action: Pill Button */}
-            <div className="hidden sm:flex items-center">
-              <Link
-                to="/quote"
-                className="relative overflow-hidden group inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[#C5A46D] hover:bg-[#D5B982] text-[#0B0B0C] font-semibold text-xs tracking-wider transition-all duration-300 shadow-luxury-gold active:scale-95"
-              >
-                <span className="absolute inset-0 w-1/3 h-full bg-gradient-to-r from-transparent via-white/40 to-transparent -skew-x-12 animate-shimmer pointer-events-none" />
-                <span className="relative z-10">Get a Quote</span>
-                <ArrowRight className="w-3.5 h-3.5 relative z-10 group-hover:translate-x-0.5 transition-transform" />
+            <div className="flex items-center justify-between">
+              {/* Everest Executive Limousine Brand Logo */}
+              <Link to="/" className="flex items-center gap-3 group focus:outline-none">
+                <img
+                  src="/images/home/limologo.png"
+                  alt="Everest Executive Limousine"
+                  className="h-12 sm:h-14 md:h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                />
+                <div className="flex flex-col">
+                  <span className="font-serif text-base sm:text-lg font-bold tracking-[0.16em] text-white uppercase leading-tight group-hover:text-[#C5A46D] transition-colors">
+                    EVEREST
+                  </span>
+                  <span className="text-[9px] tracking-[0.22em] uppercase text-[#C5A46D] font-medium leading-none mt-0.5">
+                    EXECUTIVE LIMOUSINE
+                  </span>
+                </div>
               </Link>
-            </div>
 
-            {/* Mobile Menu Toggle Button */}
-            <div className="flex items-center lg:hidden">
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                aria-label="Toggle navigation menu"
-                aria-expanded={mobileMenuOpen}
-                className="p-2 text-zinc-300 hover:text-[#C5A46D] focus:outline-none min-h-[44px] min-w-[44px] flex items-center justify-center"
-              >
-                {mobileMenuOpen ? <X className="w-6 h-6 text-[#C5A46D]" /> : <Menu className="w-6 h-6" />}
-              </button>
+              {/* Desktop Navigation Links */}
+              <nav className="hidden lg:flex items-center gap-4 xl:gap-6">
+                {navLinks.map((link) => {
+                  const active = isActive(link.path);
+                  return (
+                    <Link
+                      key={link.path}
+                      to={link.path}
+                      className={`relative text-xs tracking-wider font-medium transition-colors py-1.5 ${
+                        active
+                          ? 'text-white font-semibold'
+                          : 'text-zinc-300 hover:text-white'
+                      }`}
+                    >
+                      {link.name}
+                      {active && (
+                        <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#C5A46D] rounded-full" />
+                      )}
+                    </Link>
+                  );
+                })}
+              </nav>
+
+              {/* Header Right Action: Instant Quote CTA */}
+              <div className="hidden sm:flex items-center gap-3">
+                <Link
+                  to="/quote"
+                  className="relative overflow-hidden group inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[#C5A46D] hover:bg-[#D5B982] text-[#0B0B0C] font-semibold text-xs tracking-wider transition-all duration-300 shadow-luxury-gold active:scale-95"
+                >
+                  <span className="absolute inset-0 w-1/3 h-full bg-gradient-to-r from-transparent via-white/40 to-transparent -skew-x-12 animate-shimmer pointer-events-none" />
+                  <span className="relative z-10">Instant Quote</span>
+                  <ArrowRight className="w-3.5 h-3.5 relative z-10 group-hover:translate-x-0.5 transition-transform" />
+                </Link>
+              </div>
+
+              {/* Mobile Menu Toggle Button */}
+              <div className="flex items-center lg:hidden">
+                <button
+                  ref={toggleButtonRef}
+                  type="button"
+                  onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                  aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+                  aria-expanded={mobileMenuOpen}
+                  aria-controls="mobile-navigation-drawer"
+                  className="p-2 text-zinc-300 hover:text-[#C5A46D] focus:outline-none min-h-[44px] min-w-[44px] flex items-center justify-center"
+                >
+                  {mobileMenuOpen ? <X className="w-6 h-6 text-[#C5A46D]" /> : <Menu className="w-6 h-6" />}
+                </button>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </header>
+      </header>
 
-      {/* Mobile Menu Drawer */}
+      {/* Mobile Menu Drawer with Full Keyboard Accessibility */}
       <div
+        id="mobile-navigation-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobile Navigation Drawer"
         className={`fixed inset-0 z-40 lg:hidden transition-all duration-300 ${
           mobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
@@ -141,9 +197,11 @@ const Navbar = () => {
         <div
           className="absolute inset-0 bg-black/80 backdrop-blur-md"
           onClick={() => setMobileMenuOpen(false)}
+          aria-hidden="true"
         />
 
         <div
+          ref={drawerRef}
           className={`absolute top-0 right-0 bottom-0 w-[85%] max-w-sm bg-[#0B0B0C] border-l border-[#242428] p-6 flex flex-col justify-between shadow-2xl transition-transform duration-300 ${
             mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
           }`}
@@ -166,8 +224,9 @@ const Navbar = () => {
                 </div>
               </div>
               <button
+                type="button"
                 onClick={() => setMobileMenuOpen(false)}
-                className="p-2 text-zinc-400 hover:text-[#C5A46D] min-h-[44px] min-w-[44px] flex items-center justify-center"
+                className="p-2 text-zinc-400 hover:text-[#C5A46D] min-h-[44px] min-w-[44px] flex items-center justify-center focus:outline-none focus:ring-1 focus:ring-[#C5A46D]"
                 aria-label="Close menu"
               >
                 <X className="w-5 h-5" />
@@ -192,20 +251,21 @@ const Navbar = () => {
             </nav>
           </div>
 
-          <div className="pt-6 border-t border-[#242428] space-y-4">
+          <div className="pt-6 border-t border-[#242428] space-y-3">
             <Link
               to="/quote"
               className="flex items-center justify-center gap-2 w-full py-3.5 rounded-full bg-[#C5A46D] text-[#0B0B0C] font-semibold text-xs uppercase tracking-wider shadow-luxury-gold"
             >
-              <span>Get a Quote</span>
+              <span>Instant Fare Calculator</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
 
             <a
               href="tel:+17175550199"
-              className="block text-center text-xs text-zinc-400 hover:text-[#C5A46D] transition-colors"
+              className="flex items-center justify-center gap-2 py-3 rounded-xl border border-zinc-800 text-xs text-zinc-300 hover:text-[#C5A46D] transition-colors"
             >
-              24/7 Dispatch: +1 (717) 555-0199
+              <Phone className="w-3.5 h-3.5 text-[#C5A46D]" />
+              <span>24/7 Dispatch: (717) 555-0199</span>
             </a>
           </div>
         </div>

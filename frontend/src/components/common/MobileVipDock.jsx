@@ -4,7 +4,7 @@ import { Calendar, Phone, Car, Plane, MessageSquareText } from 'lucide-react';
 
 const MobileVipDock = () => {
   const location = useLocation();
-  const isBooking = location.pathname === '/book-now' || location.pathname === '/booking' || location.pathname === '/quote';
+  const isBooking = location.pathname === '/booking' || location.pathname === '/quote';
 
   return (
     <nav
@@ -12,13 +12,13 @@ const MobileVipDock = () => {
       className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0B0B0C]/95 backdrop-blur-2xl border-t border-[#26262D] px-2 py-2 shadow-[0_-8px_25px_rgba(0,0,0,0.8)] pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))]"
     >
       <div className="flex items-center justify-around max-w-md mx-auto">
-        {/* 1. Vehicles */}
+        {/* 1. Fleet */}
         <Link
-          to="/vehicles"
+          to="/fleet"
           className="flex flex-col items-center justify-center p-1.5 text-zinc-400 hover:text-white transition-colors"
         >
           <Car className="w-4 h-4 mb-1 text-zinc-300" />
-          <span className="text-[10px] tracking-wider uppercase font-medium">Vehicles</span>
+          <span className="text-[10px] tracking-wider uppercase font-medium">Fleet</span>
         </Link>
 
         {/* 2. Services */}
@@ -32,7 +32,7 @@ const MobileVipDock = () => {
 
         {/* 3. Primary Booking CTA (Center Prominent) */}
         <Link
-          to="/book-now"
+          to="/booking"
           className={`flex items-center gap-1.5 px-4 py-2 rounded-full font-semibold text-xs tracking-wider uppercase shadow-luxury-gold transition-all active:scale-95 ${
             isBooking
               ? 'bg-white text-black font-bold ring-2 ring-[#C5A46D]'

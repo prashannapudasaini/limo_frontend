@@ -18,7 +18,7 @@ const Footer = () => {
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
-            <Link to="/book-now">
+            <Link to="/booking">
               <Button size="md" variant="primary" className="w-full sm:w-auto tracking-wide">
                 Request Your Ride <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
@@ -119,10 +119,10 @@ const Footer = () => {
                 <Link to="/about" className="hover:text-[#C5A46D] transition-colors">About Our Company</Link>
               </li>
               <li>
-                <Link to="/vehicles" className="hover:text-[#C5A46D] transition-colors">Executive Vehicles</Link>
+                <Link to="/fleet" className="hover:text-[#C5A46D] transition-colors">Executive Fleet</Link>
               </li>
               <li>
-                <Link to="/services" className="hover:text-[#C5A46D] transition-colors">All 7 Services</Link>
+                <Link to="/services" className="hover:text-[#C5A46D] transition-colors">All Services</Link>
               </li>
               <li>
                 <Link to="/airport-transportation" className="hover:text-[#C5A46D] transition-colors">Airport Transportation</Link>

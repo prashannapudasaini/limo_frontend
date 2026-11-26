@@ -244,7 +244,7 @@ const AboutPage = () => {
             Allow us to elevate your next journey with dependable, refined executive ground transportation.
           </p>
           <Link
-            to="/book-now"
+            to="/booking"
             className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-luxury-gold text-luxury-bg font-semibold text-xs sm:text-sm uppercase tracking-wider hover:bg-luxury-goldHover transition-all shadow-luxury-gold hover:shadow-luxury-glow"
           >
             <span>Book Your Ride</span>

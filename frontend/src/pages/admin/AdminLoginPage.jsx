@@ -6,14 +6,14 @@ import { useAuth } from '../../context/AuthContext';
 import { requestPasswordReset } from '../../services/api';
 
 const AdminLoginPage = () => {
-  const [email, setEmail] = useState('admin@everestlimo.com');
-  const [password, setPassword] = useState('EverestAdmin2026!');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
   // Forgot password modal state
   const [forgotModalOpen, setForgotModalOpen] = useState(false);
-  const [forgotEmail, setForgotEmail] = useState('admin@everestlimo.com');
+  const [forgotEmail, setForgotEmail] = useState('');
   const [forgotLoading, setForgotLoading] = useState(false);
   const [forgotSuccess, setForgotSuccess] = useState(null);
 

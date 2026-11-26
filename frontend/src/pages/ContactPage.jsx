@@ -309,7 +309,7 @@ const ContactPage = () => {
                   Ready to book an exact itinerary?
                 </span>
                 <Link
-                  to="/book-now"
+                  to="/booking"
                   className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-luxury-gold hover:text-luxury-goldHover transition-colors"
                 >
                   <span>Request a Custom Quote</span>

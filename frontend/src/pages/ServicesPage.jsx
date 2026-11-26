@@ -252,7 +252,7 @@ const ServicesPage = () => {
                     {/* Request a Quote CTA */}
                     <div className="pt-8">
                       <Link
-                        to={`/book-now?service=${encodeURIComponent(service.serviceParam)}`}
+                        to={`/booking?service=${encodeURIComponent(service.serviceParam)}`}
                         className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#C5A46D] text-[#0B0B0C] font-semibold text-xs uppercase tracking-wider hover:bg-[#D5B982] transition-all shadow-luxury-gold hover:shadow-luxury-glow"
                       >
                         <span>Request a Quote for {service.title}</span>
@@ -278,7 +278,7 @@ const ServicesPage = () => {
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
-              to="/book-now"
+              to="/booking"
               className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#C5A46D] text-[#0B0B0C] font-semibold text-xs sm:text-sm uppercase tracking-wider hover:bg-[#D5B982] transition-all shadow-luxury-gold hover:shadow-luxury-glow w-full sm:w-auto"
             >
               <span>Get a Custom Quote</span>

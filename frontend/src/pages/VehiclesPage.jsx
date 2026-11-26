@@ -300,7 +300,7 @@ const VehiclesPage = () => {
   });
 
   const handleSelectVehicle = (vehicle) => {
-    navigate(`/book-now?vehicle=${encodeURIComponent(vehicle.name)}&service=Executive%20Transportation`);
+    navigate(`/booking?vehicle=${encodeURIComponent(vehicle.name)}&service=Executive%20Transportation`);
   };
 
   const toggleComparison = (vehicle, e) => {
@@ -606,7 +606,7 @@ const VehiclesPage = () => {
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Link
-              to="/book-now"
+              to="/booking"
               className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#C5A46D] text-[#0B0B0C] font-semibold text-xs uppercase tracking-wider hover:bg-[#D5B982] transition-all shadow-luxury-gold"
             >
               <span>Instant Online Reservation</span>

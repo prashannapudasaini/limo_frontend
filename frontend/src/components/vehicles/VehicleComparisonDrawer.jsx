@@ -15,7 +15,7 @@ const VehicleComparisonDrawer = ({
 
   const handleBookVehicle = (veh) => {
     onClose();
-    navigate(`/book-now?vehicle=${encodeURIComponent(veh.name)}&service=Executive%20Transportation`);
+    navigate(`/booking?vehicle=${encodeURIComponent(veh.name)}&service=Executive%20Transportation`);
   };
 
   return (

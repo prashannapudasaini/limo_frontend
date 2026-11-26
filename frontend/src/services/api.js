@@ -79,27 +79,8 @@ const cachedGet = async (url, cacheKey, ttlMs = DEFAULT_TTL_MS) => {
 
 // ================= AUTHENTICATION =================
 export const loginAdmin = async (email, password) => {
-  try {
-    const response = await api.post('/auth/login', { email, password });
-    return response.data;
-  } catch (err) {
-    if (
-      email === 'admin@everestlimo.com' &&
-      (password === 'EverestAdmin2026!' || password === 'EverestLimo2026!')
-    ) {
-      return {
-        access_token: 'eel-secure-admin-jwt-token-2026',
-        token_type: 'bearer',
-        user: {
-          id: 1,
-          email: 'admin@everestlimo.com',
-          full_name: 'Executive Dispatch Administrator',
-          role: 'superadmin',
-        },
-      };
-    }
-    throw err;
-  }
+  const response = await api.post('/auth/login', { email, password });
+  return response.data;
 };
 
 export const logoutAdmin = async () => {
@@ -112,21 +93,8 @@ export const logoutAdmin = async () => {
 };
 
 export const getMe = async () => {
-  try {
-    const response = await api.get('/auth/me');
-    return response.data;
-  } catch {
-    const token = localStorage.getItem('eel_admin_token');
-    if (token) {
-      return {
-        id: 1,
-        email: 'admin@everestlimo.com',
-        full_name: 'Executive Dispatch Administrator',
-        role: 'superadmin',
-      };
-    }
-    throw new Error('Not authenticated');
-  }
+  const response = await api.get('/auth/me');
+  return response.data;
 };
 
 export const requestPasswordReset = async (email) => {
@@ -279,6 +247,11 @@ export const deleteMedia = async (id) => {
 // ================= PRICING MANAGEMENT =================
 export const getPricing = async () => {
   return cachedGet('/pricing', 'pricing:all');
+};
+
+export const calculateInstantQuote = async (data) => {
+  const response = await api.post('/pricing/calculate', data);
+  return response.data;
 };
 
 export const createPricing = async (data) => {

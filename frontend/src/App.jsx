@@ -13,7 +13,6 @@ import AboutPage from './pages/AboutPage';
 import ServicesPage from './pages/ServicesPage';
 import AirportPage from './pages/AirportPage';
 import ServiceAreasPage from './pages/ServiceAreasPage';
-import FleetPage from './pages/FleetPage';
 import VehiclesPage from './pages/VehiclesPage';
 import BookingPage from './pages/BookingPage';
 import QuotePage from './pages/QuotePage';
@@ -94,28 +93,38 @@ function App() {
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/airport-transportation" element={<AirportPage />} />
           <Route path="/service-areas" element={<ServiceAreasPage />} />
-          <Route path="/vehicles" element={<VehiclesPage />} />
+          
+          {/* Canonical Fleet Route */}
           <Route path="/fleet" element={<VehiclesPage />} />
+          <Route path="/vehicles" element={<Navigate to="/fleet" replace />} />
+          
+          {/* Canonical Booking Route */}
           <Route path="/booking" element={<BookingPage />} />
-          <Route path="/book" element={<BookingPage />} />
-          <Route path="/book-now" element={<QuotePage />} />
+          <Route path="/book" element={<Navigate to="/booking" replace />} />
+          
+          {/* Canonical Instant Quote Route */}
           <Route path="/quote" element={<QuotePage />} />
+          <Route path="/book-now" element={<Navigate to="/booking" replace />} />
+          
           <Route path="/contact" element={<ContactPage />} />
+          
+          {/* Legal Pages & Aliases */}
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
-          <Route path="/privacy" element={<PrivacyPolicyPage />} />
+          <Route path="/privacy" element={<Navigate to="/privacy-policy" replace />} />
           <Route path="/terms-and-conditions" element={<TermsPage />} />
-          <Route path="/terms" element={<TermsPage />} />
+          <Route path="/terms" element={<Navigate to="/terms-and-conditions" replace />} />
+          
           <Route path="*" element={<NotFoundPage />} />
         </Route>
 
         {/* Admin Login Route */}
         <Route path="/admin/login" element={<AdminLoginPage />} />
 
-        {/* Protected Admin Routes */}
+        {/* Protected Admin Routes - Standardized & Simplified */}
         <Route path="/admin" element={<ProtectedRoute />}>
           <Route index element={<AdminDashboardPage />} />
-          <Route path="dashboard" element={<AdminDashboardPage />} />
-          <Route path="booking-requests" element={<AdminBookingsPage />} />
+          <Route path="dashboard" element={<Navigate to="/admin" replace />} />
+          <Route path="booking-requests" element={<Navigate to="/admin/bookings" replace />} />
           <Route path="bookings" element={<AdminBookingsPage />} />
           <Route path="pages" element={<AdminPagesPage />} />
           <Route path="services" element={<AdminServicesPage />} />

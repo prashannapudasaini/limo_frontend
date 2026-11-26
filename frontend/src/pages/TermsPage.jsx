@@ -166,7 +166,7 @@ const TermsPage = () => {
             </Link>
 
             <Link
-              to="/book-now"
+              to="/booking"
               className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-400 hover:text-white transition-colors"
             >
               Request a Ride Quotation &rarr;

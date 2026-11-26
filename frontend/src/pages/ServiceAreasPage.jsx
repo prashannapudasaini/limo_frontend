@@ -172,7 +172,7 @@ const ServiceAreasPage = () => {
 
                 <div className="pt-2">
                   <Link
-                    to="/book-now"
+                    to="/booking"
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-luxury-gold text-luxury-bg font-semibold text-xs uppercase tracking-wider hover:bg-luxury-goldHover transition-all shadow-luxury-gold"
                   >
                     <span>Request Travel in {activeRegion.state}</span>
@@ -213,7 +213,7 @@ const ServiceAreasPage = () => {
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
-              to="/book-now"
+              to="/booking"
               className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-luxury-gold text-luxury-bg font-semibold text-xs sm:text-sm uppercase tracking-wider hover:bg-luxury-goldHover transition-all shadow-luxury-gold hover:shadow-luxury-glow w-full sm:w-auto"
             >
               <span>Request a Quote</span>

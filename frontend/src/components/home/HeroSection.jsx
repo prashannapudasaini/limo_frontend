@@ -34,9 +34,9 @@ const HeroSection = () => {
     highlight: 'Excellence.',
     description: 'Executive transportation designed for your time, comfort, and peace of mind. Exceptional service for corporate, personal, and airport travel.',
     primary_cta_text: 'Book a Ride',
-    primary_cta_link: '/book-now',
-    secondary_cta_text: 'Explore Vehicles',
-    secondary_cta_link: '/vehicles',
+    primary_cta_link: '/booking',
+    secondary_cta_text: 'Explore Fleet',
+    secondary_cta_link: '/fleet',
     background_image: '/images/custom/hero-jet-limo.webp'
   });
 
@@ -72,7 +72,7 @@ const HeroSection = () => {
           <img
             src={heroData.background_image || '/images/custom/hero-jet-limo.webp'}
             alt="Everest Executive Limousine - Private Jet Tarmac Chauffeur Service for MDT, PHL, JFK, EWR"
-            className="w-full h-full object-cover object-[75%_center] lg:object-center filter brightness-[0.62] contrast-[1.12] animate-kenburns origin-center will-change-transform gpu-accelerate"
+            className="w-full h-full object-cover object-[75%_center] lg:object-center filter brightness-[0.62] contrast-[1.12] animate-kenburns origin-center will-change-transform transform-gpu backface-hidden"
             loading="eager"
             fetchPriority="high"
             decoding="async"
@@ -125,7 +125,7 @@ const HeroSection = () => {
           {/* Action Pill Buttons with Metallic Light Sheen */}
           <div className="flex flex-wrap items-center gap-4">
             <Link
-              to={heroData.primary_cta_link || '/book-now'}
+              to={heroData.primary_cta_link || '/booking'}
               className="relative overflow-hidden group inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#C5A46D] hover:bg-[#D5B982] text-[#0B0B0C] font-semibold text-xs sm:text-sm tracking-wider uppercase transition-all duration-300 shadow-luxury-gold hover:shadow-luxury-glow active:scale-95"
             >
               {/* Metallic Light Sweep Sheen */}

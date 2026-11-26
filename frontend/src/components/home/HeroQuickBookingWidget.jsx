@@ -108,7 +108,7 @@ const HeroQuickBookingWidget = () => {
     params.set('date', pickupDate);
     params.set('time', pickupTime);
 
-    navigate(`/book-now?${params.toString()}`);
+    navigate(`/booking?${params.toString()}`);
   };
 
   return (

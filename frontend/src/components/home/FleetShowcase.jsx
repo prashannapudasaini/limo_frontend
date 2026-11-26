@@ -11,7 +11,7 @@ const fleetCards = [
     cabinFeature: 'First-Class Nappa Leather Recliners • Acoustic Isolation',
     passengers: 3,
     luggage: 3,
-    link: '/vehicles'
+    link: '/fleet'
   },
   {
     id: 'suv',
@@ -21,7 +21,7 @@ const fleetCards = [
     cabinFeature: 'VIP Executive Staging • Extended Wheelbase Legroom',
     passengers: 6,
     luggage: 6,
-    link: '/vehicles'
+    link: '/fleet'
   }
 ];
 

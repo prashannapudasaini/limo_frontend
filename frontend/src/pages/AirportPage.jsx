@@ -226,7 +226,7 @@ const AirportPage = () => {
                 {/* Request Button */}
                 <div className="p-6 sm:p-7 pt-0">
                   <Link
-                    to={`/book-now?service=Airport%20Transportation&airport=${airport.code}`}
+                    to={`/booking?service=Airport%20Transportation&airport=${airport.code}`}
                     className="inline-flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-[#C5A46D] text-[#0B0B0C] font-semibold text-xs uppercase tracking-wider hover:bg-[#D5B982] transition-colors shadow-luxury-gold"
                   >
                     <span>Request Airport Transportation ({airport.code})</span>
@@ -404,7 +404,7 @@ const AirportPage = () => {
             Submit your flight details to receive a customized quotation from our executive operations team.
           </p>
           <Link
-            to="/book-now?service=Airport%20Transportation"
+            to="/booking?service=Airport%20Transportation"
             className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#C5A46D] text-[#0B0B0C] font-semibold text-xs sm:text-sm uppercase tracking-wider hover:bg-[#D5B982] transition-all shadow-luxury-gold hover:shadow-luxury-glow"
           >
             <span>Book Airport Transportation</span>
