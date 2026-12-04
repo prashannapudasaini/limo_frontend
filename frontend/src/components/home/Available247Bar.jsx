@@ -13,10 +13,10 @@ const Available247Bar = () => {
             </div>
             <div>
               <span className="font-semibold text-white text-sm sm:text-base mr-2">
-                Available 24/7
+                Advance Private Reservations
               </span>
               <span className="text-xs sm:text-sm text-[#A7A5A0]">
-                Schedule your premium ride anytime you need.
+                Dedicated black 2025 Lincoln Navigator L serving Hershey, Harrisburg, Lancaster, Lebanon &amp; Tri-State.
               </span>
             </div>
           </div>

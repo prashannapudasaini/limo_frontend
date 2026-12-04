@@ -50,7 +50,7 @@ const services = [
       "$125/hr rate with a 3-hour minimum reservation",
       "Additional hours billed in convenient 30-minute increments",
       "Dedicated vehicle and chauffeur for your scheduled itinerary",
-      "Clear terms: garage-to-garage travel time, 20% hourly policy gratuity, tolls/parking separate"
+      "Clear terms: garage-to-garage travel time, tolls/parking additional, optional post-trip gratuity"
     ]
   },
   {

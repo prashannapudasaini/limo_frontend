@@ -24,8 +24,8 @@ const defaultServices = [
   },
   {
     title: 'Private Chauffeur Service',
-    subtitle: 'Dedicated as-directed hourly luxury SUV and sedan transportation.',
-    image: '/images/custom/service-chauffeur.webp',
+    subtitle: 'Dedicated hourly private 2025 Lincoln Navigator L transportation ($125/hr, 3-hr min).',
+    image: '/images/custom/fleet-suv.webp',
     path: '/services'
   }
 ];

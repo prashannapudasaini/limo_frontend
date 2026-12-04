@@ -3,20 +3,24 @@ import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, AlertCircle } from 'lucide-react';
 import PageHero from '../components/common/PageHero';
 import PostTripGratuityPanel from '../components/booking/PostTripGratuityPanel';
-import { getBookingByReference } from '../services/api';
+import { getBookingByReference, getBookingReceipt } from '../services/api';
 
 const TripReceiptPage = () => {
   const { referenceCode } = useParams();
   const [booking, setBooking] = useState(null);
+  const [existingReceipt, setExistingReceipt] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
     if (!referenceCode) return;
     setLoading(true);
-    getBookingByReference(referenceCode)
-      .then((data) => {
+    Promise.all([getBookingByReference(referenceCode), getBookingReceipt(referenceCode)])
+      .then(([data, rec]) => {
         setBooking(data);
+        if (rec?.gratuity_submitted_at) {
+          setExistingReceipt(rec);
+        }
         setError(null);
       })
       .catch(() => {
@@ -56,12 +60,14 @@ const TripReceiptPage = () => {
         ) : (
           <PostTripGratuityPanel
             referenceCode={booking.reference_code}
+            bookingStatus={booking.status}
             transportationFare={fare}
             passengerName={booking.full_name}
             pickupLocation={booking.pickup_location}
             dropoffLocation={booking.dropoff_location}
             pickupDate={booking.pickup_date}
             pickupTime={booking.pickup_time}
+            existingReceipt={existingReceipt}
           />
         )}
       </section>

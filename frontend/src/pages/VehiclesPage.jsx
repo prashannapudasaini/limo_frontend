@@ -390,7 +390,7 @@ const VehiclesPage = () => {
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-[#C5A46D] shrink-0 mt-0.5" />
-                  <span>A 20% gratuity is added to hourly charter bookings.</span>
+                  <span>Driver gratuity is always optional and collected separately after your trip.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-[#C5A46D] shrink-0 mt-0.5" />

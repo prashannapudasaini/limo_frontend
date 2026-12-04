@@ -9,22 +9,25 @@ const PRESET_PERCENTAGES = [15, 18, 20, 25];
 
 const PostTripGratuityPanel = ({
   referenceCode,
+  bookingStatus = 'Completed',
   transportationFare = 0,
   passengerName = '',
   pickupLocation = '',
   dropoffLocation = '',
   pickupDate = '',
   pickupTime = '',
+  existingReceipt = null,
   onReceiptReady
 }) => {
   const fare = Number(transportationFare) || 0;
+  const isCompleted = String(bookingStatus || '').trim().toLowerCase() === 'completed';
   const [selectionMode, setSelectionMode] = useState('none'); // '15' | '18' | '20' | '25' | 'custom' | 'none'
   const [customAmount, setCustomAmount] = useState('');
   const [gratuityMethod, setGratuityMethod] = useState('card'); // 'card' | 'cash_to_driver' | 'none'
   const [paymentMethod, setPaymentMethod] = useState('card'); // 'card' | 'cash'
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(null);
-  const [receipt, setReceipt] = useState(null);
+  const [receipt, setReceipt] = useState(existingReceipt);
 
   const computedGratuity = (() => {
     if (selectionMode === 'none') return 0;
@@ -148,10 +151,34 @@ const PostTripGratuityPanel = ({
               <span className="text-white font-medium block">Company Transportation Fare</span>
               <span className="text-[11px] text-zinc-400">
                 Payment Method: {receipt.payment_method === 'cash' ? 'Cash' : 'Credit / Debit Card'}
+                {receipt.payment_reference ? ` • Ref: ${receipt.payment_reference}` : ''}
               </span>
             </div>
             <span className="text-white font-semibold">${Number(receipt.transportation_fare).toFixed(2)}</span>
           </div>
+
+          {Number(receipt.garage_travel_charge) > 0 && (
+            <div className="flex items-center justify-between text-sm">
+              <span className="text-zinc-300">Garage Travel Charge</span>
+              <span className="text-zinc-200">${Number(receipt.garage_travel_charge).toFixed(2)}</span>
+            </div>
+          )}
+
+          {(Number(receipt.tolls_amount) > 0 || Number(receipt.parking_amount) > 0) && (
+            <div className="flex items-center justify-between text-sm">
+              <span className="text-zinc-300">Tolls &amp; Parking</span>
+              <span className="text-zinc-200">
+                ${(Number(receipt.tolls_amount || 0) + Number(receipt.parking_amount || 0)).toFixed(2)}
+              </span>
+            </div>
+          )}
+
+          {Number(receipt.additional_fees) > 0 && (
+            <div className="flex items-center justify-between text-sm">
+              <span className="text-zinc-300">Other Applicable Fees</span>
+              <span className="text-zinc-200">${Number(receipt.additional_fees).toFixed(2)}</span>
+            </div>
+          )}
 
           <div className="flex items-center justify-between text-sm pt-2 border-t border-[#1E1E24]">
             <div>
@@ -160,10 +187,11 @@ const PostTripGratuityPanel = ({
               </span>
               <span className="text-[11px] text-zinc-400">
                 {receipt.gratuity_method === 'card'
-                  ? 'Paid by Credit / Debit Card (100% goes to your chauffeur)'
-                  : receipt.gratuity_method === 'cash_to_driver'
-                    ? 'Paid in Cash Directly to Driver'
+                  ? 'Paid by Credit / Debit Card (Separate from company fare)'
+                  : receipt.gratuity_method === 'cash_to_driver' || receipt.gratuity_method === 'cash'
+                    ? 'Cash Gratuity (Paid directly to driver)'
                     : 'No gratuity added'}
+                {receipt.gratuity_payment_reference ? ` • Ref: ${receipt.gratuity_payment_reference}` : ''}
               </span>
             </div>
             <span className="text-[#C5A46D] font-semibold">
@@ -196,6 +224,22 @@ const PostTripGratuityPanel = ({
     );
   }
 
+  if (!isCompleted) {
+    return (
+      <div className="bg-[#121216] border border-[#C5A46D]/40 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-4 text-left">
+        <span className="text-[10px] uppercase tracking-widest text-[#C5A46D] font-bold block">
+          Reservation Status: {bookingStatus}
+        </span>
+        <h3 className="font-serif text-2xl text-white">
+          Post-Trip Gratuity Available After Trip Completion
+        </h3>
+        <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+          Thank you for reserving with Everest Executive Limo LLC (Ref: <strong className="text-white">{referenceCode}</strong>). Once your trip is marked as <strong className="text-[#C5A46D]">Completed</strong>, you can return to this page to leave an optional gratuity for your chauffeur and download your itemized payment receipt.
+        </p>
+      </div>
+    );
+  }
+
   return (
     <form
       onSubmit={handleSubmit}
@@ -204,13 +248,13 @@ const PostTripGratuityPanel = ({
       <div className="border-b border-[#24242C] pb-4">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C5A46D]/10 border border-[#C5A46D]/30 text-[10px] uppercase tracking-widest text-[#C5A46D] font-semibold mb-2">
           <Sparkles className="w-3 h-3" />
-          <span>Thank You for Choosing Everest Executive Limo LLC</span>
+          <span>Thank You for Riding with Everest Executive!</span>
         </div>
         <h3 className="font-serif text-2xl sm:text-3xl text-white">
-          Your Trip Is Complete — Optional Driver Gratuity
+          Would you like to leave a gratuity for your chauffeur?
         </h3>
         <p className="text-xs sm:text-sm text-zinc-400 mt-1">
-          Gratuity is always optional and never charged automatically without your approval. 100% of driver gratuity goes directly to your chauffeur and is itemized separately from your transportation fare.
+          Gratuity is always optional and never charged automatically without your approval. Driver gratuity is kept completely separate from company transportation revenue.
         </p>
       </div>
 

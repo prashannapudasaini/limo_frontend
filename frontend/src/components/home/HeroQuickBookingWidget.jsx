@@ -14,9 +14,7 @@ const AIRPORT_PRESETS = [
 ];
 
 const VEHICLE_TIERS = [
-  { id: 'sedan', name: 'Executive Sedan', capacity: '3 Pax', multiplier: 1.0, popular: true },
-  { id: 'suv', name: 'Luxury SUV (Escalade)', capacity: '6 Pax', multiplier: 1.35, popular: false },
-  { id: 'sprinter', name: 'Executive Jet Sprinter', capacity: '14 Pax', multiplier: 2.1, popular: false },
+  { id: 'suv', name: '2025 Lincoln Navigator L (Black SUV)', capacity: '6 Pax', multiplier: 1.25, popular: true }
 ];
 
 const HeroQuickBookingWidget = () => {
@@ -64,8 +62,8 @@ const HeroQuickBookingWidget = () => {
   // Dynamic estimated fare
   const calculateRate = () => {
     if (activeTab === 'hourly') {
-      const baseHourly = selectedVehicle.id === 'suv' ? 145 : selectedVehicle.id === 'sprinter' ? 225 : 115;
-      return baseHourly * hourlyDuration;
+      const hrs = Math.max(3, Number(hourlyDuration) || 3);
+      return Math.round(125 * hrs * 100) / 100;
     }
     const baseAirportRate = selectedAirport ? selectedAirport.rate : 220;
     return Math.round(baseAirportRate * selectedVehicle.multiplier);

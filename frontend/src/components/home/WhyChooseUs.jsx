@@ -15,12 +15,12 @@ const features = [
   {
     icon: Clock,
     title: 'Dependable Transportation',
-    description: 'Flight monitoring and chauffeurs staged 15 minutes before scheduled departure.'
+    description: 'Punctual scheduled arrivals and coordinated airport transfers across PA & Tri-State.'
   },
   {
     icon: ShieldCheck,
     title: 'Personalized Travel',
-    description: 'Customized itineraries, point-to-point routes, and dedicated 24/7 dispatch.'
+    description: 'Private 2025 Lincoln Navigator L reservations tailored to your itinerary.'
   }
 ];
 

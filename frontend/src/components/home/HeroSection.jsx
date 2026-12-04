@@ -29,15 +29,15 @@ const trustItems = [
 
 const HeroSection = () => {
   const [heroData, setHeroData] = useState({
-    eyebrow: 'PREMIUM CHAUFFEUR SERVICES',
+    eyebrow: 'LUXURY GROUND TRANSPORTATION FOR PROFESSIONALS',
     title: 'Arrive in Comfort.',
-    highlight: 'Excellence.',
-    description: 'Executive transportation designed for your time, comfort, and peace of mind. Exceptional service for corporate, personal, and airport travel.',
-    primary_cta_text: 'Book a Ride',
+    highlight: 'Confidence.',
+    description: 'Travel in comfort, privacy, and confidence with personalized chauffeur-driven 2025 Lincoln Navigator L luxury SUV transportation across Pennsylvania and the Northeast.',
+    primary_cta_text: 'Book My Ride',
     primary_cta_link: '/booking',
-    secondary_cta_text: 'Explore Fleet',
+    secondary_cta_text: 'Explore 2025 Navigator L',
     secondary_cta_link: '/fleet',
-    background_image: '/images/custom/hero-jet-limo.webp'
+    background_image: '/images/custom/fleet-suv.webp'
   });
 
   useEffect(() => {
@@ -65,13 +65,13 @@ const HeroSection = () => {
       className="relative min-h-screen flex flex-col justify-between pt-32 pb-6 overflow-hidden bg-[#0B0B0C] text-white"
       aria-label="Everest Executive Limousine - Premier Airport & Corporate Chauffeur Transportation"
     >
-      {/* Background Photography: Jet & Chauffeur holding door with Gentle Ken Burns Motion (WebP Optimized) */}
+      {/* Background Photography: Black Luxury SUV */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <picture>
-          <source srcSet="/images/custom/hero-jet-limo.webp" type="image/webp" />
+          <source srcSet="/images/custom/fleet-suv.webp" type="image/webp" />
           <img
-            src={heroData.background_image || '/images/custom/hero-jet-limo.webp'}
-            alt="Everest Executive Limousine - Private Jet Tarmac Chauffeur Service for MDT, PHL, JFK, EWR"
+            src={heroData.background_image || '/images/custom/fleet-suv.webp'}
+            alt="Everest Executive Limo LLC - Black 2025 Lincoln Navigator L Luxury SUV"
             className="w-full h-full object-cover object-[75%_center] lg:object-center filter brightness-[0.62] contrast-[1.12] animate-kenburns origin-center will-change-transform transform-gpu backface-hidden"
             loading="eager"
             fetchPriority="high"
@@ -88,14 +88,11 @@ const HeroSection = () => {
       {/* Main Hero Editorial Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto py-10 lg:py-16">
         <div className="max-w-2xl text-left">
-          {/* Live Dispatch & Flight Radar Operational Status Badge */}
+          {/* Operational Location & Reservation Badge */}
           <div className="mb-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/60 border border-[#C5A46D]/30 backdrop-blur-md shadow-lg">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-            </span>
+            <span className="h-2 w-2 rounded-full bg-[#C5A46D]" />
             <span className="text-[10px] uppercase tracking-[0.22em] font-semibold text-zinc-300">
-              Live Dispatch Active • Real-Time Flight Radar
+              Palmyra, PA • Advance Private Reservations
             </span>
           </div>
 
