@@ -83,11 +83,10 @@ const HeroQuickBookingWidget = () => {
               key={tab.id}
               type="button"
               onClick={() => setTripType(tab.id)}
-              className={`py-2 rounded-lg text-xs font-medium transition-all min-h-[38px] ${
-                active
-                  ? 'bg-white text-zinc-900 font-semibold shadow-sm'
-                  : 'text-zinc-600 hover:text-zinc-900'
-              }`}
+              className={`py-2 rounded-lg text-xs font-medium transition-all min-h-[38px] ${active
+                ? 'bg-white text-zinc-900 font-semibold shadow-sm'
+                : 'text-zinc-600 hover:text-zinc-900'
+                }`}
             >
               {tab.label}
             </button>
@@ -103,9 +102,8 @@ const HeroQuickBookingWidget = () => {
             <button
               type="button"
               onClick={() => setPickupMode('address')}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors ${
-                pickupMode === 'address' ? 'bg-zinc-900 text-white' : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200'
-              }`}
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors ${pickupMode === 'address' ? 'bg-zinc-900 text-white' : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200'
+                }`}
             >
               <MapPin className="w-3 h-3" /> Address
             </button>
@@ -115,9 +113,8 @@ const HeroQuickBookingWidget = () => {
                 setPickupMode('airport');
                 if (!pickupLocation) setPickupLocation(AIRPORTS[0].name);
               }}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors ${
-                pickupMode === 'airport' ? 'bg-zinc-900 text-white' : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200'
-              }`}
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors ${pickupMode === 'airport' ? 'bg-zinc-900 text-white' : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200'
+                }`}
             >
               <Plane className="w-3 h-3" /> Airport
             </button>
@@ -154,9 +151,8 @@ const HeroQuickBookingWidget = () => {
             <button
               type="button"
               onClick={() => setDropoffMode('address')}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors ${
-                dropoffMode === 'address' ? 'bg-zinc-900 text-white' : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200'
-              }`}
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors ${dropoffMode === 'address' ? 'bg-zinc-900 text-white' : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200'
+                }`}
             >
               <MapPin className="w-3 h-3" /> Address
             </button>
@@ -166,9 +162,8 @@ const HeroQuickBookingWidget = () => {
                 setDropoffMode('airport');
                 if (!dropoffLocation) setDropoffLocation(AIRPORTS[1].name);
               }}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors ${
-                dropoffMode === 'airport' ? 'bg-zinc-900 text-white' : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200'
-              }`}
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors ${dropoffMode === 'airport' ? 'bg-zinc-900 text-white' : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200'
+                }`}
             >
               <Plane className="w-3 h-3" /> Airport
             </button>
