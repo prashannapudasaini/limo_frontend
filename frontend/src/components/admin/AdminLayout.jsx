@@ -9,10 +9,10 @@ import { useAuth } from '../../context/AuthContext';
 
 const adminNavItems = [
   { name: 'Dashboard', path: '/admin', icon: LayoutDashboard },
-  { name: 'Bookings & Requests', path: '/admin/bookings', icon: CalendarCheck },
+  { name: 'Bookings', path: '/admin/bookings', icon: CalendarCheck },
   { name: 'Website Pages', path: '/admin/pages', icon: FileText },
   { name: 'Services', path: '/admin/services', icon: Briefcase },
-  { name: 'Fleet Management', path: '/admin/fleet', icon: Car },
+  { name: 'Vehicle Management', path: '/admin/fleet', icon: Car },
   { name: 'Media Library', path: '/admin/media', icon: ImageIcon },
   { name: 'Pricing Management', path: '/admin/pricing', icon: DollarSign },
   { name: 'Airports', path: '/admin/airports', icon: Plane },

@@ -22,20 +22,35 @@ const BookingDetailModal = ({ booking, onClose, onUpdated, onDeleted }) => {
   const [status, setStatus] = useState(booking?.status || 'New Request');
   const [internalNotes, setInternalNotes] = useState(booking?.internal_notes || '');
   const [estimatedQuote, setEstimatedQuote] = useState(booking?.estimated_quote || '');
+  const [transportationFare, setTransportationFare] = useState(booking?.transportation_fare ?? booking?.estimated_quote ?? '');
+  const [billableHours, setBillableHours] = useState(booking?.billable_hours ?? booking?.duration_hours ?? 3);
+  const [garageTravelCharge, setGarageTravelCharge] = useState(booking?.garage_travel_charge ?? 0);
+  const [tollsAmount, setTollsAmount] = useState(booking?.tolls_amount ?? 0);
+  const [parkingAmount, setParkingAmount] = useState(booking?.parking_amount ?? 0);
+  const [additionalFees, setAdditionalFees] = useState(booking?.additional_fees ?? 0);
   const [loading, setLoading] = useState(false);
-  const [actionLoading, setActionLoading] = useState(null); // 'accept' | 'review' | 'quote' | 'save' | 'delete'
+  const [actionLoading, setActionLoading] = useState(null); // 'accept' | 'complete' | 'review' | 'quote' | 'save' | 'delete'
   const [successMsg, setSuccessMsg] = useState('');
 
   if (!booking) return null;
 
+  const buildBillingPayload = () => ({
+    internal_notes: internalNotes,
+    estimated_quote: estimatedQuote ? parseFloat(estimatedQuote) : null,
+    transportation_fare: transportationFare !== '' ? parseFloat(transportationFare) : null,
+    billable_hours: billableHours !== '' ? parseFloat(billableHours) : 3,
+    garage_travel_charge: garageTravelCharge !== '' ? parseFloat(garageTravelCharge) : 0,
+    tolls_amount: tollsAmount !== '' ? parseFloat(tollsAmount) : 0,
+    parking_amount: parkingAmount !== '' ? parseFloat(parkingAmount) : 0,
+    additional_fees: additionalFees !== '' ? parseFloat(additionalFees) : 0
+  });
+
   const handleUpdateWithStatus = async (newStatus, actionKey) => {
     setActionLoading(actionKey);
     try {
-      const quoteVal = estimatedQuote ? parseFloat(estimatedQuote) : null;
       const updated = await updateBookingStatus(booking.id, {
         status: newStatus,
-        internal_notes: internalNotes,
-        estimated_quote: quoteVal
+        ...buildBillingPayload()
       });
       setStatus(newStatus);
       setSuccessMsg(`Status updated to "${newStatus}" successfully.`);
@@ -52,13 +67,11 @@ const BookingDetailModal = ({ booking, onClose, onUpdated, onDeleted }) => {
   const handleSaveNotes = async () => {
     setActionLoading('save');
     try {
-      const quoteVal = estimatedQuote ? parseFloat(estimatedQuote) : null;
       const updated = await updateBookingStatus(booking.id, {
         status,
-        internal_notes: internalNotes,
-        estimated_quote: quoteVal
+        ...buildBillingPayload()
       });
-      setSuccessMsg('Booking details and notes saved.');
+      setSuccessMsg('Booking billing, charges, and notes saved.');
       setTimeout(() => setSuccessMsg(''), 3000);
       if (onUpdated) onUpdated(updated);
     } catch (err) {
@@ -335,16 +348,110 @@ const BookingDetailModal = ({ booking, onClose, onUpdated, onDeleted }) => {
 
               <div>
                 <label className="block text-xs uppercase tracking-wider text-luxury-textSecondary mb-1.5 font-medium">
-                  Quoted Fare Amount ($)
+                  Final Transportation Fare ($)
                 </label>
                 <input
                   type="number"
                   step="0.01"
-                  value={estimatedQuote || ''}
-                  onChange={(e) => setEstimatedQuote(e.target.value)}
-                  placeholder="e.g. 350.00"
+                  value={transportationFare}
+                  onChange={(e) => {
+                    setTransportationFare(e.target.value);
+                    setEstimatedQuote(e.target.value);
+                  }}
+                  placeholder="e.g. 375.00"
                   className="w-full bg-luxury-surface border border-luxury-border rounded-xl px-3 py-2 text-xs text-luxury-textPrimary focus:outline-none focus:border-luxury-gold min-h-[40px]"
                 />
+              </div>
+            </div>
+
+            {/* Itemized Billing Controls (30-min hours, Garage Travel, Tolls, Parking) */}
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-2 border-t border-luxury-border/60">
+              <div>
+                <label className="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1">Billable Hrs</label>
+                <input
+                  type="number"
+                  step="0.5"
+                  min="3"
+                  value={billableHours}
+                  onChange={(e) => setBillableHours(e.target.value)}
+                  className="w-full bg-luxury-surface border border-luxury-border rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-luxury-gold"
+                />
+              </div>
+              <div>
+                <label className="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1">Garage ($)</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  value={garageTravelCharge}
+                  onChange={(e) => setGarageTravelCharge(e.target.value)}
+                  className="w-full bg-luxury-surface border border-luxury-border rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-luxury-gold"
+                />
+              </div>
+              <div>
+                <label className="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1">Tolls ($)</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  value={tollsAmount}
+                  onChange={(e) => setTollsAmount(e.target.value)}
+                  className="w-full bg-luxury-surface border border-luxury-border rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-luxury-gold"
+                />
+              </div>
+              <div>
+                <label className="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1">Parking ($)</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  value={parkingAmount}
+                  onChange={(e) => setParkingAmount(e.target.value)}
+                  className="w-full bg-luxury-surface border border-luxury-border rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-luxury-gold"
+                />
+              </div>
+              <div>
+                <label className="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1">Other Fees ($)</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  value={additionalFees}
+                  onChange={(e) => setAdditionalFees(e.target.value)}
+                  className="w-full bg-luxury-surface border border-luxury-border rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-luxury-gold"
+                />
+              </div>
+            </div>
+
+            {/* Separate Driver Gratuity & Receipt Summary */}
+            <div className="bg-luxury-surface border border-luxury-border rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+              <div>
+                <span className="text-[10px] uppercase tracking-wider text-luxury-gold font-semibold block">
+                  Driver Gratuity (Separate from Company Revenue)
+                </span>
+                <span className="text-zinc-300">
+                  {Number(booking.gratuity_amount || 0) > 0
+                    ? `$${Number(booking.gratuity_amount).toFixed(2)} (${booking.gratuity_percentage || 0}% via ${booking.gratuity_method === 'cash_to_driver' ? 'Cash to Driver' : 'Card'})`
+                    : 'No post-trip gratuity recorded yet'}
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => handleUpdateWithStatus('Completed', 'complete')}
+                  disabled={actionLoading !== null || status === 'Completed'}
+                  className="px-3 py-1.5 rounded-lg bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-600 hover:text-white text-[11px] font-semibold disabled:opacity-50"
+                >
+                  Mark Completed
+                </button>
+                <a
+                  href={`/receipt/${booking.reference_code}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1.5 rounded-lg bg-luxury-gold/15 border border-luxury-gold/40 text-luxury-gold hover:bg-luxury-gold hover:text-black text-[11px] font-semibold"
+                >
+                  Open Receipt
+                </a>
               </div>
             </div>
 
