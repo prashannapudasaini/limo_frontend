@@ -25,7 +25,9 @@ const GoogleAddressAutocomplete = ({
   icon: Icon = MapPin,
   error = null,
   required = false,
-  id = 'address-autocomplete'
+  id = 'address-autocomplete',
+  light = false,
+  hideLabel = false
 }) => {
   const inputRef = useRef(null);
   const autocompleteRef = useRef(null);
@@ -115,19 +117,21 @@ const GoogleAddressAutocomplete = ({
 
   return (
     <div className="relative space-y-1.5">
-      <div className="flex items-center justify-between">
-        <label htmlFor={id} className="block text-xs font-medium text-zinc-300 uppercase tracking-wider">
-          {label} {required && <span className="text-luxury-gold">*</span>}
-        </label>
-        {googleLoaded && (
-          <span className="text-[10px] text-zinc-500 font-mono flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Google Places
-          </span>
-        )}
-      </div>
+      {!hideLabel && (
+        <div className="flex items-center justify-between">
+          <label htmlFor={id} className={`block text-xs font-medium uppercase tracking-wider ${light ? 'text-zinc-700' : 'text-zinc-300'}`}>
+            {label} {required && <span className="text-luxury-gold">*</span>}
+          </label>
+          {googleLoaded && (
+            <span className="text-[10px] text-zinc-500 font-mono flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Google Places
+            </span>
+          )}
+        </div>
+      )}
 
       <div className="relative">
-        <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-luxury-gold pointer-events-none">
+        <div className={`absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none ${light ? 'text-zinc-400' : 'text-luxury-gold'}`}>
           <Icon className="w-4 h-4" />
         </div>
 
@@ -154,38 +158,44 @@ const GoogleAddressAutocomplete = ({
           placeholder={placeholder}
           required={required}
           autoComplete="off"
-          className={`w-full pl-10 pr-4 py-3 rounded-xl bg-luxury-surface border text-sm text-white placeholder-zinc-500 transition-all duration-200 focus:outline-none focus:ring-1 focus:ring-luxury-gold ${
-            error
-              ? 'border-red-500/60 focus:border-red-500'
-              : 'border-luxury-border focus:border-luxury-gold hover:border-luxury-borderLight'
+          className={`w-full pl-10 pr-4 py-3 rounded-xl border text-sm transition-all duration-200 focus:outline-none focus:ring-1 focus:ring-[#C5A46D] ${
+            light
+              ? `bg-white text-zinc-900 placeholder-zinc-400 ${error ? 'border-red-500' : 'border-zinc-200 focus:border-[#C5A46D] hover:border-zinc-300'}`
+              : `bg-luxury-surface text-white placeholder-zinc-500 ${error ? 'border-red-500/60 focus:border-red-500' : 'border-luxury-border focus:border-luxury-gold hover:border-luxury-borderLight'}`
           }`}
         />
       </div>
 
       {error && (
-        <p className="text-xs text-red-400 mt-1 flex items-center gap-1">
+        <p className="text-xs text-red-500 mt-1 flex items-center gap-1">
           <span>{error}</span>
         </p>
       )}
 
       {/* Intelligent Regional Autocomplete Dropdown (Active when Google API key not yet configured) */}
       {!googleLoaded && showSuggestions && suggestions.length > 0 && (
-        <div className="absolute top-full left-0 right-0 z-30 mt-1 bg-luxury-card border border-luxury-border rounded-xl shadow-2xl overflow-hidden max-h-56 overflow-y-auto divide-y divide-luxury-border/60">
-          <div className="px-3 py-1.5 bg-black/40 text-[10px] uppercase tracking-wider text-luxury-gold font-semibold flex items-center justify-between">
+        <div className={`absolute top-full left-0 right-0 z-30 mt-1 border rounded-xl shadow-2xl overflow-hidden max-h-56 overflow-y-auto divide-y ${
+          light ? 'bg-white border-zinc-200 divide-zinc-100' : 'bg-luxury-card border-luxury-border divide-luxury-border/60'
+        }`}>
+          <div className={`px-3 py-1.5 text-[10px] uppercase tracking-wider font-semibold flex items-center justify-between ${
+            light ? 'bg-zinc-50 text-[#9A7B48]' : 'bg-black/40 text-luxury-gold'
+          }`}>
             <span>Suggested Locations</span>
-            <span className="text-zinc-500 font-normal">Click to select</span>
+            <span className="text-zinc-400 font-normal">Click to select</span>
           </div>
           {suggestions.map((item, idx) => (
             <button
               key={idx}
               type="button"
               onMouseDown={() => handleSelectSuggestion(item.address)}
-              className="w-full px-3.5 py-2.5 text-left text-xs hover:bg-white/5 transition-colors flex items-start gap-2.5 group"
+              className={`w-full px-3.5 py-2.5 text-left text-xs transition-colors flex items-start gap-2.5 group ${
+                light ? 'hover:bg-zinc-50' : 'hover:bg-white/5'
+              }`}
             >
-              <Navigation className="w-3.5 h-3.5 text-luxury-gold shrink-0 mt-0.5 group-hover:translate-x-0.5 transition-transform" />
+              <Navigation className="w-3.5 h-3.5 text-[#C5A46D] shrink-0 mt-0.5 group-hover:translate-x-0.5 transition-transform" />
               <div className="min-w-0">
-                <div className="font-medium text-white truncate">{item.label}</div>
-                <div className="text-[11px] text-zinc-400 truncate">{item.address}</div>
+                <div className={`font-medium truncate ${light ? 'text-zinc-900' : 'text-white'}`}>{item.label}</div>
+                <div className="text-[11px] text-zinc-500 truncate">{item.address}</div>
               </div>
             </button>
           ))}

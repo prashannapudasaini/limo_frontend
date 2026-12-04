@@ -1,22 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import {
-  Calendar, Clock, Users, Plane, CheckCircle2, AlertCircle,
-  Copy, Check, CreditCard, Banknote, ShieldCheck, ArrowRight
+  Calendar, Clock, Users, Plane, MapPin, Plus, X,
+  CheckCircle2, AlertCircle, Copy, Check, CreditCard, Banknote,
+  ShieldCheck, ArrowRight
 } from 'lucide-react';
-import Button from '../common/Button';
 import GoogleAddressAutocomplete from './GoogleAddressAutocomplete';
 import { createBooking, calculateInstantQuote } from '../../services/api';
-
-const SERVICE_TYPES = [
-  "Airport Transfers",
-  "Corporate Transportation",
-  "Private Chauffeur Service (Hourly)",
-  "Hotel Transfers",
-  "Weddings",
-  "Special Events & Galas",
-  "Long-Distance Travel"
-];
 
 const AIRPORTS = [
   { code: "MDT", name: "Harrisburg International Airport (MDT)" },
@@ -25,8 +15,7 @@ const AIRPORTS = [
   { code: "LGA", name: "LaGuardia Airport (LGA)" },
   { code: "EWR", name: "Newark Liberty International Airport (EWR)" },
   { code: "BWI", name: "Baltimore/Washington International (BWI)" },
-  { code: "DCA", name: "Ronald Reagan Washington National Airport (DCA)" },
-  { code: "OTHER", name: "Other Regional Airport" }
+  { code: "DCA", name: "Ronald Reagan Washington National Airport (DCA)" }
 ];
 
 const DURATION_OPTIONS = [
@@ -47,6 +36,10 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
   const [copied, setCopied] = useState(false);
   const [quoteData, setQuoteData] = useState(null);
 
+  const [pickupMode, setPickupMode] = useState('address'); // 'address' | 'airport'
+  const [dropoffMode, setDropoffMode] = useState('address'); // 'address' | 'airport'
+  const [stops, setStops] = useState([]);
+
   const [formData, setFormData] = useState({
     service_type: preselectedService || searchParams.get('service') || 'Airport Transfers',
     trip_type: searchParams.get('service')?.toLowerCase().includes('hourly') ? 'hourly' : 'one_way',
@@ -55,10 +48,8 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
     pickup_date: searchParams.get('date') || '',
     pickup_time: searchParams.get('time') || '',
     duration_hours: Number(searchParams.get('duration')) || 3,
-    passengers: 1,
+    passengers: 2,
     airport_code: searchParams.get('airport') || 'MDT',
-    airline: '',
-    flight_number: '',
     full_name: '',
     email: '',
     phone: '',
@@ -67,22 +58,16 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
     vehicle_preference: '2025 Lincoln Navigator L (Black Luxury SUV)'
   });
 
-  const isHourly =
-    formData.trip_type === 'hourly' ||
-    formData.service_type.toLowerCase().includes('hourly') ||
-    formData.service_type.toLowerCase().includes('chauffeur');
+  const isHourly = formData.trip_type === 'hourly';
 
-  const isAirport = formData.service_type.toLowerCase().includes('airport');
-
-  // Fetch authoritative backend pricing calculation whenever trip inputs change
   useEffect(() => {
     const timer = setTimeout(() => {
       calculateInstantQuote({
         service_type: isHourly ? 'Private Hourly Chauffeur' : formData.service_type,
-        trip_type: isHourly ? 'hourly' : formData.trip_type,
+        trip_type: formData.trip_type,
         pickup_location: formData.pickup_location,
         dropoff_location: formData.dropoff_location,
-        airport_code: isAirport ? formData.airport_code : '',
+        airport_code: (pickupMode === 'airport' || dropoffMode === 'airport') ? formData.airport_code : '',
         vehicle_type: 'suv',
         duration_hours: formData.duration_hours
       })
@@ -97,8 +82,9 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
     formData.dropoff_location,
     formData.airport_code,
     formData.duration_hours,
-    isHourly,
-    isAirport
+    pickupMode,
+    dropoffMode,
+    isHourly
   ]);
 
   const handleChange = (e) => {
@@ -110,16 +96,28 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
     if (error) setError(null);
   };
 
+  const handleAddStop = () => {
+    setStops((prev) => [...prev, '']);
+  };
+
+  const handleStopChange = (idx, val) => {
+    setStops((prev) => prev.map((s, i) => (i === idx ? val : s)));
+  };
+
+  const handleRemoveStop = (idx) => {
+    setStops((prev) => prev.filter((_, i) => i !== idx));
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (loading) return;
 
     if (!formData.pickup_location.trim() || !formData.dropoff_location.trim()) {
-      setError('Please enter both your pickup location and destination.');
+      setError('Please enter both your pickup location and dropoff location.');
       return;
     }
     if (!formData.pickup_date || !formData.pickup_time) {
-      setError('Please select your pickup date and pickup time.');
+      setError('Please select your pickup date and time.');
       return;
     }
     if (!formData.full_name.trim() || !formData.email.trim() || !formData.phone.trim()) {
@@ -136,9 +134,18 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
 
     try {
       const estimatedTotal = quoteData?.estimated_total || (isHourly ? 375 : 250);
+      const validStops = stops.map((s) => s.trim()).filter(Boolean);
+      const notesWithStops = [
+        validStops.length > 0 ? `Stops: ${validStops.join(' -> ')}` : '',
+        formData.customer_notes.trim()
+      ]
+        .filter(Boolean)
+        .join('\n');
+
       const payload = {
         ...formData,
-        trip_type: isHourly ? 'hourly' : formData.trip_type,
+        service_type: isHourly ? 'Private Hourly Chauffeur' : formData.service_type,
+        customer_notes: notesWithStops,
         duration_hours: Math.max(3, Math.round(formData.duration_hours)),
         billable_hours: formData.duration_hours,
         estimated_quote: estimatedTotal,
@@ -165,50 +172,51 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
 
   if (submittedBooking) {
     return (
-      <div className={`bg-luxury-surface border border-luxury-gold/50 rounded-2xl p-6 sm:p-10 shadow-2xl text-center space-y-6 ${className}`}>
-        <div className="w-16 h-16 rounded-full bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400 mx-auto">
+      <div className={`bg-white text-zinc-900 border border-zinc-200 rounded-2xl p-6 sm:p-10 shadow-2xl text-center space-y-6 ${className}`}>
+        <div className="w-16 h-16 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 mx-auto">
           <CheckCircle2 className="w-8 h-8" />
         </div>
         <div>
-          <span className="text-[11px] uppercase tracking-[0.25em] font-semibold text-luxury-gold block mb-2">
+          <span className="text-[11px] uppercase tracking-[0.25em] font-semibold text-[#9A7B48] block mb-2">
             Reservation Request Received
           </span>
-          <h3 className="font-serif text-2xl sm:text-3xl text-white">
+          <h3 className="font-serif text-2xl sm:text-3xl text-zinc-900">
             Thank You, {submittedBooking.full_name}!
           </h3>
-          <p className="text-xs sm:text-sm text-zinc-300 mt-2 max-w-lg mx-auto">
+          <p className="text-xs sm:text-sm text-zinc-600 mt-2 max-w-lg mx-auto">
             Your private 2025 Lincoln Navigator L request has been received. We will confirm your reservation and final details shortly.
           </p>
         </div>
 
-        <div className="bg-luxury-card border border-luxury-border rounded-xl p-4 max-w-md mx-auto flex items-center justify-between">
+        <div className="bg-zinc-50 border border-zinc-200 rounded-xl p-4 max-w-md mx-auto flex items-center justify-between">
           <div className="text-left">
-            <span className="text-[10px] uppercase tracking-wider text-zinc-400 block">Reference Number</span>
-            <span className="font-mono text-lg font-bold text-luxury-gold">{submittedBooking.reference_code}</span>
+            <span className="text-[10px] uppercase tracking-wider text-zinc-500 block">Reference Number</span>
+            <span className="font-mono text-lg font-bold text-zinc-900">{submittedBooking.reference_code}</span>
           </div>
           <button
             type="button"
             onClick={handleCopyCode}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-luxury-elevated border border-luxury-border text-xs text-zinc-300 hover:text-luxury-gold"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white border border-zinc-200 text-xs text-zinc-700 hover:border-[#C5A46D]"
           >
-            {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+            {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
             <span>{copied ? 'Copied' : 'Copy'}</span>
           </button>
         </div>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-          <Link to={`/receipt/${submittedBooking.reference_code}`}>
-            <Button variant="primary">View Receipt &amp; Post-Trip Gratuity</Button>
+          <Link
+            to={`/receipt/${submittedBooking.reference_code}`}
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#C5A46D] hover:bg-[#D5B982] text-[#0B0B0C] font-semibold text-xs uppercase tracking-wider"
+          >
+            View Receipt &amp; Post-Trip Gratuity
           </Link>
-          <Button
-            variant="secondary"
+          <button
+            type="button"
             onClick={() => setSubmittedBooking(null)}
+            className="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-800 font-semibold text-xs uppercase tracking-wider"
           >
             Book Another Ride
-          </Button>
-          <a href="tel:+19294037867">
-            <Button variant="secondary">Call (929) 403-7867</Button>
-          </a>
+          </button>
         </div>
       </div>
     );
@@ -221,100 +229,220 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
   return (
     <form
       onSubmit={handleSubmit}
-      className={`bg-luxury-surface/95 border border-luxury-border rounded-2xl p-5 sm:p-8 shadow-2xl space-y-6 ${className}`}
+      className={`bg-white text-zinc-900 border border-zinc-200 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-5 ${className}`}
     >
-      <div className="border-b border-luxury-border pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div>
-          <span className="text-[11px] uppercase tracking-[0.25em] text-luxury-gold font-semibold block">
-            2025 Lincoln Navigator L • Up to 6 Passengers
-          </span>
-          <h2 className="font-serif text-2xl sm:text-3xl text-white mt-0.5">
-            Reserve Your Private Ride
-          </h2>
-        </div>
-        <span className="text-xs text-zinc-400">$125/hr (3-hr min) • Clear Pricing</span>
+      {/* Header */}
+      <div className="text-center space-y-1">
+        <h2 className="font-serif text-2xl sm:text-3xl font-bold text-zinc-900">
+          Book Your Ride
+        </h2>
+        <p className="text-xs sm:text-sm text-zinc-500">
+          Get an instant quote in seconds • 2025 Lincoln Navigator L (Up to 6 Passengers)
+        </p>
+      </div>
+
+      {/* Trip Type Tabs: One-Way | Round Trip | Hourly */}
+      <div className="bg-zinc-100 p-1 rounded-xl grid grid-cols-3 gap-1">
+        {[
+          { id: 'one_way', label: 'One-Way' },
+          { id: 'round_trip', label: 'Round Trip' },
+          { id: 'hourly', label: 'Hourly' }
+        ].map((tab) => {
+          const active = formData.trip_type === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setFormData((p) => ({ ...p, trip_type: tab.id }))}
+              className={`py-2.5 rounded-lg text-xs sm:text-sm font-medium transition-all min-h-[42px] ${
+                active
+                  ? 'bg-white text-zinc-900 font-semibold shadow-sm'
+                  : 'text-zinc-600 hover:text-zinc-900'
+              }`}
+            >
+              {tab.label}
+            </button>
+          );
+        })}
       </div>
 
       {error && (
-        <div className="p-4 rounded-xl bg-red-950/40 border border-red-700/60 text-red-200 text-xs flex items-start gap-2.5">
-          <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+        <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-start gap-2">
+          <AlertCircle className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
           <span>{error}</span>
         </div>
       )}
 
-      {/* 1. Service & Trip Details */}
-      <div className="space-y-4">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label className="block text-xs uppercase tracking-wider font-medium text-zinc-300 mb-1.5">
-              Service Type *
-            </label>
-            <select
-              name="service_type"
-              value={formData.service_type}
-              onChange={handleChange}
-              className="w-full bg-luxury-card border border-luxury-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-luxury-gold min-h-[46px]"
+      {/* Pickup Location + Address/Airport Toggle */}
+      <div className="space-y-2">
+        <div className="flex items-center justify-between">
+          <label className="text-xs sm:text-sm font-semibold text-zinc-800">
+            Pickup Location
+          </label>
+          <div className="inline-flex items-center gap-1">
+            <button
+              type="button"
+              onClick={() => setPickupMode('address')}
+              className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-medium transition-colors ${
+                pickupMode === 'address'
+                  ? 'bg-zinc-900 text-white'
+                  : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200'
+              }`}
             >
-              {SERVICE_TYPES.map((t) => (
-                <option key={t} value={t}>{t}</option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label className="block text-xs uppercase tracking-wider font-medium text-zinc-300 mb-1.5">
-              Trip Option
-            </label>
-            <div className="grid grid-cols-3 gap-2">
-              {[
-                { id: 'one_way', label: 'One-Way' },
-                { id: 'round_trip', label: 'Round-Trip' },
-                { id: 'hourly', label: 'Hourly' }
-              ].map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => setFormData((p) => ({ ...p, trip_type: opt.id }))}
-                  className={`py-2.5 px-2 rounded-xl border text-xs font-semibold transition-colors min-h-[46px] ${
-                    (isHourly && opt.id === 'hourly') || (!isHourly && formData.trip_type === opt.id)
-                      ? 'bg-[#C5A46D]/15 border-[#C5A46D] text-[#C5A46D]'
-                      : 'bg-luxury-card border-luxury-border text-zinc-400 hover:text-white'
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
+              <MapPin className="w-3 h-3" /> Address
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setPickupMode('airport');
+                if (!formData.pickup_location) {
+                  setFormData((p) => ({ ...p, pickup_location: AIRPORTS[0].name, airport_code: AIRPORTS[0].code }));
+                }
+              }}
+              className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-medium transition-colors ${
+                pickupMode === 'airport'
+                  ? 'bg-zinc-900 text-white'
+                  : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200'
+              }`}
+            >
+              <Plane className="w-3 h-3" /> Airport
+            </button>
           </div>
         </div>
 
-        {/* Pickup & Destination */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {pickupMode === 'address' ? (
           <GoogleAddressAutocomplete
             id="pickup_location"
-            label="Pickup Location *"
             value={formData.pickup_location}
             onChange={(val) => setFormData((p) => ({ ...p, pickup_location: val }))}
-            placeholder="Street address, hotel, or airport"
+            placeholder="Enter pickup address"
             required
+            light
+            hideLabel
           />
-          <GoogleAddressAutocomplete
-            id="dropoff_location"
-            label="Destination *"
-            value={formData.dropoff_location}
-            onChange={(val) => setFormData((p) => ({ ...p, dropoff_location: val }))}
-            placeholder="Destination address or airport"
-            required
-          />
+        ) : (
+          <select
+            value={formData.pickup_location}
+            onChange={(e) => {
+              const found = AIRPORTS.find((a) => a.name === e.target.value);
+              setFormData((p) => ({
+                ...p,
+                pickup_location: e.target.value,
+                airport_code: found ? found.code : p.airport_code
+              }));
+            }}
+            className="w-full px-4 py-3 rounded-xl bg-white border border-zinc-200 text-sm text-zinc-900 focus:outline-none focus:border-[#C5A46D] min-h-[46px]"
+          >
+            {AIRPORTS.map((a) => (
+              <option key={a.code} value={a.name}>{a.name}</option>
+            ))}
+          </select>
+        )}
+      </div>
+
+      {/* Dropoff Location + Address/Airport Toggle */}
+      <div className="space-y-2">
+        <div className="flex items-center justify-between">
+          <label className="text-xs sm:text-sm font-semibold text-zinc-800">
+            Dropoff Location
+          </label>
+          <div className="inline-flex items-center gap-1">
+            <button
+              type="button"
+              onClick={() => setDropoffMode('address')}
+              className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-medium transition-colors ${
+                dropoffMode === 'address'
+                  ? 'bg-zinc-900 text-white'
+                  : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200'
+              }`}
+            >
+              <MapPin className="w-3 h-3" /> Address
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setDropoffMode('airport');
+                if (!formData.dropoff_location) {
+                  setFormData((p) => ({ ...p, dropoff_location: AIRPORTS[1].name, airport_code: AIRPORTS[1].code }));
+                }
+              }}
+              className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-medium transition-colors ${
+                dropoffMode === 'airport'
+                  ? 'bg-zinc-900 text-white'
+                  : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200'
+              }`}
+            >
+              <Plane className="w-3 h-3" /> Airport
+            </button>
+          </div>
         </div>
 
-        {/* Date, Time & Passengers */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div>
-            <label className="block text-xs uppercase tracking-wider font-medium text-zinc-300 mb-1.5">
-              <Calendar className="w-3.5 h-3.5 inline mr-1 text-luxury-gold" />
-              Pickup Date *
-            </label>
+        {dropoffMode === 'address' ? (
+          <GoogleAddressAutocomplete
+            id="dropoff_location"
+            value={formData.dropoff_location}
+            onChange={(val) => setFormData((p) => ({ ...p, dropoff_location: val }))}
+            placeholder="Enter dropoff address"
+            required
+            light
+            hideLabel
+          />
+        ) : (
+          <select
+            value={formData.dropoff_location}
+            onChange={(e) => {
+              const found = AIRPORTS.find((a) => a.name === e.target.value);
+              setFormData((p) => ({
+                ...p,
+                dropoff_location: e.target.value,
+                airport_code: found ? found.code : p.airport_code
+              }));
+            }}
+            className="w-full px-4 py-3 rounded-xl bg-white border border-zinc-200 text-sm text-zinc-900 focus:outline-none focus:border-[#C5A46D] min-h-[46px]"
+          >
+            {AIRPORTS.map((a) => (
+              <option key={a.code} value={a.name}>{a.name}</option>
+            ))}
+          </select>
+        )}
+      </div>
+
+      {/* Optional Intermediate Stops */}
+      {stops.map((stopVal, idx) => (
+        <div key={idx} className="flex items-center gap-2">
+          <input
+            type="text"
+            value={stopVal}
+            onChange={(e) => handleStopChange(idx, e.target.value)}
+            placeholder={`Stop ${idx + 1} address`}
+            className="flex-1 px-4 py-2.5 rounded-xl bg-white border border-zinc-200 text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:border-[#C5A46D]"
+          />
+          <button
+            type="button"
+            onClick={() => handleRemoveStop(idx)}
+            className="p-2.5 rounded-xl border border-zinc-200 text-zinc-500 hover:text-red-600 hover:border-red-200"
+            aria-label="Remove stop"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      ))}
+
+      <button
+        type="button"
+        onClick={handleAddStop}
+        className="w-full py-2.5 rounded-xl bg-white border border-zinc-200 hover:border-zinc-300 text-xs sm:text-sm font-medium text-zinc-800 flex items-center justify-center gap-1.5 transition-colors"
+      >
+        <Plus className="w-4 h-4" />
+        <span>Add Stop</span>
+      </button>
+
+      {/* Date | Time | Passengers */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div>
+          <label className="block text-xs font-semibold text-zinc-700 mb-1.5">Date</label>
+          <div className="relative">
+            <Calendar className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="date"
               name="pickup_date"
@@ -322,249 +450,179 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
               onChange={handleChange}
               min={new Date().toISOString().split('T')[0]}
               required
-              className="w-full bg-luxury-card border border-luxury-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-luxury-gold min-h-[46px]"
+              className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-white border border-zinc-200 text-xs sm:text-sm text-zinc-900 focus:outline-none focus:border-[#C5A46D] min-h-[44px]"
             />
           </div>
+        </div>
 
-          <div>
-            <label className="block text-xs uppercase tracking-wider font-medium text-zinc-300 mb-1.5">
-              <Clock className="w-3.5 h-3.5 inline mr-1 text-luxury-gold" />
-              Pickup Time *
-            </label>
+        <div>
+          <label className="block text-xs font-semibold text-zinc-700 mb-1.5">Time</label>
+          <div className="relative">
+            <Clock className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="time"
               name="pickup_time"
               value={formData.pickup_time}
               onChange={handleChange}
               required
-              className="w-full bg-luxury-card border border-luxury-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-luxury-gold min-h-[46px]"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs uppercase tracking-wider font-medium text-zinc-300 mb-1.5">
-              <Users className="w-3.5 h-3.5 inline mr-1 text-luxury-gold" />
-              Passengers (Max 6)
-            </label>
-            <select
-              name="passengers"
-              value={formData.passengers}
-              onChange={handleChange}
-              className="w-full bg-luxury-card border border-luxury-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-luxury-gold min-h-[46px]"
-            >
-              {[1, 2, 3, 4, 5, 6].map((n) => (
-                <option key={n} value={n}>{n} {n === 1 ? 'Passenger' : 'Passengers'}</option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        {/* Hourly Duration Selector (30-min increments) */}
-        {isHourly && (
-          <div>
-            <label className="block text-xs uppercase tracking-wider font-medium text-zinc-300 mb-1.5">
-              Reserved Hours (3-Hour Minimum • 30-Min Increments @ $62.50)
-            </label>
-            <select
-              name="duration_hours"
-              value={formData.duration_hours}
-              onChange={handleChange}
-              className="w-full bg-luxury-card border border-luxury-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-luxury-gold min-h-[46px]"
-            >
-              {DURATION_OPTIONS.map((d) => (
-                <option key={d.value} value={d.value}>{d.label}</option>
-              ))}
-            </select>
-          </div>
-        )}
-
-        {/* Optional Airport Details */}
-        {isAirport && (
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-luxury-card/70 border border-luxury-border">
-            <div>
-              <label className="block text-[11px] uppercase tracking-wider text-zinc-400 mb-1">
-                <Plane className="w-3 h-3 inline mr-1 text-luxury-gold" /> Airport
-              </label>
-              <select
-                name="airport_code"
-                value={formData.airport_code}
-                onChange={handleChange}
-                className="w-full bg-luxury-surface border border-luxury-border rounded-lg px-3 py-2.5 text-xs text-white focus:outline-none focus:border-luxury-gold"
-              >
-                {AIRPORTS.map((a) => (
-                  <option key={a.code} value={a.code}>{a.name}</option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="block text-[11px] uppercase tracking-wider text-zinc-400 mb-1">Airline (Optional)</label>
-              <input
-                type="text"
-                name="airline"
-                value={formData.airline}
-                onChange={handleChange}
-                placeholder="e.g. United / Delta"
-                className="w-full bg-luxury-surface border border-luxury-border rounded-lg px-3 py-2.5 text-xs text-white focus:outline-none focus:border-luxury-gold"
-              />
-            </div>
-            <div>
-              <label className="block text-[11px] uppercase tracking-wider text-zinc-400 mb-1">Flight # (Optional)</label>
-              <input
-                type="text"
-                name="flight_number"
-                value={formData.flight_number}
-                onChange={handleChange}
-                placeholder="e.g. UA 1420"
-                className="w-full bg-luxury-surface border border-luxury-border rounded-lg px-3 py-2.5 text-xs text-white focus:outline-none focus:border-luxury-gold"
-              />
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* 2. Customer Contact Info */}
-      <div className="pt-4 border-t border-luxury-border space-y-4">
-        <h3 className="text-xs uppercase tracking-widest font-semibold text-luxury-gold">
-          Your Contact Details
-        </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div>
-            <label className="block text-xs uppercase tracking-wider font-medium text-zinc-300 mb-1.5">
-              Full Name *
-            </label>
-            <input
-              type="text"
-              name="full_name"
-              value={formData.full_name}
-              onChange={handleChange}
-              placeholder="Your full name"
-              required
-              className="w-full bg-luxury-card border border-luxury-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-luxury-gold min-h-[46px]"
-            />
-          </div>
-          <div>
-            <label className="block text-xs uppercase tracking-wider font-medium text-zinc-300 mb-1.5">
-              Email Address *
-            </label>
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              placeholder="you@example.com"
-              required
-              className="w-full bg-luxury-card border border-luxury-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-luxury-gold min-h-[46px]"
-            />
-          </div>
-          <div>
-            <label className="block text-xs uppercase tracking-wider font-medium text-zinc-300 mb-1.5">
-              Phone Number *
-            </label>
-            <input
-              type="tel"
-              name="phone"
-              value={formData.phone}
-              onChange={handleChange}
-              placeholder="(929) 403-7867"
-              required
-              className="w-full bg-luxury-card border border-luxury-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-luxury-gold min-h-[46px]"
+              className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-white border border-zinc-200 text-xs sm:text-sm text-zinc-900 focus:outline-none focus:border-[#C5A46D] min-h-[44px]"
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-xs uppercase tracking-wider font-medium text-zinc-300 mb-1.5">
-            Additional Trip Instructions (Optional)
-          </label>
-          <textarea
-            name="customer_notes"
-            rows={2}
-            value={formData.customer_notes}
-            onChange={handleChange}
-            placeholder="Gate instructions, luggage notes, child seat requests, or special stops..."
-            className="w-full bg-luxury-card border border-luxury-border rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-luxury-gold"
-          />
+          <label className="block text-xs font-semibold text-zinc-700 mb-1.5">Passengers</label>
+          <div className="relative">
+            <Users className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <select
+              name="passengers"
+              value={formData.passengers}
+              onChange={handleChange}
+              className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-white border border-zinc-200 text-xs sm:text-sm text-zinc-900 focus:outline-none focus:border-[#C5A46D] min-h-[44px]"
+            >
+              {[1, 2, 3, 4, 5, 6].map((n) => (
+                <option key={n} value={n}>{n} {n === 1 ? 'passenger' : 'passengers'}</option>
+              ))}
+            </select>
+          </div>
         </div>
       </div>
 
-      {/* 3. Clear Pricing Review & Payment Method */}
-      <div className="bg-[#121216] border border-[#C5A46D]/40 rounded-2xl p-5 space-y-4">
-        <div className="flex items-center justify-between border-b border-[#24242C] pb-3">
+      {/* Hourly Duration (only when Hourly tab is active) */}
+      {isHourly && (
+        <div>
+          <label className="block text-xs font-semibold text-zinc-700 mb-1.5">
+            Duration (3-Hour Minimum • 30-Min Increments)
+          </label>
+          <select
+            name="duration_hours"
+            value={formData.duration_hours}
+            onChange={handleChange}
+            className="w-full px-4 py-2.5 rounded-xl bg-white border border-zinc-200 text-sm text-zinc-900 focus:outline-none focus:border-[#C5A46D] min-h-[44px]"
+          >
+            {DURATION_OPTIONS.map((d) => (
+              <option key={d.value} value={d.value}>{d.label}</option>
+            ))}
+          </select>
+        </div>
+      )}
+
+      {/* Contact Information */}
+      <div className="pt-3 border-t border-zinc-200 space-y-3">
+        <span className="block text-xs font-semibold text-zinc-800">Contact Details</span>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input
+            type="text"
+            name="full_name"
+            value={formData.full_name}
+            onChange={handleChange}
+            placeholder="Full Name *"
+            required
+            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-zinc-200 text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:border-[#C5A46D] min-h-[44px]"
+          />
+          <input
+            type="email"
+            name="email"
+            value={formData.email}
+            onChange={handleChange}
+            placeholder="Email Address *"
+            required
+            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-zinc-200 text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:border-[#C5A46D] min-h-[44px]"
+          />
+          <input
+            type="tel"
+            name="phone"
+            value={formData.phone}
+            onChange={handleChange}
+            placeholder="Phone Number *"
+            required
+            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-zinc-200 text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:border-[#C5A46D] min-h-[44px]"
+          />
+        </div>
+        <input
+          type="text"
+          name="customer_notes"
+          value={formData.customer_notes}
+          onChange={handleChange}
+          placeholder="Additional trip instructions (optional)"
+          className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-zinc-200 text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:border-[#C5A46D]"
+        />
+      </div>
+
+      {/* Clear Pricing Breakdown & Payment Method */}
+      <div className="bg-zinc-50 border border-zinc-200 rounded-xl p-4 space-y-3">
+        <div className="flex items-center justify-between border-b border-zinc-200 pb-2.5">
           <div>
-            <span className="text-[10px] uppercase tracking-widest text-[#C5A46D] font-bold block">
+            <span className="text-[11px] uppercase tracking-wider font-semibold text-[#9A7B48] block">
               Estimated Transportation Fare
             </span>
-            <span className="text-xs text-zinc-400">2025 Lincoln Navigator L (Black Luxury SUV)</span>
+            <span className="text-xs text-zinc-500">2025 Lincoln Navigator L</span>
           </div>
-          <span className="font-serif text-3xl font-bold text-white">${Number(estTotal).toFixed(2)}</span>
+          <span className="font-serif text-2xl font-bold text-zinc-900">${Number(estTotal).toFixed(2)}</span>
         </div>
 
-        <div className="space-y-1.5 text-xs text-zinc-300">
+        <div className="space-y-1 text-xs text-zinc-600">
           <div className="flex justify-between">
             <span>Base Transportation Fare:</span>
-            <span className="text-white font-medium">${Number(baseFare).toFixed(2)}</span>
+            <span className="font-semibold text-zinc-900">${Number(baseFare).toFixed(2)}</span>
           </div>
           {addlTime > 0 && (
             <div className="flex justify-between">
               <span>Additional 30-Min Increments:</span>
-              <span className="text-white font-medium">${Number(addlTime).toFixed(2)}</span>
+              <span className="font-semibold text-zinc-900">${Number(addlTime).toFixed(2)}</span>
             </div>
           )}
-          <div className="flex justify-between text-zinc-400">
-            <span>Garage Travel Time, Tolls &amp; Parking:</span>
+          <div className="flex justify-between">
+            <span>Garage Travel, Tolls &amp; Parking:</span>
             <span>Additional if applicable</span>
           </div>
-          <div className="flex justify-between text-zinc-400">
+          <div className="flex justify-between">
             <span>Driver Gratuity:</span>
             <span>Optional (post-trip, separate)</span>
           </div>
         </div>
 
-        <div className="pt-2 border-t border-[#24242C]">
-          <label className="block text-[11px] uppercase tracking-wider text-zinc-300 font-semibold mb-2">
-            Preferred Payment Method
-          </label>
-          <div className="grid grid-cols-2 gap-3">
-            <button
-              type="button"
-              onClick={() => setFormData((p) => ({ ...p, payment_method: 'card' }))}
-              className={`flex items-center justify-center gap-2 py-3 rounded-xl border text-xs font-semibold min-h-[46px] transition-all ${
-                formData.payment_method === 'card'
-                  ? 'bg-[#C5A46D]/15 border-[#C5A46D] text-[#C5A46D]'
-                  : 'bg-luxury-card border-luxury-border text-zinc-400 hover:text-white'
-              }`}
-            >
-              <CreditCard className="w-4 h-4" />
-              <span>Credit / Debit Card</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setFormData((p) => ({ ...p, payment_method: 'cash' }))}
-              className={`flex items-center justify-center gap-2 py-3 rounded-xl border text-xs font-semibold min-h-[46px] transition-all ${
-                formData.payment_method === 'cash'
-                  ? 'bg-[#C5A46D]/15 border-[#C5A46D] text-[#C5A46D]'
-                  : 'bg-luxury-card border-luxury-border text-zinc-400 hover:text-white'
-              }`}
-            >
-              <Banknote className="w-4 h-4" />
-              <span>Cash</span>
-            </button>
-          </div>
+        <div className="grid grid-cols-2 gap-2 pt-1">
+          <button
+            type="button"
+            onClick={() => setFormData((p) => ({ ...p, payment_method: 'card' }))}
+            className={`flex items-center justify-center gap-1.5 py-2.5 rounded-xl border text-xs font-semibold transition-all ${
+              formData.payment_method === 'card'
+                ? 'bg-zinc-900 border-zinc-900 text-white'
+                : 'bg-white border-zinc-200 text-zinc-700 hover:border-zinc-300'
+            }`}
+          >
+            <CreditCard className="w-3.5 h-3.5" />
+            <span>Credit / Debit Card</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setFormData((p) => ({ ...p, payment_method: 'cash' }))}
+            className={`flex items-center justify-center gap-1.5 py-2.5 rounded-xl border text-xs font-semibold transition-all ${
+              formData.payment_method === 'cash'
+                ? 'bg-zinc-900 border-zinc-900 text-white'
+                : 'bg-white border-zinc-200 text-zinc-700 hover:border-zinc-300'
+            }`}
+          >
+            <Banknote className="w-3.5 h-3.5" />
+            <span>Cash</span>
+          </button>
         </div>
       </div>
 
+      {/* Prominent Book My Ride Button */}
       <button
         type="submit"
         disabled={loading}
-        className="w-full py-4 rounded-xl bg-[#C5A46D] hover:bg-[#D5B982] text-[#0B0B0C] font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-luxury-gold disabled:opacity-60 min-h-[54px]"
+        className="w-full py-4 rounded-xl bg-[#C5A46D] hover:bg-[#D5B982] text-[#0B0B0C] font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-md disabled:opacity-60 min-h-[52px]"
       >
-        <span>{loading ? 'Submitting Reservation...' : 'Book My Ride'}</span>
+        <span>{loading ? 'Submitting...' : 'Book My Ride'}</span>
         <ArrowRight className="w-4 h-4" />
       </button>
 
-      <p className="text-[11px] text-zinc-400 text-center flex items-center justify-center gap-1.5">
-        <ShieldCheck className="w-3.5 h-3.5 text-[#C5A46D]" />
-        <span>No automatic gratuity charges. Post-trip gratuity is always optional.</span>
+      <p className="text-[11px] text-zinc-500 text-center flex items-center justify-center gap-1.5">
+        <ShieldCheck className="w-3.5 h-3.5 text-[#9A7B48]" />
+        <span>Gratuity is always optional and never charged automatically.</span>
       </p>
     </form>
   );
