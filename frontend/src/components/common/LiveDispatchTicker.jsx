@@ -12,17 +12,17 @@ const LiveDispatchTicker = () => {
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
           </span>
           <span className="font-semibold text-white tracking-wider uppercase truncate">
-            24/7 Live Dispatch Active
+            Palmyra, PA • Private Luxury SUV
           </span>
           <span className="text-zinc-600 hidden md:inline">•</span>
           <span className="text-zinc-400 hidden md:inline truncate">
-            FlightAware® Radar Automated Chauffeur Staging (MDT • PHL • JFK • EWR • LGA • BWI • DCA)
+            2025 Lincoln Navigator L • Serving Hershey, Harrisburg, Lancaster, Lebanon &amp; Airports (MDT • PHL • JFK • LGA • EWR • BWI • DCA)
           </span>
         </div>
 
-        {/* Right: Direct Dispatch Phone Line */}
+        {/* Right: Direct Phone Line */}
         <div className="flex items-center gap-3 shrink-0">
-          <span className="text-zinc-500 hidden sm:inline">Priority Concierge Desk:</span>
+          <span className="text-zinc-500 hidden sm:inline">Reservations:</span>
           <a
             href="tel:+19294037867"
             className="flex items-center gap-1.5 font-bold text-[#C5A46D] hover:text-[#D5B982] transition-colors"

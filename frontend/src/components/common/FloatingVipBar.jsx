@@ -42,7 +42,7 @@ const FloatingVipBar = () => {
           className="flex items-center gap-2 text-xs font-medium tracking-wide hover:text-[#C5A46D] transition-colors"
         >
           <Phone className="w-3.5 h-3.5 text-[#C5A46D] group-hover:rotate-12 transition-transform" />
-          <span className="hidden sm:inline text-zinc-300 text-[11px] uppercase tracking-wider">24/7 Dispatch:</span>
+          <span className="hidden sm:inline text-zinc-300 text-[11px] uppercase tracking-wider">Call / WhatsApp:</span>
           <span className="font-semibold text-white tracking-wider">(929) 403-7867</span>
         </a>
 

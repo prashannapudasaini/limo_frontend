@@ -58,7 +58,7 @@ const HeroQuickBookingWidget = () => {
   return (
     <form
       onSubmit={handleLaunchBooking}
-      className="w-full max-w-xl mx-auto bg-white text-zinc-900 rounded-2xl p-5 sm:p-7 shadow-2xl border border-zinc-200 space-y-4 text-left"
+      className="w-full max-w-xl md:max-w-[606px] mx-auto bg-white text-zinc-900 rounded-2xl p-5 sm:p-7 shadow-2xl border border-zinc-200 space-y-4 text-left"
     >
       {/* Header */}
       <div className="text-center space-y-0.5">
