@@ -32,11 +32,7 @@ const AIRPORTS = [
 ];
 
 const VEHICLE_PREFERENCES = [
-  "Executive Luxury Sedan (Up to 3 Passengers)",
-  "Executive Luxury SUV (Up to 6 Passengers)",
-  "Executive Jet Sprinter (Up to 14 Passengers)",
-  "Executive Stretch Limousine (Up to 8-10 Passengers)",
-  "Best Available / Dispatch Recommendation"
+  "2025 Lincoln Navigator L (Black Luxury SUV — Up to 6 Passengers)"
 ];
 
 const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
@@ -84,7 +80,8 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
     return_time: '',
     passengers: 1,
     luggage: 1,
-    vehicle_preference: 'Executive Luxury Sedan (Up to 3 Passengers)',
+    vehicle_preference: '2025 Lincoln Navigator L (Black Luxury SUV — Up to 6 Passengers)',
+    payment_method: 'card',
     special_requests: '',
     // Airport & Flight Information
     airport_code: 'MDT',
@@ -292,7 +289,7 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
     } catch (err) {
       console.error("Booking submission error:", err);
       const detail = err.response?.data?.detail;
-      setError(typeof detail === 'string' ? detail : "Unable to submit your quote request at this time. Please check your connection or contact our 24/7 dispatch at +1 (717) 555-0199.");
+      setError(typeof detail === 'string' ? detail : "Unable to submit your quote request at this time. Please check your connection or contact our 24/7 dispatch at +1 (929) 403-7867.");
     } finally {
       setLoading(false);
     }
@@ -384,7 +381,12 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 flex-wrap">
+          <a href={`/receipt/${submittedBooking.reference_code}`}>
+            <Button variant="primary">
+              View Receipt &amp; Post-Trip Gratuity
+            </Button>
+          </a>
           <Button
             variant="secondary"
             onClick={() => {
@@ -394,9 +396,9 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
           >
             Submit Another Request
           </Button>
-          <a href="tel:+17175550199">
-            <Button variant="primary">
-              Call Dispatch Directly
+          <a href="tel:+19294037867">
+            <Button variant="secondary">
+              Call (929) 403-7867
             </Button>
           </a>
         </div>
@@ -1178,7 +1180,7 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
                       name="phone"
                       value={formData.phone}
                       onChange={handleChange}
-                      placeholder="+1 (717) 555-0199"
+                      placeholder="+1 (929) 403-7867"
                       required
                       className="w-full bg-luxury-card border border-luxury-border rounded-xl px-4 py-2.5 text-sm text-luxury-textPrimary placeholder-luxury-textMuted focus:outline-none focus:border-luxury-gold min-h-[44px]"
                     />
@@ -1227,7 +1229,7 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
                       name="phone"
                       value={formData.phone}
                       onChange={handleChange}
-                      placeholder="+1 (717) 555-0199"
+                      placeholder="+1 (929) 403-7867"
                       required
                       className="w-full bg-luxury-card border border-luxury-border rounded-xl px-4 py-2.5 text-sm text-luxury-textPrimary placeholder-luxury-textMuted focus:outline-none focus:border-luxury-gold min-h-[44px]"
                     />
@@ -1428,6 +1430,45 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
               </div>
             </div>
 
+            {/* Payment Method & Clear Trip Cost Review */}
+            <div className="bg-luxury-card border border-luxury-gold/40 rounded-xl p-4 space-y-3">
+              <div className="flex items-center justify-between border-b border-luxury-border/60 pb-2">
+                <span className="text-xs uppercase tracking-wider font-semibold text-luxury-gold">
+                  Payment Method &amp; Trip Cost
+                </span>
+                <span className="font-serif text-xl font-bold text-white">
+                  ${getEstimatedRate()}
+                </span>
+              </div>
+              <div className="grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setFormData(p => ({ ...p, payment_method: 'card' }))}
+                  className={`py-2.5 px-3 rounded-xl border text-xs font-semibold transition-all min-h-[44px] ${
+                    formData.payment_method === 'card'
+                      ? 'bg-[#C5A46D]/15 border-[#C5A46D] text-[#C5A46D]'
+                      : 'bg-luxury-surface border-luxury-border text-zinc-400 hover:text-white'
+                  }`}
+                >
+                  Credit / Debit Card
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFormData(p => ({ ...p, payment_method: 'cash' }))}
+                  className={`py-2.5 px-3 rounded-xl border text-xs font-semibold transition-all min-h-[44px] ${
+                    formData.payment_method === 'cash'
+                      ? 'bg-[#C5A46D]/15 border-[#C5A46D] text-[#C5A46D]'
+                      : 'bg-luxury-surface border-luxury-border text-zinc-400 hover:text-white'
+                  }`}
+                >
+                  Cash
+                </button>
+              </div>
+              <p className="text-[11px] text-zinc-400">
+                Optional post-trip driver gratuity (15%, 18%, 20%, 25%, custom, or none) is presented separately after trip completion and is never auto-charged.
+              </p>
+            </div>
+
             {/* Privacy & Quotation Reassurance Notice */}
             <div className="bg-luxury-elevated/90 border-l-2 border-luxury-gold p-4 rounded-r-xl text-xs space-y-1.5">
               <div className="flex items-center gap-1.5 font-semibold text-luxury-textPrimary">
@@ -1519,9 +1560,9 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
               variant="primary"
               onClick={handleSubmit}
               loading={loading}
-              className="tracking-wider text-xs uppercase font-bold px-6"
+              className="tracking-wider text-xs sm:text-sm uppercase font-bold px-8 py-3.5 min-h-[48px]"
             >
-              Submit Quote Request
+              Book My Ride
             </Button>
           )}
         </div>

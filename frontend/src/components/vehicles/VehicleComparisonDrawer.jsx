@@ -229,7 +229,7 @@ const VehicleComparisonDrawer = ({
                 <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
                 <span>All vehicle quotations are guaranteed flat rates with zero surge pricing.</span>
               </div>
-              <span className="text-zinc-500">Need advice? Call 24/7 Dispatch at (717) 555-0199</span>
+              <span className="text-zinc-500">Need advice? Call 24/7 Dispatch at (929) 403-7867</span>
             </div>
           </div>
         </div>

@@ -54,7 +54,7 @@ export const generateGoogleCalendarUrl = ({
     `EVEREST EXECUTIVE LIMOUSINE - VIP DISPATCH CONFIRMATION`,
     referenceCode ? `Booking Reference: ${referenceCode}` : '',
     description,
-    `24/7 Priority Chauffeur Dispatch: +1 (717) 555-0199`,
+    `24/7 Priority Chauffeur Dispatch: +1 (929) 403-7867`,
     `Website: https://everestexecutivelimo.com`,
     `Service: FlightAware tracked luxury airport transfer & corporate black car transportation.`
   ].filter(Boolean).join('\n\n');
@@ -102,7 +102,7 @@ export const generateIcsContent = ({
     `DTSTART:${dtStart}`,
     `DTEND:${dtEnd}`,
     `SUMMARY:${cleanText(title)}`,
-    `DESCRIPTION:${cleanText(`Everest Executive Limousine VIP Transfer\\nReference: ${referenceCode || 'PENDING'}\\n24/7 Dispatch Desk: +1 (717) 555-0199\\n${description}`)}`,
+    `DESCRIPTION:${cleanText(`Everest Executive Limousine VIP Transfer\\nReference: ${referenceCode || 'PENDING'}\\n24/7 Dispatch Desk: +1 (929) 403-7867\\n${description}`)}`,
     `LOCATION:${cleanText(location || 'Executive Pickup Location')}`,
     'STATUS:CONFIRMED',
     'BEGIN:VALARM',

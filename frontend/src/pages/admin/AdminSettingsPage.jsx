@@ -16,8 +16,8 @@ const AdminSettingsPage = () => {
 
   const [settings, setSettings] = useState({
     company_name: 'Everest Executive Limousine',
-    phone: '+1 (717) 555-0199',
-    email: 'reservations@everestlimo.com',
+    phone: '+1 (929) 403-7867',
+    email: '202322abl@gmail.com',
     dispatch_email: 'booking@everestlimo.com',
     address: 'Harrisburg, PA — Serving PA, NY, NJ & Washington D.C.',
     business_hours: '24/7 Operations & Dispatch',

@@ -11,11 +11,11 @@ const BookingPage = () => {
   return (
     <div className="bg-luxury-bg text-white">
       <PageHero
-        eyebrow="RESERVATION & DISPATCH BOOKING"
-        title="Reserve Your Chauffeur."
-        subtitle="Guaranteed flat rates, immaculate luxury vehicles, and 24/7 proactive flight radar tracking."
+        eyebrow="RESERVATION & BOOKING"
+        title="Book Your Ride."
+        subtitle="Simple booking, transparent pricing, and private 2025 Lincoln Navigator L transportation for up to 6 passengers."
         breadcrumb={[{ name: "Booking" }]}
-        backgroundImage="/images/custom/hero-jet-limo.webp"
+        backgroundImage="/images/custom/fleet-suv.webp"
       />
 
       <section className="py-16 md:py-24 bg-[#0B0B0C]">
@@ -31,21 +31,21 @@ const BookingPage = () => {
               {/* Direct 24/7 Dispatch Card */}
               <div className="bg-luxury-surface border border-luxury-border rounded-2xl p-6 shadow-luxury">
                 <span className="text-[10px] uppercase tracking-widest font-semibold text-luxury-gold block mb-2">
-                  24/7 ACTIVE DISPATCH
+                  DIRECT ASSISTANCE
                 </span>
                 <h3 className="font-serif text-xl font-normal text-white mb-2">
-                  Immediate Chauffeur Needed?
+                  Need Assistance Booking?
                 </h3>
                 <p className="text-xs text-zinc-400 leading-relaxed mb-6 font-normal">
-                  For last-minute airport transfers or trips within the next 4-6 hours, call our executive dispatch desk directly for immediate confirmation.
+                  For airport transfers, hourly charters ($125/hr, 3-hr minimum), or long-distance trips, call or WhatsApp us directly.
                 </p>
 
                 <a
-                  href="tel:+17175550199"
+                  href="tel:+19294037867"
                   className="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl bg-luxury-gold text-luxury-bg font-semibold text-xs tracking-wider uppercase hover:bg-luxury-goldHover transition-colors shadow-luxury-gold"
                 >
                   <Phone className="w-4 h-4" />
-                  <span>Call (717) 555-0199</span>
+                  <span>Call (929) 403-7867</span>
                 </a>
               </div>
 

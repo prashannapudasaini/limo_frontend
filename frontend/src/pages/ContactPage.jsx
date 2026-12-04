@@ -38,7 +38,7 @@ const ContactPage = () => {
       setFormData({ name: '', email: '', phone: '', subject: '', message: '' });
     } catch (err) {
       console.error("Contact submission error:", err);
-      setError("Unable to deliver message at this time. Please call dispatch directly at +1 (717) 555-0199.");
+      setError("Unable to deliver message at this time. Please call or WhatsApp us directly at +1 (929) 403-7867.");
     } finally {
       setLoading(false);
     }
@@ -48,35 +48,60 @@ const ContactPage = () => {
     <div className="bg-luxury-bg text-white">
       {/* Hero */}
       <PageHero
-        eyebrow="CLIENT CONCIERGE & DISPATCH"
+        eyebrow="EVEREST EXECUTIVE LIMO LLC"
         title="We're Here to Assist Your Journey."
-        subtitle="Our dispatch team and client concierge are at your service for corporate inquiries, custom regional itineraries, and reservation assistance."
+        subtitle="Welcome to Everest Executive Limo LLC. Reach out for private 2025 Lincoln Navigator L reservations, airport transfers, or corporate travel across Hershey, Harrisburg, Lancaster, Lebanon, and the Tri-State corridor."
         breadcrumb={[{ name: "Contact" }]}
-        backgroundImage="/images/custom/service-chauffeur.webp"
+        backgroundImage="/images/custom/fleet-suv.webp"
       />
+
+      {/* Quick Action Bar: Call Now | Book Your Ride */}
+      <section className="py-6 bg-[#111114] border-b border-[#242428]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-xs sm:text-sm text-zinc-300 text-center sm:text-left">
+            Need immediate assistance or ready to reserve our black 2025 Lincoln Navigator L?
+          </p>
+          <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
+            <a
+              href="tel:+19294037867"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-semibold uppercase tracking-wider transition-all w-full sm:w-auto min-h-[44px]"
+            >
+              <Phone className="w-4 h-4 text-[#C5A46D]" />
+              <span>Call Now</span>
+            </a>
+            <Link
+              to="/booking"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#C5A46D] hover:bg-[#D5B982] text-[#0B0B0C] text-xs font-bold uppercase tracking-wider transition-all shadow-luxury-gold w-full sm:w-auto min-h-[44px]"
+            >
+              <span>Book Your Ride</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {/* Main Contact Section */}
       <section className="py-20 md:py-28 bg-[#0B0B0C]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            {/* Left: Contact Info & Dispatch Details */}
+            {/* Left: Contact Info & Details */}
             <div className="lg:col-span-5 space-y-8">
               <div>
                 <span className="text-[11px] sm:text-xs uppercase tracking-[0.3em] font-semibold text-luxury-gold block mb-2">
                   DIRECT ASSISTANCE
                 </span>
                 <h2 className="font-serif text-3xl sm:text-4xl font-normal text-white mb-4">
-                  Connect With Executive Dispatch
+                  Connect With Everest Executive
                 </h2>
                 <p className="text-sm text-zinc-300 leading-relaxed font-normal">
-                  Whether planning a multi-vehicle executive roadshow, inquiring about airport transfer procedures, or organizing private celebrations, our dispatch coordinators provide personalized attention.
+                  Whether planning a corporate meeting, airport transfer (MDT, PHL, JFK, LGA, EWR, BWI, DCA), or private special event, we provide personalized attention and clear pricing.
                 </p>
               </div>
 
               {/* Direct Info Cards */}
               <div className="space-y-4">
                 <a
-                  href="tel:+17175550199"
+                  href="tel:+19294037867"
                   className="flex items-start gap-4 p-5 rounded-2xl bg-luxury-surface border border-luxury-border hover:border-luxury-gold/50 transition-colors group shadow-luxury"
                 >
                   <div className="w-12 h-12 rounded-xl bg-luxury-card border border-luxury-gold/30 flex items-center justify-center text-luxury-gold shrink-0 group-hover:border-luxury-gold">
@@ -84,19 +109,19 @@ const ContactPage = () => {
                   </div>
                   <div>
                     <span className="text-[10px] uppercase tracking-wider text-zinc-400 block font-medium">
-                      24/7 Telephone Dispatch
+                      Phone &amp; WhatsApp
                     </span>
                     <span className="text-base font-semibold text-white group-hover:text-luxury-gold transition-colors">
-                      +1 (717) 555-0199
+                      +1 (929) 403-7867
                     </span>
                     <p className="text-xs text-zinc-400 mt-0.5">
-                      Direct telephone support for urgent travel and schedule adjustments.
+                      Call or message via WhatsApp (9294037867) for reservations and inquiries.
                     </p>
                   </div>
                 </a>
 
                 <a
-                  href="mailto:reservations@everestlimo.com"
+                  href="mailto:202322abl@gmail.com"
                   className="flex items-start gap-4 p-5 rounded-2xl bg-luxury-surface border border-luxury-border hover:border-luxury-gold/50 transition-colors group shadow-luxury"
                 >
                   <div className="w-12 h-12 rounded-xl bg-luxury-card border border-luxury-gold/30 flex items-center justify-center text-luxury-gold shrink-0 group-hover:border-luxury-gold">
@@ -104,13 +129,13 @@ const ContactPage = () => {
                   </div>
                   <div>
                     <span className="text-[10px] uppercase tracking-wider text-zinc-400 block font-medium">
-                      Reservations & Inquiries
+                      Email Address
                     </span>
                     <span className="text-base font-semibold text-white group-hover:text-luxury-gold transition-colors">
-                      reservations@everestlimo.com
+                      202322abl@gmail.com
                     </span>
                     <p className="text-xs text-zinc-400 mt-0.5">
-                      Fast email response for quotations, corporate billing, and receipts.
+                      Fast email response for quotes, itineraries, and corporate billing.
                     </p>
                   </div>
                 </a>
@@ -121,13 +146,13 @@ const ContactPage = () => {
                   </div>
                   <div>
                     <span className="text-[10px] uppercase tracking-wider text-zinc-400 block font-medium">
-                      Headquarters & Coverage
+                      Head Office &amp; Service Area
                     </span>
-                    <span className="text-sm font-semibold text-white">
-                      Harrisburg, Pennsylvania
+                    <span className="text-sm font-semibold text-white block">
+                      1039 E Cherry Street, Palmyra, PA 17078
                     </span>
                     <p className="text-xs text-zinc-400 mt-0.5">
-                      Serving PA, NY, NJ, and Washington D.C., with 24/7 airport connections.
+                      Serving Hershey, Harrisburg, Lancaster, Lebanon, and long-distance PA, NY, NJ, MD &amp; Washington D.C.
                     </p>
                   </div>
                 </div>
@@ -138,23 +163,23 @@ const ContactPage = () => {
                   </div>
                   <div>
                     <span className="text-[10px] uppercase tracking-wider text-zinc-400 block font-medium">
-                      Operating Hours
+                      Reservations &amp; Availability
                     </span>
                     <span className="text-sm font-semibold text-white">
-                      24 Hours / 7 Days a Week
+                      Advance Private Reservations
                     </span>
                     <p className="text-xs text-zinc-400 mt-0.5">
-                      Continuous dispatch coverage for early-morning flights and late-night arrivals.
+                      Book in advance for scheduled airport pickups, corporate travel, and special occasions.
                     </p>
                   </div>
                 </div>
               </div>
 
-              {/* Supporting Chauffeur Visual */}
+              {/* Supporting SUV Visual */}
               <div className="rounded-2xl overflow-hidden border border-luxury-border shadow-2xl relative">
                 <img
-                  src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1000&q=85"
-                  alt="Everest Executive Chauffeur"
+                  src="/images/custom/fleet-escalade-front.webp"
+                  alt="Everest Executive Limo LLC Black Luxury SUV"
                   className="w-full h-52 object-cover object-center filter brightness-90"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4">
@@ -248,8 +273,7 @@ const ContactPage = () => {
                         name="phone"
                         value={formData.phone}
                         onChange={handleChange}
-                        placeholder="+977
-                  "
+                        placeholder="(929) 403-7867"
                         className="w-full px-4 py-3 rounded-xl bg-luxury-surface border border-luxury-border text-white text-sm focus:outline-none focus:border-luxury-gold transition-colors"
                       />
                     </div>

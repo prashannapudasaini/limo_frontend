@@ -66,7 +66,7 @@ const LuxuryConciergeChat = () => {
         ...prev,
         {
           role: 'assistant',
-          content: 'Thank you for reaching out. Our dispatch and concierge team is available at +1 (717) 555-0199 or reservations@everestlimo.com. You can also submit a direct quote enquiry at any time.'
+          content: 'Thank you for reaching out. Our dispatch and concierge team is available at +1 (929) 403-7867 or 202322abl@gmail.com. You can also submit a direct quote enquiry at any time.'
         }
       ]);
       setSuggestedActions(["Request a Quote", "Contact Team"]);

@@ -361,6 +361,22 @@ export const getActivityLogs = async () => {
   return response.data;
 };
 
+// ================= POST-TRIP GRATUITY & RECEIPT =================
+export const getBookingByReference = async (referenceCode) => {
+  const response = await api.get(`/bookings/${encodeURIComponent(referenceCode)}`);
+  return response.data;
+};
+
+export const getBookingReceipt = async (referenceCode) => {
+  const response = await api.get(`/bookings/${encodeURIComponent(referenceCode)}/receipt`);
+  return response.data;
+};
+
+export const submitPostTripGratuity = async (referenceCode, data) => {
+  const response = await api.post(`/bookings/${encodeURIComponent(referenceCode)}/gratuity`, data);
+  return response.data;
+};
+
 // ================= CONCIERGE CHAT =================
 export const chatWithConcierge = async (message, history = []) => {
   try {
@@ -369,7 +385,7 @@ export const chatWithConcierge = async (message, history = []) => {
   } catch {
     return {
       reply:
-        'Welcome to Everest Executive Limousine. We provide executive chauffeur transportation and airport transfers for MDT, PHL, JFK, LGA, and EWR. For immediate assistance or bespoke bookings, please call our 24/7 Dispatch line at +1 (717) 555-0199 or submit an online quote request.',
+        'Welcome to Everest Executive Limo LLC. We provide private black luxury 2025 Lincoln Navigator L transportation across Hershey, Harrisburg, Lancaster, Lebanon, and airports MDT, PHL, JFK, LGA, EWR, BWI, and DCA. Call or WhatsApp us at +1 (929) 403-7867.',
     };
   }
 };

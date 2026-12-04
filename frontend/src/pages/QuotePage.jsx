@@ -66,11 +66,11 @@ const QuotePage = () => {
                 </p>
 
                 <a
-                  href="tel:+17175550199"
+                  href="tel:+19294037867"
                   className="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl bg-luxury-gold text-luxury-bg font-semibold text-xs tracking-wider uppercase hover:bg-luxury-goldHover transition-colors shadow-luxury-gold"
                 >
                   <Phone className="w-4 h-4" />
-                  <span>Call (717) 555-0199</span>
+                  <span>Call (929) 403-7867</span>
                 </a>
               </div>
 

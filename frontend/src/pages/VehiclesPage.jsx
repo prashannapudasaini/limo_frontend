@@ -7,218 +7,27 @@ import VehicleComparisonDrawer from '../components/vehicles/VehicleComparisonDra
 
 const VEHICLES_DATABASE = [
   {
-    id: 'mercedes-s580',
-    name: 'Mercedes-Benz S580 4MATIC',
-    category: 'Executive Sedan',
-    tagline: 'Flagship Luxury Chauffeur Sedan',
-    passengers: 3,
-    baggage: 3,
-    priceFlat: 195,
-    priceHourly: 115,
-    priceDisplay: 'From $195 Flat • $115/hr',
-    image: '/images/custom/fleet-sedan.webp',
-    legroom: '42.5 in Executive Lounge',
-    noiseLevel: '< 61 dB Acoustic Glass',
-    amenities: ['In-Cabin Wi-Fi 6', 'Nappa Leather Recliners', 'Fiji® Water', 'Acoustic Glass'],
-    seoKeywords: 'Mercedes-Benz S580 chauffeur, executive sedan airport transfer MDT PHL JFK',
-    description: 'The pinnacle of executive ground travel. Acoustically isolated cabin with dual-zone climate controls, rear heated reclining seating, and dedicated high-speed mobile connectivity.'
-  },
-  {
-    id: 'cadillac-escalade-esv',
-    name: 'Cadillac Escalade ESV Platinum',
-    category: 'Luxury SUV',
-    tagline: 'Commanding Long-Wheelbase Executive SUV',
-    passengers: 6,
-    baggage: 6,
-    priceFlat: 265,
-    priceHourly: 145,
-    priceDisplay: 'From $265 Flat • $145/hr',
-    image: '/images/custom/fleet-escalade-front.webp',
-    legroom: '44.0 in ESV Long Wheelbase',
-    noiseLevel: '< 63 dB Acoustic Cabin',
-    amenities: ['Extended Trunk Luggage Hold', 'Ventilated Captain Chairs', '110V Laptop Power', 'Privacy Tint'],
-    seoKeywords: 'Cadillac Escalade ESV luxury SUV, airport limo service PA NY NJ, VIP delegation transport',
-    description: 'Unrivaled road presence and generous cargo space. Extended wheelbase fits 6 full-size check-in bags plus carry-ons effortlessly while passengers recline in leather captain chairs.'
-  },
-  {
     id: 'lincoln-navigator-l',
-    name: 'Lincoln Navigator L Reserve',
+    name: '2025 Lincoln Navigator L',
     category: 'Luxury SUV',
-    tagline: 'Presidential Extended-Length SUV',
+    tagline: 'Spacious. Stylish. Versatile.',
     passengers: 6,
     baggage: 6,
-    priceFlat: 255,
-    priceHourly: 140,
-    priceDisplay: 'From $255 Flat • $140/hr',
+    priceFlat: 250,
+    priceHourly: 125,
+    priceDisplay: '$125/hr • From $250 Airport Transfer',
     image: '/images/custom/fleet-suv.webp',
-    legroom: '43.8 in Extended Cabin',
+    legroom: '43.8 in Extended Luxury Cabin',
     noiseLevel: '< 62 dB Whisper Quiet',
-    amenities: ['Perfect Position Seating', 'Revel Ultima Audio', 'Panoramic Vista Roof', 'Wi-Fi Hotspot'],
-    seoKeywords: 'Lincoln Navigator L limousine, private airport chauffeur Harrisburg Philadelphia',
-    description: 'Refined American craftsmanship. Features Whisper Quiet acoustic technology, multi-contour massaging seats, and class-leading cargo capacity for seamless airport logistics.'
-  },
-  {
-    id: 'bmw-760i-xdrive',
-    name: 'BMW 760i xDrive Executive',
-    category: 'Executive Sedan',
-    tagline: 'Precision German Engineering & Comfort',
-    passengers: 3,
-    baggage: 3,
-    priceFlat: 195,
-    priceHourly: 115,
-    priceDisplay: 'From $195 Flat • $115/hr',
-    image: '/images/custom/service-corporate.webp',
-    legroom: '42.8 in Rear Executive Lounge',
-    noiseLevel: '< 60 dB Dual Acoustic Panes',
-    amenities: ['Executive Rear Lounge', 'Sky Lounge LED Roof', 'Bowers & Wilkins Sound', 'Fast USB-C'],
-    seoKeywords: 'BMW 7 Series chauffeur service, corporate executive car service Pennsylvania',
-    description: 'Dynamic elegance for corporate roadshows and executive arrivals. The spacious rear compartment provides executive lounge seating, rear touchscreen controls, and serene acoustic damping.'
-  },
-  {
-    id: 'mercedes-sprinter-jet',
-    name: 'Mercedes-Benz Sprinter Jet Van',
-    category: 'Jet Sprinter / Van',
-    tagline: 'Private Aviation Cabin on Wheels',
-    passengers: 14,
-    baggage: 14,
-    priceFlat: 395,
-    priceHourly: 225,
-    priceDisplay: 'From $395 Flat • $225/hr',
-    image: '/images/custom/service-chauffeur.webp',
-    legroom: '6\'4" Standing Headroom',
-    noiseLevel: '< 64 dB Partition Isolated',
-    amenities: ['6\'4" Standing Height', '43" 4K Smart Media Monitor', 'Executive Worktables', 'Partition'],
-    seoKeywords: 'Mercedes Sprinter jet van rental, luxury corporate van charter, board of directors shuttle',
-    description: 'Tailored for corporate boards, executive delegations, and discerning VIP groups. Offers standing headroom, leather captain chairs, HDMI conference monitors, and a dedicated rear cargo bay.'
-  },
-  {
-    id: 'lincoln-mkt-stretch',
-    name: 'Lincoln MKT Presidential Stretch',
-    category: 'Stretch Limousine',
-    tagline: 'Timeless Prestigious Limousine',
-    passengers: 10,
-    baggage: 6,
-    priceFlat: 350,
-    priceHourly: 185,
-    priceDisplay: 'From $350 Flat • $185/hr',
-    image: '/images/custom/hero-jet-limo.webp',
-    legroom: 'Presidential J-Lounge',
-    noiseLevel: '< 60 dB Full Partition',
-    amenities: ['Fiber-Optic Starlight Ceiling', 'Champagne Beverage Console', 'Full Privacy Partition', 'Surround Sound'],
-    seoKeywords: 'Lincoln stretch limousine rental, wedding limo PA NY NJ, VIP gala celebration limousine',
-    description: 'Unforgettable arrivals for black-tie galas, weddings, and executive milestone celebrations. Custom J-lounge leather seating, fiber-optic starlight ceiling, and deep privacy-tinted glass.'
-  },
-  {
-    id: 'chevrolet-suburban-premier',
-    name: 'Chevrolet Suburban Premier',
-    category: 'Luxury SUV',
-    tagline: 'High-Capacity Executive Workhorse',
-    passengers: 7,
-    baggage: 7,
-    priceFlat: 235,
-    priceHourly: 130,
-    priceDisplay: 'From $235 Flat • $130/hr',
-    image: '/images/custom/fleet-suv.webp',
-    legroom: '42.0 in Extended Cabin',
-    noiseLevel: '< 64 dB Acoustic Glass',
-    amenities: ['Max Cargo Volume', 'Magnetic Ride Control', 'Tri-Zone Climate', 'Device Power Strip'],
-    seoKeywords: 'Chevrolet Suburban executive chauffeur, private airport transport Harrisburg MDT',
-    description: 'The preferred choice for corporate roadshow teams and multi-passenger airport departures. Delivers consistent ride smoothness, expansive third-row legroom, and cavernous trunk volume.'
-  },
-  {
-    id: 'cadillac-ct6-luxury',
-    name: 'Cadillac CT6 Twin-Turbo',
-    category: 'Executive Sedan',
-    tagline: 'Sleek Corporate Chauffeur Sedan',
-    passengers: 3,
-    baggage: 3,
-    priceFlat: 185,
-    priceHourly: 105,
-    priceDisplay: 'From $185 Flat • $105/hr',
-    image: '/images/custom/fleet-sedan.webp',
-    legroom: '40.4 in Executive Rear',
-    noiseLevel: '< 62 dB Bose Active Noise Cancel',
-    amenities: ['Bose Panaray 34-Speaker Audio', 'Rear Sunshades', 'Quad-Zone Climate', 'Pure Leather'],
-    seoKeywords: 'Cadillac CT6 corporate car service, executive chauffeur Pennsylvania New York',
-    description: 'Understated luxury with modern technological appointments. Ideal for single business travelers traveling between Harrisburg, Philadelphia, New York City, and Washington D.C.'
-  },
-  {
-    id: 'gmc-yukon-denali-xl',
-    name: 'GMC Yukon Denali XL Ultimate',
-    category: 'Luxury SUV',
-    tagline: 'Opulent High-Profile Passenger SUV',
-    passengers: 6,
-    baggage: 6,
-    priceFlat: 245,
-    priceHourly: 135,
-    priceDisplay: 'From $245 Flat • $135/hr',
-    image: '/images/custom/fleet-escalade-front.webp',
-    legroom: '43.5 in High-Roof Executive',
-    noiseLevel: '< 63 dB QuietTuning Tech',
-    amenities: ['Alpine Umber Leather', 'Dual Rear Touchscreens', 'Air Ride Adaptive Suspension', 'Wi-Fi 6'],
-    seoKeywords: 'GMC Yukon Denali XL limousine service, luxury airport SUV transfer EWR JFK PHL',
-    description: 'First-class luxury with commanding capability. Hand-stitched full-grain leather, power-folding captain chairs, and an extended chassis that guarantees zero luggage compromises.'
-  },
-  {
-    id: 'mercedes-metris-vip',
-    name: 'Mercedes-Benz Metris VIP Shuttle',
-    category: 'Jet Sprinter / Van',
-    tagline: 'Compact Executive Group Transporter',
-    passengers: 7,
-    baggage: 7,
-    priceFlat: 285,
-    priceHourly: 165,
-    priceDisplay: 'From $285 Flat • $165/hr',
-    image: '/images/custom/service-chauffeur.webp',
-    legroom: 'Conference Face-to-Face Cabin',
-    noiseLevel: '< 64 dB Luxury Passenger Van',
-    amenities: ['Conference-Style Seating', 'Dual Electric Sliding Doors', 'Dedicated Luggage Bay', 'Wi-Fi'],
-    seoKeywords: 'Mercedes Metris executive shuttle, FBO private aviation tarmac van, small group chauffeur',
-    description: 'The agile executive group solution. Easily navigates crowded airport terminals and private aviation hangars with conference-style face-to-face leather seating.'
-  },
-  {
-    id: 'chrysler-300-stretch',
-    name: 'Chrysler 300 Super-Stretch',
-    category: 'Stretch Limousine',
-    tagline: 'Bold Modern Milestone Limousine',
-    passengers: 12,
-    baggage: 8,
-    priceFlat: 375,
-    priceHourly: 195,
-    priceDisplay: 'From $375 Flat • $195/hr',
-    image: '/images/custom/service-events.webp',
-    legroom: '12-Passenger Extended Lounge',
-    noiseLevel: '< 61 dB Privacy Partition',
-    amenities: ['Color-Changing Neon Lights', 'Mirrored Starlight Ceiling', 'High-Output Subwoofers', 'Bar Console'],
-    seoKeywords: 'Chrysler 300 stretch limousine rental, prom and wedding limo PA NY NJ, VIP party limousine',
-    description: 'Sophisticated exterior lines with a celebratory interior lounge. Built for larger milestone parties, wedding entourages, and high-profile entertainment arrivals.'
-  },
-  {
-    id: 'executive-mini-coach',
-    name: 'Executive Luxury Mini Coach',
-    category: 'Executive Coach',
-    tagline: 'First-Class Executive Group Shuttle',
-    passengers: 24,
-    baggage: 24,
-    priceFlat: 550,
-    priceHourly: 275,
-    priceDisplay: 'From $550 Flat • $275/hr',
-    image: '/images/custom/airport-tarmac.webp',
-    legroom: 'First-Class Coach Pitch (38 in)',
-    noiseLevel: '< 65 dB Commercial Tour Grade',
-    amenities: ['High-Back Leather Recliners', 'Overhead Parcel Racks', 'PA Sound System', 'Underfloor Cargo Hold'],
-    seoKeywords: 'Executive mini coach rental, corporate event shuttle transportation Mid-Atlantic, delegation bus',
-    description: 'The ultimate group mobility asset for corporate conferences, university symposiums, airport tarmac transfers, and large delegation charters with massive luggage requirements.'
+    amenities: ['Up to 6 Passengers', 'Extended Luggage Hold', 'Tri-Zone Climate Control', 'Privacy Glass'],
+    seoKeywords: '2025 Lincoln Navigator L, black luxury SUV Hershey Harrisburg Lancaster Lebanon MDT PHL JFK',
+    description: 'Our black 2025 Lincoln Navigator L offers spacious comfort for groups of up to six passengers. Whether you’re traveling for business, heading to the airport, or attending a special occasion, enjoy luxury transportation without compromise.'
   }
 ];
 
 const CATEGORIES = [
   'All Vehicles',
-  'Executive Sedan',
-  'Luxury SUV',
-  'Stretch Limousine',
-  'Jet Sprinter / Van',
-  'Executive Coach'
+  'Luxury SUV'
 ];
 
 const VehiclesPage = () => {
@@ -238,7 +47,7 @@ const VehiclesPage = () => {
     if (metaDesc) {
       metaDesc.setAttribute(
         "content",
-        "Explore Everest Executive Limousine's luxury fleet of 12+ premium vehicles. Featuring Mercedes-Benz S-Class, Cadillac Escalade ESV, jet sprinters, and stretch limos with transparent pricing, passenger capacity, and instant online booking."
+        "Travel in our black 2025 Lincoln Navigator L with Everest Executive Limo LLC. Spacious comfort for up to 6 passengers across Hershey, Harrisburg, Lancaster, Lebanon, and airports MDT, PHL, JFK, LGA, EWR, BWI, DCA."
       );
     }
 
@@ -252,10 +61,10 @@ const VehiclesPage = () => {
       script.textContent = JSON.stringify({
         "@context": "https://schema.org",
         "@type": "AutoRental",
-        "name": "Everest Executive Limousine Vehicles",
-        "image": "https://everestexecutivelimo.com/images/custom/hero-jet-limo.webp",
-        "description": "Executive chauffeur transportation, airport transfers, Cadillac Escalade ESV, and Mercedes-Benz S-Class rentals in PA, NY, NJ, and Washington D.C.",
-        "telephone": "+1-717-555-0199",
+        "name": "Everest Executive Limo LLC — 2025 Lincoln Navigator L",
+        "image": "https://everestexecutivelimo.com/images/custom/fleet-suv.webp",
+        "description": "Private black 2025 Lincoln Navigator L luxury SUV transportation for up to 6 passengers in PA, NY, NJ, MD, and Washington D.C.",
+        "telephone": "+1-929-403-7867",
         "priceRange": "$$$$",
         "areaServed": ["Pennsylvania", "New York", "New Jersey", "Washington D.C."],
         "makesOffer": VEHICLES_DATABASE.map(veh => ({
@@ -322,11 +131,11 @@ const VehiclesPage = () => {
     <div className="bg-[#0B0B0C] bg-aurora-glow text-white min-h-screen relative">
       {/* 1. On-Page SEO Hero */}
       <PageHero
-        eyebrow="EXECUTIVE LUXURY VEHICLES"
-        title="Curated Chauffeur Fleet."
-        subtitle="Explore our fleet of immaculate sedans, long-wheelbase SUVs, jet sprinters, and presidential stretch limousines. Transparent flat rates, verified passenger & baggage capacities, and instant online reservations."
-        breadcrumb={[{ name: "Vehicles" }]}
-        backgroundImage="/images/custom/fleet-escalade-front.webp"
+        eyebrow="2025 LINCOLN NAVIGATOR L • BLACK LUXURY SUV"
+        title="Spacious. Stylish. Versatile."
+        subtitle="Our black 2025 Lincoln Navigator L offers spacious comfort for groups of up to six passengers. Whether you’re traveling for business, heading to the airport, or attending a special occasion, enjoy luxury transportation without compromise."
+        breadcrumb={[{ name: "Fleet" }]}
+        backgroundImage="/images/custom/fleet-suv.webp"
       />
 
       {/* 2. Search, Filter & Live Counter Strip */}
@@ -549,52 +358,75 @@ const VehiclesPage = () => {
       {/* 5. Chauffeur Standards & Discretion Protocol Section */}
       <ChauffeurStandardsSection />
 
-      {/* 6. On-Page SEO Comprehensive Ground Transportation Guide & FAQs */}
+      {/* 6. 2025 Lincoln Navigator L Rate & Executive Standards */}
       <section className="py-16 md:py-24 bg-[#0E0E12] border-t border-[#202026] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mb-12">
-            <span className="text-[11px] sm:text-xs uppercase tracking-[0.3em] font-semibold text-[#C5A46D] block mb-2">
-              EXECUTIVE GROUND TRANSPORTATION GUIDE & REVIEWS
-            </span>
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-white mb-4">
-              How to Choose the Right Chauffeur Vehicle for Your Journey
-            </h2>
-            <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-              At Everest Executive Limousine, our fleet is meticulously maintained and inspected daily. Whether coordinating an individual airport transfer to Philadelphia International Airport (PHL) or John F. Kennedy International Airport (JFK), or orchestrating multi-car motorcades for corporate roadshows across Pennsylvania, New York, New Jersey, and Washington D.C., our luxury vehicles provide uncompromising safety, acoustic quietness, and executive discretion.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-[#141418] border border-[#26262E] rounded-2xl p-6 space-y-3">
-              <h3 className="font-serif text-lg text-white font-medium">
-                Executive Sedans for Solo & Executive Travel
-              </h3>
-              <p className="text-xs text-zinc-400 leading-relaxed">
-                Our <strong>Mercedes-Benz S580</strong> and <strong>BMW 760i</strong> sedans accommodate up to 3 passengers with 3 pieces of luggage. Equipped with rear executive recliner controls, acoustic double-pane glass, and dedicated Wi-Fi, they are ideal for financial roadshows and fast airport connections.
-              </p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Rate & Policy Card */}
+            <div className="lg:col-span-5 bg-[#141418] border border-[#C5A46D]/50 rounded-3xl p-8 space-y-5 shadow-2xl">
+              <div>
+                <span className="text-[11px] uppercase tracking-[0.25em] font-semibold text-[#C5A46D] block mb-1">
+                  2025 LINCOLN NAVIGATOR L
+                </span>
+                <h2 className="font-serif text-3xl text-white">
+                  Rate: $125 per hour
+                </h2>
+                <p className="text-xs text-zinc-400 mt-1">
+                  Up to 6 passengers &bull; Advance private reservations
+                </p>
+              </div>
+              <ul className="space-y-3 text-xs sm:text-sm text-zinc-300 border-t border-[#24242C] pt-4">
+                <li className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-[#C5A46D] shrink-0 mt-0.5" />
+                  <span>A 3-hour minimum reservation applies.</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-[#C5A46D] shrink-0 mt-0.5" />
+                  <span>Additional hours are billed in 30-minute increments.</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-[#C5A46D] shrink-0 mt-0.5" />
+                  <span>Travel time to and from the garage is charged.</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-[#C5A46D] shrink-0 mt-0.5" />
+                  <span>A 20% gratuity is added to hourly charter bookings.</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-[#C5A46D] shrink-0 mt-0.5" />
+                  <span>Tolls, parking, and applicable fees are not included.</span>
+                </li>
+              </ul>
+              <Link
+                to="/booking"
+                className="inline-flex items-center justify-center gap-2 w-full py-3.5 rounded-xl bg-[#C5A46D] hover:bg-[#D5B982] text-[#0B0B0C] font-bold text-xs uppercase tracking-wider transition-all"
+              >
+                <span>Book My Ride</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
 
-            <div className="bg-[#141418] border border-[#26262E] rounded-2xl p-6 space-y-3">
-              <h3 className="font-serif text-lg text-white font-medium">
-                Luxury SUVs for Families & Business Delegations
-              </h3>
-              <p className="text-xs text-zinc-400 leading-relaxed">
-                Featuring the <strong>Cadillac Escalade ESV Platinum</strong> and <strong>Lincoln Navigator L</strong>, our extended SUVs comfortably seat up to 6 passengers with 6 large check-in bags. Extended wheelbases guarantee ample legroom and generous cargo holds for winter travel and international flights.
+            {/* Executive Messaging */}
+            <div className="lg:col-span-7 bg-[#141418] border border-[#26262E] rounded-3xl p-8 sm:p-10 space-y-5">
+              <span className="text-[11px] sm:text-xs uppercase tracking-[0.3em] font-semibold text-[#C5A46D] block">
+                LUXURY GROUND TRANSPORTATION FOR PROFESSIONALS
+              </span>
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-white leading-tight">
+                Executive transportation designed for efficiency, privacy, and professionalism.
+              </h2>
+              <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                Your business schedule demands more than just a ride — it requires dependable, discreet, and detail-oriented service. Everest Executive Limo LLC provides refined transportation for corporate meetings, conferences, business travel, and airport transfers.
               </p>
-            </div>
-
-            <div className="bg-[#141418] border border-[#26262E] rounded-2xl p-6 space-y-3">
-              <h3 className="font-serif text-lg text-white font-medium">
-                Jet Sprinters & Stretch Limousines for VIP Events
-              </h3>
-              <p className="text-xs text-zinc-400 leading-relaxed">
-                For corporate board summits, galas, and weddings, our <strong>Mercedes-Benz Sprinter Jet Vans</strong> (up to 14 passengers) and <strong>Lincoln Presidential Stretch Limousines</strong> (up to 10 passengers) deliver standing headroom, presentation monitors, and customized hospitality bars.
+              <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                Whether you’re welcoming a business client, traveling to an important meeting, or preparing for a high-stakes presentation, our professional chauffeur service and luxury 2025 Lincoln Navigator L help you arrive comfortably and on time.
+              </p>
+              <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                With personalized service, attention to detail, and a commitment to punctuality, Everest Executive Limo LLC delivers a seamless, professional travel experience across Hershey, Harrisburg, Lancaster, Lebanon, and airports MDT, PHL, JFK, LGA, EWR, BWI, and DCA.
               </p>
             </div>
           </div>
         </div>
       </section>
-
       {/* 7. Bottom Reservation Banner */}
       <section className="py-16 md:py-20 bg-[#151518] border-t border-[#24242C] text-center">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -602,22 +434,22 @@ const VehiclesPage = () => {
             Ready to Experience First-Class Chauffeur Service?
           </h2>
           <p className="text-xs sm:text-sm text-zinc-400 max-w-lg mx-auto mb-6">
-            Select your preferred executive vehicle and reserve your transfer online in under two minutes with guaranteed flat rates.
+            Reserve our black 2025 Lincoln Navigator L online in minutes with transparent pricing.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Link
               to="/booking"
               className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#C5A46D] text-[#0B0B0C] font-semibold text-xs uppercase tracking-wider hover:bg-[#D5B982] transition-all shadow-luxury-gold"
             >
-              <span>Instant Online Reservation</span>
+              <span>Book My Ride</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
             <a
-              href="tel:+17175550199"
+              href="tel:+19294037867"
               className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white/5 border border-white/20 text-white font-medium text-xs tracking-wider hover:bg-white/10 transition-all"
             >
               <Phone className="w-3.5 h-3.5 text-[#C5A46D]" />
-              <span>24/7 Dispatch: (717) 555-0199</span>
+              <span>Call Now: (929) 403-7867</span>
             </a>
           </div>
         </div>

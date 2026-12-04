@@ -23,9 +23,9 @@ const Footer = () => {
                 Request Your Ride <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
             </Link>
-            <a href="tel:+17175550199">
+            <a href="tel:+19294037867">
               <Button size="md" variant="secondary" className="w-full sm:w-auto">
-                <Phone className="w-4 h-4 mr-2 text-[#C5A46D]" /> (717) 555-0199
+                <Phone className="w-4 h-4 mr-2 text-[#C5A46D]" /> (929) 403-7867
               </Button>
             </a>
           </div>
@@ -58,19 +58,19 @@ const Footer = () => {
             <div className="pt-2 space-y-2 text-xs">
               <div className="flex items-center gap-2 text-white">
                 <Phone className="w-3.5 h-3.5 text-[#C5A46D]" />
-                <a href="tel:+17175550199" className="hover:text-[#C5A46D] transition-colors font-medium">
-                  +1 (717) 555-0199 (24/7 Dispatch)
+                <a href="tel:+19294037867" className="hover:text-[#C5A46D] transition-colors font-medium">
+                  +1 (929) 403-7867 (Call / WhatsApp)
                 </a>
               </div>
               <div className="flex items-center gap-2 text-white">
                 <Mail className="w-3.5 h-3.5 text-[#C5A46D]" />
-                <a href="mailto:reservations@everestlimo.com" className="hover:text-[#C5A46D] transition-colors">
-                  reservations@everestlimo.com
+                <a href="mailto:202322abl@gmail.com" className="hover:text-[#C5A46D] transition-colors">
+                  202322abl@gmail.com
                 </a>
               </div>
               <div className="flex items-center gap-2 text-zinc-400">
                 <MapPin className="w-3.5 h-3.5 text-[#C5A46D]" />
-                <span>Harrisburg, PA — Serving PA, NY, NJ & Washington D.C.</span>
+                <span>1039 E Cherry Street, Palmyra, PA 17078</span>
               </div>
             </div>
 

@@ -19,7 +19,7 @@ const FloatingVipBar = () => {
 
   const handleCopy = (e) => {
     e.preventDefault();
-    navigator.clipboard.writeText('+17175550199');
+    navigator.clipboard.writeText('+19294037867');
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -38,12 +38,12 @@ const FloatingVipBar = () => {
         </span>
 
         <a
-          href="tel:+17175550199"
+          href="tel:+19294037867"
           className="flex items-center gap-2 text-xs font-medium tracking-wide hover:text-[#C5A46D] transition-colors"
         >
           <Phone className="w-3.5 h-3.5 text-[#C5A46D] group-hover:rotate-12 transition-transform" />
           <span className="hidden sm:inline text-zinc-300 text-[11px] uppercase tracking-wider">24/7 Dispatch:</span>
-          <span className="font-semibold text-white tracking-wider">(717) 555-0199</span>
+          <span className="font-semibold text-white tracking-wider">(929) 403-7867</span>
         </a>
 
         <button

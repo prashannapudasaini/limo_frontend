@@ -261,11 +261,11 @@ const Navbar = () => {
             </Link>
 
             <a
-              href="tel:+17175550199"
+              href="tel:+19294037867"
               className="flex items-center justify-center gap-2 py-3 rounded-xl border border-zinc-800 text-xs text-zinc-300 hover:text-[#C5A46D] transition-colors"
             >
               <Phone className="w-3.5 h-3.5 text-[#C5A46D]" />
-              <span>24/7 Dispatch: (717) 555-0199</span>
+              <span>24/7 Dispatch: (929) 403-7867</span>
             </a>
           </div>
         </div>

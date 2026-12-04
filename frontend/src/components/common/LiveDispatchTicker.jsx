@@ -24,11 +24,11 @@ const LiveDispatchTicker = () => {
         <div className="flex items-center gap-3 shrink-0">
           <span className="text-zinc-500 hidden sm:inline">Priority Concierge Desk:</span>
           <a
-            href="tel:+17175550199"
+            href="tel:+19294037867"
             className="flex items-center gap-1.5 font-bold text-[#C5A46D] hover:text-[#D5B982] transition-colors"
           >
             <Phone className="w-3 h-3 text-[#C5A46D]" />
-            <span>(717) 555-0199</span>
+            <span>(929) 403-7867</span>
           </a>
         </div>
       </div>

@@ -45,7 +45,7 @@ const MobileVipDock = () => {
 
         {/* 4. 24/7 Call Dispatch */}
         <a
-          href="tel:+17175550199"
+          href="tel:+19294037867"
           className="flex flex-col items-center justify-center p-1.5 text-emerald-400 hover:text-emerald-300 transition-colors"
         >
           <div className="relative">

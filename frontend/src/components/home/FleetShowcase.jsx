@@ -4,21 +4,11 @@ import { Users, Briefcase, ArrowRight, Sparkles } from 'lucide-react';
 
 const fleetCards = [
   {
-    id: 'sedan',
-    name: 'Executive Sedan',
-    exteriorImage: '/images/custom/fleet-sedan.webp',
-    cabinImage: '/images/custom/why-passenger.webp',
-    cabinFeature: 'First-Class Nappa Leather Recliners • Acoustic Isolation',
-    passengers: 3,
-    luggage: 3,
-    link: '/fleet'
-  },
-  {
     id: 'suv',
-    name: 'Luxury SUV',
+    name: '2025 Lincoln Navigator L',
     exteriorImage: '/images/custom/fleet-suv.webp',
-    cabinImage: '/images/custom/service-events.webp',
-    cabinFeature: 'VIP Executive Staging • Extended Wheelbase Legroom',
+    cabinImage: '/images/custom/fleet-escalade-front.webp',
+    cabinFeature: 'Spacious. Stylish. Versatile. • $125/hr (3-Hour Minimum)',
     passengers: 6,
     luggage: 6,
     link: '/fleet'
@@ -27,7 +17,6 @@ const fleetCards = [
 
 const FleetShowcase = () => {
   const [activeViews, setActiveViews] = useState({
-    sedan: 'exterior',
     suv: 'exterior'
   });
 
@@ -63,14 +52,14 @@ const FleetShowcase = () => {
             {/* Editorial Copy */}
             <div className="space-y-4">
               <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.25em] text-[#C5A46D] block">
-                OUR FLEET
+                OUR FLAGSHIP SUV • 2025 LINCOLN NAVIGATOR L
               </span>
               <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-white leading-[1.12]">
-                Travel in a Class<br />
-                of Its Own
+                Spacious. Stylish.<br />
+                Versatile.
               </h2>
               <p className="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-lg font-normal">
-                Our fleet of premium vehicles offers the perfect combination of luxury, comfort, and reliability. Choose the vehicle that fits your journey.
+                Our black 2025 Lincoln Navigator L offers spacious comfort for groups of up to six passengers. Whether you’re traveling for business, heading to the airport, or attending a special occasion, enjoy luxury transportation without compromise.
               </p>
 
               <div className="pt-2">

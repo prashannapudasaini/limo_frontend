@@ -17,6 +17,7 @@ import VehiclesPage from './pages/VehiclesPage';
 import BookingPage from './pages/BookingPage';
 import QuotePage from './pages/QuotePage';
 import ContactPage from './pages/ContactPage';
+import TripReceiptPage from './pages/TripReceiptPage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import TermsPage from './pages/TermsPage';
 import NotFoundPage from './pages/NotFoundPage';
@@ -107,6 +108,8 @@ function App() {
           <Route path="/book-now" element={<Navigate to="/booking" replace />} />
           
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/receipt/:referenceCode" element={<TripReceiptPage />} />
+          <Route path="/trip-complete/:referenceCode" element={<TripReceiptPage />} />
           
           {/* Legal Pages & Aliases */}
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />

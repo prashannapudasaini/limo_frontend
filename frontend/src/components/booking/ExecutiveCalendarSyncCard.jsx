@@ -15,7 +15,7 @@ const ExecutiveCalendarSyncCard = ({ booking, className = '' }) => {
     `PASSENGER: ${booking.full_name || 'Executive Passenger'} (${booking.phone || 'Contact on file'})`,
     booking.flight_number ? `FLIGHT NUMBER: ${booking.flight_number} (${booking.airline || ''}) - Live Radar Monitored` : '',
     `SPECIAL REQUESTS: ${booking.special_requests || 'Standard Executive Service'}`,
-    `DISPATCH HOTLINE: +1 (717) 555-0199 (24/7 Monitored)`
+    `DISPATCH HOTLINE: +1 (929) 403-7867 (24/7 Monitored)`
   ].filter(Boolean).join('\n');
 
   const googleUrl = generateGoogleCalendarUrl({

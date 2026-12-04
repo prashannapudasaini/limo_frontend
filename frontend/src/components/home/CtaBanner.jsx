@@ -49,7 +49,7 @@ const CtaBanner = () => {
           </Link>
 
           <a
-            href="tel:+17175550199"
+            href="tel:+19294037867"
             className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white font-medium text-xs sm:text-sm tracking-wider transition-all duration-200 active:scale-95 backdrop-blur-sm w-full sm:w-auto"
           >
             <Phone className="w-4 h-4 text-luxury-gold" />

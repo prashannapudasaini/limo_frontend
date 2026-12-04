@@ -89,7 +89,7 @@ const PrivacyTermsPage = ({ defaultTab }) => {
               <div>
                 <h3 className="font-serif text-2xl text-luxury-textPrimary mb-3">4. Contact For Privacy Matters</h3>
                 <p>
-                  If you have questions regarding our privacy practices or wish to request the deletion of past quotation records, please email <a href="mailto:reservations@everestlimo.com" className="text-luxury-gold underline">reservations@everestlimo.com</a> or call +1 (717) 555-0199.
+                  If you have questions regarding our privacy practices or wish to request the deletion of past quotation records, please email <a href="mailto:202322abl@gmail.com" className="text-luxury-gold underline">202322abl@gmail.com</a> or call +1 (929) 403-7867.
                 </p>
               </div>
             </div>

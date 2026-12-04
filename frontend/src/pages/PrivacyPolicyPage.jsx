@@ -185,7 +185,7 @@ const PrivacyPolicyPage = () => {
                 <div className="text-xs text-zinc-300 space-y-1">
                   <div><strong>Company:</strong> Everest Executive Limousine</div>
                   <div><strong>Email:</strong> <a href="mailto:privacy@everestlimo.com" className="text-[#C5A46D] hover:underline">privacy@everestlimo.com</a></div>
-                  <div><strong>Telephone:</strong> <a href="tel:+17175550199" className="text-white hover:underline">+1 (717) 555-0199</a></div>
+                  <div><strong>Telephone:</strong> <a href="tel:+19294037867" className="text-white hover:underline">+1 (929) 403-7867</a></div>
                   <div><strong>Location:</strong> Harrisburg, Pennsylvania, United States</div>
                 </div>
               </div>

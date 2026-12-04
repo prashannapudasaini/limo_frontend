@@ -15,12 +15,12 @@ const services = [
     title: "Airport Transfers",
     icon: Plane,
     image: "/images/custom/service-airport.webp",
-    description: "Flawless arrivals and timely departures for all major regional commercial hubs including MDT, PHL, JFK, LGA, and EWR, as well as private aviation FBOs. Your chauffeur monitors flight radar, provides inside baggage-claim meet and greet, and handles all luggage with white-glove care.",
+    description: "Reliable private airport transportation to and from MDT, PHL, JFK, LGA, EWR, BWI, DCA, and regional hubs. Travel comfortably in our black 2025 Lincoln Navigator L with advance reservations and clear pricing.",
     benefits: [
-      "Curbside or inside baggage-claim meet and greet with executive placard",
-      "Complimentary 45-minute flight delay grace period for commercial flights",
-      "Live FlightAware radar flight monitoring for automatic schedule adjustments",
-      "Full assistance with luggage directly to your vehicle's cargo hold"
+      "Direct service to MDT, PHL, JFK, LGA, EWR, BWI, and DCA",
+      "Curbside pickup or inside terminal meet-and-greet by arrangement",
+      "Spacious luggage capacity for up to 6 passengers in our 2025 Lincoln Navigator L",
+      "Advance booking with transparent pricing before confirmation"
     ]
   },
   {
@@ -30,12 +30,12 @@ const services = [
     title: "Corporate Transportation",
     icon: Briefcase,
     image: "/images/custom/service-corporate.webp",
-    description: "Engineered specifically for C-suite executives, board members, and visiting corporate delegations requiring seamless punctuality, mobile office productivity, and absolute discretion between meetings, headquarters, and financial districts.",
+    description: "Luxury ground transportation for professionals. Executive transportation designed for efficiency, privacy, and professionalism across Hershey, Harrisburg, Lancaster, Lebanon, and the Northeast corridor.",
     benefits: [
-      "Strict non-disclosure standards for confidential business conversations",
-      "Quiet acoustic cabins equipped with high-speed charging and in-cabin Wi-Fi",
-      "Multi-stop corporate roadshow coordination and itinerary management",
-      "Direct corporate billing accounts with consolidated travel reporting"
+      "Discreet, punctual chauffeur service in our black 2025 Lincoln Navigator L",
+      "Quiet cabin ideal for calls, preparation, and business travel",
+      "Serving Hershey, Harrisburg, Lancaster, Lebanon, and regional business centers",
+      "Ideal for corporate meetings, conferences, and executive airport transfers"
     ]
   },
   {
@@ -44,13 +44,13 @@ const services = [
     serviceParam: "Private Hourly Chauffeur",
     title: "Private Chauffeur Service",
     icon: Clock,
-    image: "/images/custom/service-chauffeur.webp",
-    description: "Dedicated as-directed hourly service with an immaculate luxury vehicle and professional chauffeur on continuous standby. Depart at your leisure, alter stops dynamically, and experience complete flexibility without parking concerns or rideshare delays.",
+    image: "/images/custom/fleet-escalade-front.webp",
+    description: "Dedicated hourly private chauffeur service at $125/hr (3-hour minimum) in our black 2025 Lincoln Navigator L. Enjoy flexible point-to-point or multi-stop travel tailored to your advance reservation.",
     benefits: [
-      "Chauffeur and vehicle remain exclusively dedicated on-site throughout your booking",
-      "Unlimited spontaneous stops within your reserved hourly charter window",
-      "Eliminates parking headaches, garage walks, and rideshare surge pricing",
-      "Ideal for multi-meeting business schedules, high-end shopping, and evening dining"
+      "$125/hr rate with a 3-hour minimum reservation",
+      "Additional hours billed in convenient 30-minute increments",
+      "Dedicated vehicle and chauffeur for your scheduled itinerary",
+      "Clear terms: garage-to-garage travel time, 20% hourly policy gratuity, tolls/parking separate"
     ]
   },
   {
@@ -59,13 +59,13 @@ const services = [
     serviceParam: "Corporate & Executive Travel",
     title: "Hotel Transfers",
     icon: Building2,
-    image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=85",
-    description: "Seamless door-to-door transportation connecting five-star resorts, premier hotels, and executive corporate residences. From The Hotel Hershey and Center City Philadelphia luxury properties to Manhattan landmark hotels, we ensure arrivals of distinction.",
+    image: "/images/custom/fleet-suv.webp",
+    description: "Seamless door-to-door private SUV transfers connecting premier resorts and hotels in Hershey, Harrisburg, Lancaster, Lebanon, Philadelphia, New York, and Washington D.C.",
     benefits: [
-      "Direct coordinated curbside pickup with hotel front desk and bell concierges",
-      "Executive luggage handling from lobby to vehicle trunk",
-      "Smooth intercity hotel-to-headquarters and hotel-to-airport transfers",
-      "Pre-conditioned climate controls tailored to your preference"
+      "Private luxury transfers to The Hotel Hershey and regional resorts",
+      "Luggage assistance from hotel lobby to our black 2025 Lincoln Navigator L",
+      "Smooth connections between hotels, meetings, and regional airports",
+      "Advance private reservations with clear, upfront trip pricing"
     ]
   },
   {
@@ -74,13 +74,13 @@ const services = [
     serviceParam: "Special Events Transportation",
     title: "Weddings",
     icon: Heart,
-    image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85",
-    description: "Graceful elegance and impeccable presentation for your most cherished celebration. From the bridal party and groomsmen to VIP family members and couple send-offs, our pristine fleet provides timeless photography and peaceful journeys on your special day.",
+    image: "/images/custom/service-events.webp",
+    description: "Refined black-and-gold presentation for weddings, bridal parties, and VIP family transportation in our immaculate 2025 Lincoln Navigator L.",
     benefits: [
-      "Flawlessly detailed luxury sedans, SUVs, and Executive Jet Sprinters",
-      "Courteous chauffeurs in formal executive black attire",
-      "Synchronized schedule coordination with wedding planners and photographers",
-      "Red-carpet staging, chilled sparkling water, and bridal dress assistance"
+      "Spacious black 2025 Lincoln Navigator L seating up to 6 guests",
+      "Professional chauffeur in formal executive attire",
+      "Coordinated arrival and departure timing for your ceremony and reception",
+      "Advance reservations tailored to your wedding day schedule"
     ]
   },
   {
@@ -90,12 +90,12 @@ const services = [
     title: "Special Events & Galas",
     icon: Award,
     image: "/images/custom/service-events.webp",
-    description: "Red-carpet arrivals for milestone galas, charity balls, theatrical openings, sporting championships, and high-profile private celebrations. Arrive refreshed and make an unforgettable statement without traffic or parking stress.",
+    description: "Arrive in comfort and style for galas, concerts, sporting events, and milestone evenings across Central Pennsylvania, Philadelphia, New York, New Jersey, and D.C.",
     benefits: [
-      "Guaranteed priority venue drop-off and staged curbside departures",
-      "Spacious group transportation for up to 14 guests in Executive Jet Sprinters",
-      "In-cabin media, Bluetooth surround audio, and ambient lighting",
-      "Round-trip standby service ensuring immediate departure when you're ready"
+      "Private group comfort for up to 6 passengers in our 2025 Lincoln Navigator L",
+      "Scheduled door-to-door pickup and return without parking stress",
+      "Clean, climate-controlled luxury cabin with privacy glass",
+      "Advance booking with transparent fare details"
     ]
   },
   {
@@ -104,13 +104,13 @@ const services = [
     serviceParam: "Corporate & Executive Travel",
     title: "Long-Distance Travel",
     icon: Compass,
-    image: "/images/custom/fleet-escalade-front.webp",
-    description: "Private, comfortable intercity ground travel connecting Pennsylvania directly with New York City, New Jersey, Washington D.C., and Maryland. Skip crowded Amtrak trains, airport security queues, and regional flight cancellations in total private comfort.",
+    image: "/images/custom/fleet-suv.webp",
+    description: "Private long-distance ground transportation between Pennsylvania (Hershey, Harrisburg, Lancaster, Lebanon) and New York, New Jersey, Maryland, and Washington D.C.",
     benefits: [
-      "Non-stop point-to-point transit on your exact schedule with zero layovers",
-      "Ergonomic Nappa leather seating designed for fatigue-free extended road travel",
-      "Full productivity cabin with Wi-Fi, 110V power, and acoustic noise insulation",
-      "Custom rest-stop and dining preferences coordinated with your chauffeur"
+      "Direct city-to-city travel across PA, NY, NJ, MD, and Washington D.C.",
+      "Comfortable seating for up to 6 passengers in our 2025 Lincoln Navigator L",
+      "No crowded terminals or train transfers — travel on your schedule",
+      "Advance private reservations with clear, itemized pricing"
     ]
   }
 ];
@@ -157,10 +157,10 @@ const ServicesPage = () => {
       {/* 1. Hero */}
       <PageHero
         eyebrow="OUR SERVICES"
-        title="Exceptional Transportation for Every Occasion."
-        subtitle="Explore our comprehensive range of private chauffeur and executive ground transportation services across the Mid-Atlantic."
+        title="Private Luxury SUV Transportation."
+        subtitle="Serving Hershey, Harrisburg, Lancaster, Lebanon, and connecting Pennsylvania with New York, New Jersey, Maryland, and Washington D.C. in our black 2025 Lincoln Navigator L."
         breadcrumb={[{ name: "Services" }]}
-        backgroundImage="/images/custom/hero-jet-limo.webp"
+        backgroundImage="/images/custom/fleet-suv.webp"
       />
 
       {/* 2. Introduction */}
@@ -168,13 +168,13 @@ const ServicesPage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center space-y-4">
             <span className="text-[11px] sm:text-xs uppercase tracking-[0.3em] font-semibold text-[#C5A46D]">
-              UNCOMPROMISED GROUND TRAVEL
+              LUXURY GROUND TRANSPORTATION FOR PROFESSIONALS
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal text-white tracking-tight">
-              Crafted Around Your Schedule and Standards
+              Executive Transportation Designed for Efficiency, Privacy &amp; Professionalism
             </h2>
             <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-normal">
-              Whether you require early-morning airport transfers, full-day corporate roadshow mobility, or dignified wedding arrivals, Everest Executive Limousine delivers consistent reliability and elevated comfort across every mile.
+              Everest Executive Limo LLC provides reliable, safe, and comfortable private transportation in our black 2025 Lincoln Navigator L for up to 6 passengers. Whether you are traveling for corporate meetings, airport transfers (MDT, PHL, JFK, LGA, EWR, BWI, DCA), or special occasions, we deliver dependable advance-reservation service with clear pricing.
             </p>
           </div>
         </div>
@@ -285,10 +285,10 @@ const ServicesPage = () => {
               <ArrowRight className="w-4 h-4" />
             </Link>
             <a
-              href="tel:+17175550199"
+              href="tel:+19294037867"
               className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white font-medium text-xs sm:text-sm tracking-wider transition-all w-full sm:w-auto"
             >
-              <span>Call Dispatch: (717) 555-0199</span>
+              <span>Call Now: (929) 403-7867</span>
             </a>
           </div>
         </div>
