@@ -5,8 +5,8 @@ import { chatWithConcierge } from '../../services/api';
 
 const suggestedPrompts = [
   "What airports do you service?",
-  "What vehicles are available?",
-  "How does quotation work?",
+  "Tell me about your vehicle",
+  "How much is hourly service?",
   "Where are your service areas?"
 ];
 
@@ -15,12 +15,12 @@ const LuxuryConciergeChat = () => {
   const [messages, setMessages] = useState([
     {
       role: 'assistant',
-      content: 'Welcome to Everest Executive Limousine. I am your Executive AI Concierge. How may I assist you with your luxury travel arrangements, fleet selections, or airport transfers today?'
+      content: 'Welcome to Everest Executive Limo LLC. I am your AI Chatbot. How can I help you with our 2025 Lincoln Navigator L, airport transfers, or booking today?'
     }
   ]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
-  const [suggestedActions, setSuggestedActions] = useState(["Request a Quote", "Explore Fleet"]);
+  const [suggestedActions, setSuggestedActions] = useState(["Book My Ride", "View Vehicle"]);
   const [actionUrl, setActionUrl] = useState("/quote");
 
   const messagesEndRef = useRef(null);
@@ -80,7 +80,7 @@ const LuxuryConciergeChat = () => {
     if (action.toLowerCase().includes("quote")) {
       navigate('/quote');
       setIsOpen(false);
-    } else if (action.toLowerCase().includes("fleet")) {
+    } else if (action.toLowerCase().includes("fleet") || action.toLowerCase().includes("vehicle")) {
       navigate('/fleet');
       setIsOpen(false);
     } else if (action.toLowerCase().includes("airport")) {
@@ -102,7 +102,7 @@ const LuxuryConciergeChat = () => {
         <button
           onClick={() => setIsOpen(true)}
           className="group flex items-center gap-2.5 px-4 py-3 rounded-full bg-gradient-to-r from-luxury-surface via-luxury-card to-luxury-surface border border-luxury-gold/50 text-luxury-gold shadow-luxury hover:border-luxury-gold hover:shadow-luxury-glow transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-luxury-gold/50 active:scale-95"
-          aria-label="Open Luxury AI Concierge"
+          aria-label="Open AI Chatbot"
         >
           <div className="w-8 h-8 rounded-full bg-luxury-gold/15 flex items-center justify-center text-luxury-gold relative">
             <Sparkles className="w-4 h-4 animate-pulse" />
@@ -110,10 +110,10 @@ const LuxuryConciergeChat = () => {
           </div>
           <div className="flex flex-col text-left">
             <span className="text-xs font-semibold tracking-wider text-luxury-textPrimary group-hover:text-luxury-gold transition-colors">
-              AI Concierge
+              AI Chatbot
             </span>
             <span className="text-[10px] text-luxury-textSecondary uppercase tracking-wider">
-              Everest Dispatch
+              Ask a Question
             </span>
           </div>
         </button>
@@ -130,10 +130,10 @@ const LuxuryConciergeChat = () => {
               </div>
               <div>
                 <h3 className="text-xs font-semibold tracking-wider uppercase text-luxury-textPrimary">
-                  Executive Concierge
+                  Everest AI Chatbot
                 </h3>
                 <span className="text-[10px] text-emerald-400 flex items-center gap-1 font-medium">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Online & Verified
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Online
                 </span>
               </div>
             </div>
@@ -170,7 +170,7 @@ const LuxuryConciergeChat = () => {
               <div className="flex justify-start">
                 <div className="bg-luxury-card border border-luxury-border rounded-2xl rounded-tl-none px-3.5 py-2.5 text-luxury-textSecondary flex items-center gap-2">
                   <Loader2 className="w-3.5 h-3.5 animate-spin text-luxury-gold" />
-                  <span>Executive Concierge is formulating response...</span>
+                  <span>AI Chatbot is typing...</span>
                 </div>
               </div>
             )}
@@ -220,7 +220,7 @@ const LuxuryConciergeChat = () => {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about fleet, airports, or quote..."
+              placeholder="Ask about our vehicle, airports, or rates..."
               className="flex-1 bg-luxury-card border border-luxury-border rounded-xl px-3 py-2 text-xs text-luxury-textPrimary placeholder-luxury-textMuted focus:outline-none focus:border-luxury-gold/60 focus:ring-1 focus:ring-luxury-gold/50"
             />
             <button

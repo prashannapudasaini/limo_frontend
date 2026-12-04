@@ -52,7 +52,7 @@ const FleetShowcase = () => {
             {/* Editorial Copy */}
             <div className="space-y-4">
               <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.25em] text-[#C5A46D] block">
-                OUR FLAGSHIP SUV • 2025 LINCOLN NAVIGATOR L
+                OUR VEHICLE • 2025 LINCOLN NAVIGATOR L
               </span>
               <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-white leading-[1.12]">
                 Spacious. Stylish.<br />
@@ -68,7 +68,7 @@ const FleetShowcase = () => {
                   className="relative overflow-hidden group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#C5A46D] hover:bg-[#D5B982] text-[#0B0B0C] text-xs font-semibold uppercase tracking-wider transition-all duration-300 shadow-luxury-gold hover:shadow-luxury-glow active:scale-95"
                 >
                   <span className="absolute inset-0 w-1/3 h-full bg-gradient-to-r from-transparent via-white/40 to-transparent -skew-x-12 animate-shimmer pointer-events-none" />
-                  <span className="relative z-10">Explore Our Fleet</span>
+                  <span className="relative z-10">Explore Our Vehicle</span>
                   <ArrowRight className="w-3.5 h-3.5 relative z-10 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
