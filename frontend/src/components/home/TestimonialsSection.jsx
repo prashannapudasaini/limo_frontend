@@ -1,5 +1,9 @@
-import React, { useState } from 'react';
-import { Star, ShieldCheck, CheckCircle2, ChevronLeft, ChevronRight, Award, Quote, MapPin } from 'lucide-react';
+import React, { useState, useRef, useEffect } from 'react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Star, ChevronLeft, ChevronRight, MapPin, Quote, Shield, CheckCircle2, User } from 'lucide-react';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const REVIEWS = [
   {
@@ -10,21 +14,21 @@ const REVIEWS = [
     role: 'VP of Corporate Development',
     company: 'Global BioTech Group',
     rating: 5,
-    quote: 'Flawless corporate transit for our three-day executive board retreat across Philadelphia and New York. Every chauffeur was dressed in full dark attire, impeccably mannered, and arrived 15 minutes ahead of schedule. Everest has become our firm\'s dedicated executive fleet.',
+    quote: 'Flawless corporate transit for our executive meetings across Philadelphia and New York. The chauffeur was dressed in full dark attire, impeccably mannered, and arrived ahead of schedule. The black Lincoln Navigator L provided the perfect environment for confidential discussions.',
     route: 'MDT to Manhattan Financial District',
-    verifiedDate: 'Verified Corporate Transfer'
+    verifiedDate: 'Verified Corporate Transfer',
   },
   {
     id: 2,
-    category: 'fbo',
-    categoryLabel: 'Private Aviation & FBO',
-    author: 'David L.',
-    role: 'Managing Director',
-    company: 'Capital Horizon Equity',
+    category: 'corporate',
+    categoryLabel: 'Corporate & Executive',
+    author: 'Jonathan K.',
+    role: 'Senior Partner & General Counsel',
+    company: 'Mid-Atlantic Legal Group',
     rating: 5,
-    quote: 'The acoustic privacy and onboard Wi-Fi in the Cadillac Escalade allowed our deal team to hold confidential discussions before a critical closing. Chauffeur staging at Atlantic Aviation was coordinated seamlessly with our pilots.',
-    route: 'PHL Atlantic Aviation FBO Staging',
-    verifiedDate: 'Verified FBO Transfer'
+    quote: 'Our team relies on Everest for time-critical travel between Harrisburg, Baltimore, and Washington D.C. The vehicle is pristine, the driver observes strict discretion, and billing is completely transparent with no hidden charges.',
+    route: 'Harrisburg to Washington D.C. Corridor',
+    verifiedDate: 'Verified Corporate Transfer',
   },
   {
     id: 3,
@@ -34,58 +38,36 @@ const REVIEWS = [
     role: 'Executive Travel Director',
     company: 'Enterprise Software Solutions',
     rating: 5,
-    quote: 'Prompt 4:15 AM departure from Hershey for my international departure at JFK. On the return trip, our inbound flight was delayed two hours—Everest\'s automated FlightAware tracking adjusted our staging automatically with zero surge charges.',
-    route: 'Hershey PA to New York JFK Terminal 4',
-    verifiedDate: 'Verified Airport Transfer'
+    quote: 'Prompt early morning departure from Hershey for my international departure at JFK. The 2025 Lincoln Navigator L was immaculate, spacious for luggage, and the chauffeur was professional throughout the journey.',
+    route: 'Hershey PA to New York JFK',
+    verifiedDate: 'Verified Airport Transfer',
   },
   {
     id: 4,
-    category: 'corporate',
-    categoryLabel: 'Corporate & Executive',
-    author: 'Jonathan K.',
-    role: 'Senior Partner & General Counsel',
-    company: 'Mid-Atlantic Legal Group',
-    rating: 5,
-    quote: 'Our litigation team relies exclusively on Everest for time-critical travel between Harrisburg, Baltimore, and Washington D.C. The vehicles are pristine, the drivers observe strict discretion, and billing is completely transparent.',
-    route: 'Harrisburg to Washington D.C. Corridor',
-    verifiedDate: 'Verified Corporate Transfer'
-  },
-  {
-    id: 5,
-    category: 'fbo',
-    categoryLabel: 'Private Aviation & FBO',
+    category: 'long-distance',
+    categoryLabel: 'Long-Distance Travel',
     author: 'Marcus V.',
     role: 'Principal Investor',
     company: 'Private Family Office',
     rating: 5,
-    quote: 'Direct planeside tarmac staging right beside our aircraft stairs. The driver handled our luggage with extreme care and delivered us smoothly to our estate. Unrivaled peace of mind.',
-    route: 'Harrisburg Jet Center (MDT) Planeside',
-    verifiedDate: 'Verified Private Aviation'
-  },
-  {
-    id: 6,
-    category: 'airport',
-    categoryLabel: 'Airport Transfers',
-    author: 'Claire S.',
-    role: 'Director of Operations & Events',
-    company: 'National Healthcare Consortium',
-    rating: 5,
-    quote: 'Coordinated six luxury Sprinters and sedans for our international keynote speakers arriving through Newark (EWR) and Philadelphia (PHL). Every guest commented on the high caliber of chauffeur hospitality.',
-    route: 'EWR & PHL Multi-Hub Coordination',
-    verifiedDate: 'Verified Event Transfer'
+    quote: 'Comfortable long-distance travel from Harrisburg to our estate. The driver handled our luggage with care and the Navigator L provided a smooth, quiet ride. Excellent communication and punctual service.',
+    route: 'Harrisburg to Philadelphia Metro',
+    verifiedDate: 'Verified Long-Distance Transfer',
   }
 ];
 
 const CATEGORIES = [
   { id: 'all', label: 'All Reviews' },
-  { id: 'airport', label: 'Airport Transfers' },
-  { id: 'corporate', label: 'Corporate & Executive' },
-  { id: 'fbo', label: 'Private Aviation & FBO' }
+  { id: 'corporate', label: 'Corporate' },
+  { id: 'airport', label: 'Airport' },
+  { id: 'long-distance', label: 'Long-Distance' }
 ];
 
 const TestimonialsSection = () => {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [activeSlide, setActiveSlide] = useState(0);
+  const sliderRef = useRef(null);
+  const cardRefs = useRef([]);
 
   const filteredReviews = selectedCategory === 'all'
     ? REVIEWS
@@ -99,31 +81,81 @@ const TestimonialsSection = () => {
     setActiveSlide((curr) => (curr === filteredReviews.length - 1 ? 0 : curr + 1));
   };
 
+  // GSAP animations
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      // Section entrance
+      gsap.from('.testimonials-header', {
+        y: 40,
+        opacity: 0,
+        duration: 0.8,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: sliderRef.current,
+          start: 'top 80%',
+          toggleActions: 'play none none reverse',
+        },
+      });
+
+      // Review cards stagger
+      gsap.from('.testimonial-card-modern', {
+        y: 40,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.1,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.testimonials-grid',
+          start: 'top 80%',
+          toggleActions: 'play none none reverse',
+        },
+      });
+
+      // Metrics animation
+      gsap.from('.metric-card-modern', {
+        y: 30,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.08,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.metrics-row',
+          start: 'top 85%',
+          toggleActions: 'play none none reverse',
+        },
+      });
+    }, sliderRef);
+
+    return () => ctx.revert();
+  }, []);
+
   const current = filteredReviews[activeSlide] || filteredReviews[0];
 
   return (
-    <section 
-      className="relative py-24 md:py-32 bg-[#0B0B0C] text-white overflow-hidden border-t border-[#1E1E24]"
+    <section
+      ref={sliderRef}
+      className="py-24 md:py-32 bg-[#0B0B0C] text-white relative overflow-hidden"
       aria-label="Executive Client Reviews & Testimonials"
     >
-      {/* Background Subtle Gradient & Mesh */}
-      <div className="absolute inset-0 z-0 bg-radial-gradient pointer-events-none opacity-40" />
+      {/* Subtle background gradient */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(197,164,109,0.04)_0%,transparent_70%)]" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Eyebrow & Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-          <span className="text-[10px] sm:text-xs uppercase tracking-[0.3em] font-semibold text-[#C5A46D] block mb-3">
-            VERIFIED CLIENT REVIEWS
-          </span>
-          <h2 className="font-serif text-3xl sm:text-5xl md:text-6xl font-normal tracking-tight text-white mb-4">
-            Trusted by Corporate Leaders.
+        {/* Header */}
+        <div className="testimonials-header text-center mb-12 md:mb-16">
+          <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#C5A46D]/10 border border-[#C5A46D]/20 text-[#C5A46D] text-xs uppercase tracking-[0.2em] font-semibold mb-6">
+            <span className="w-2 h-2 rounded-full bg-[#C5A46D]" />
+            Verified Client Reviews
+          </div>
+          <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl font-normal tracking-tight text-white mb-4">
+            Trusted by Industry Leaders
           </h2>
-          <p className="text-sm sm:text-base text-zinc-400 font-normal leading-relaxed">
-            Read first-hand accounts from corporate travel managers, private aviation passengers, and executives who rely on Everest daily.
+          <p className="text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto leading-relaxed font-light">
+            Read first-hand accounts from corporate travel managers, private aviation passengers, and executives who rely on Everest Executive daily.
           </p>
 
           {/* Category Tabs */}
-          <div className="flex flex-wrap items-center justify-center gap-2 mt-8">
+          <div className="flex flex-wrap items-center justify-center gap-2 mt-10">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat.id}
@@ -131,10 +163,10 @@ const TestimonialsSection = () => {
                   setSelectedCategory(cat.id);
                   setActiveSlide(0);
                 }}
-                className={`px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all duration-200 ${
+                className={`px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider transition-all duration-200 ${
                   selectedCategory === cat.id
-                    ? 'bg-[#C5A46D] text-[#0B0B0C] shadow-luxury-gold'
-                    : 'bg-[#151518] border border-white/10 text-zinc-400 hover:text-white hover:border-white/20'
+                    ? 'bg-[#C5A46D] text-[#0B0B0C] shadow-[0_10px_30px_-10px_rgba(197,164,109,0.35)]'
+                    : 'bg-[#151517] border border-[#242428] text-zinc-400 hover:text-white hover:border-[#C5A46D]/40'
                 }`}
               >
                 {cat.label}
@@ -143,121 +175,115 @@ const TestimonialsSection = () => {
           </div>
         </div>
 
-        {/* Featured Testimonial Card */}
-        {current && (
-          <div className="max-w-4xl mx-auto bg-[#131317] border border-[#C5A46D]/30 rounded-3xl p-6 sm:p-10 md:p-12 shadow-2xl relative">
-            <Quote className="absolute top-6 right-6 sm:top-10 sm:right-10 w-12 h-12 text-[#C5A46D]/15 pointer-events-none" />
+        {/* Featured Testimonial - Modern Card */}
+        <div className="testimonials-grid mb-16 md:mb-20">
+          {current && (
+            <article className="testimonial-card-modern bg-[#131317] border border-[#C5A46D]/30 rounded-2xl p-8 md:p-12 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.5)] relative overflow-hidden group">
+              {/* Quote decoration */}
+              <Quote className="absolute top-8 right-8 md:top-12 md:right-12 w-16 h-16 text-[#C5A46D]/10 pointer-events-none" />
 
-            {/* Header: Star Rating & Verified Badge */}
-            <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10 mb-6 sm:mb-8">
-              <div className="flex items-center gap-1.5">
-                {[...Array(current.rating)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-[#C5A46D] text-[#C5A46D]" />
-                ))}
-                <span className="text-xs font-bold text-white ml-2">5.0 / 5.0</span>
-              </div>
-
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 text-[11px] font-medium">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                <span>{current.verifiedDate}</span>
-              </div>
-            </div>
-
-            {/* Testimonial Quote */}
-            <p className="font-serif text-lg sm:text-2xl text-zinc-100 font-normal leading-relaxed italic mb-8">
-              "{current.quote}"
-            </p>
-
-            {/* Client Metadata & Route Badge */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-white/5">
-              <div>
-                <h4 className="font-serif text-base font-bold text-white">
-                  {current.author}
-                </h4>
-                <p className="text-xs text-zinc-400 font-normal">
-                  {current.role} • <span className="text-zinc-300 font-medium">{current.company}</span>
-                </p>
-              </div>
-
-              <div className="inline-flex items-center gap-1.5 text-xs text-[#C5A46D] font-medium bg-[#C5A46D]/10 px-3 py-1.5 rounded-lg border border-[#C5A46D]/20 self-start sm:self-auto">
-                <MapPin className="w-3.5 h-3.5 shrink-0" />
-                <span>{current.route}</span>
-              </div>
-            </div>
-
-            {/* Slider Navigation Buttons */}
-            {filteredReviews.length > 1 && (
-              <div className="flex items-center justify-center gap-4 mt-8 pt-6 border-t border-white/5">
-                <button
-                  onClick={prev}
-                  aria-label="Previous review"
-                  className="w-10 h-10 rounded-full border border-white/20 hover:border-[#C5A46D] hover:text-[#C5A46D] flex items-center justify-center text-zinc-400 transition-colors"
-                >
-                  <ChevronLeft className="w-5 h-5" />
-                </button>
-
+              {/* Header: Rating & Verified Badge */}
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10 mb-8">
                 <div className="flex items-center gap-1.5">
-                  {filteredReviews.map((_, idx) => (
-                    <button
-                      key={idx}
-                      onClick={() => setActiveSlide(idx)}
-                      aria-label={`Go to slide ${idx + 1}`}
-                      className={`h-1.5 rounded-full transition-all duration-300 ${
-                        activeSlide === idx ? 'w-6 bg-[#C5A46D]' : 'w-2 bg-white/20 hover:bg-white/40'
-                      }`}
-                    />
+                  {[...Array(current.rating)].map((_, i) => (
+                    <Star key={i} className="w-5 h-5 fill-[#C5A46D] text-[#C5A46D]" />
                   ))}
+                  <span className="text-xs font-bold text-white ml-2">5.0 / 5.0</span>
                 </div>
 
-                <button
-                  onClick={next}
-                  aria-label="Next review"
-                  className="w-10 h-10 rounded-full border border-white/20 hover:border-[#C5A46D] hover:text-[#C5A46D] flex items-center justify-center text-zinc-400 transition-colors"
-                >
-                  <ChevronRight className="w-5 h-5" />
-                </button>
+                <div className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 text-[11px] font-medium">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                  <span>{current.verifiedDate}</span>
+                </div>
               </div>
-            )}
-          </div>
-        )}
 
-        {/* Trust & Performance Metrics Banner */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 max-w-5xl mx-auto pt-10 border-t border-white/10 text-center">
-          <div className="space-y-1">
-            <span className="font-serif text-3xl sm:text-4xl font-bold text-[#C5A46D] block">
-              99.8%
-            </span>
-            <span className="text-[11px] uppercase tracking-wider text-zinc-400 font-medium block">
-              On-Time Dispatch Record
-            </span>
-          </div>
+              {/* Testimonial Quote */}
+              <p className="font-serif text-xl sm:text-2xl md:text-3xl text-zinc-100 font-normal leading-relaxed italic mb-8 relative z-10">
+                "{current.quote}"
+              </p>
 
-          <div className="space-y-1">
-            <span className="font-serif text-3xl sm:text-4xl font-bold text-[#C5A46D] block">
-              1,200+
-            </span>
-            <span className="text-[11px] uppercase tracking-wider text-zinc-400 font-medium block">
-              Executive Transfers Completed
-            </span>
-          </div>
+              {/* Client Metadata & Route Badge */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-white/5">
+                <div>
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#C5A46D]/20 to-[#C5A46D]/5 border border-[#C5A46D]/30 flex items-center justify-center">
+                      <User className="w-5 h-5 text-[#C5A46D]" />
+                    </div>
+                    <div>
+                      <h4 className="font-serif text-base font-bold text-white">
+                        {current.author}
+                      </h4>
+                      <p className="text-xs text-zinc-400 font-normal">
+                        {current.role} • <span className="text-zinc-300 font-medium">{current.company}</span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
 
-          <div className="space-y-1">
-            <span className="font-serif text-3xl sm:text-4xl font-bold text-[#C5A46D] block">
-              45 Min
-            </span>
-            <span className="text-[11px] uppercase tracking-wider text-zinc-400 font-medium block">
-              Complimentary Airport Grace
-            </span>
-          </div>
+                <div className="inline-flex items-center gap-1.5 text-xs text-[#C5A46D] font-medium bg-[#C5A46D]/10 px-3 py-2 rounded-lg border border-[#C5A46D]/20 self-start sm:self-auto">
+                  <MapPin className="w-4 h-4 shrink-0" />
+                  <span>{current.route}</span>
+                </div>
+              </div>
 
-          <div className="space-y-1">
-            <span className="font-serif text-3xl sm:text-4xl font-bold text-[#C5A46D] block">
-              4.98 / 5
-            </span>
-            <span className="text-[11px] uppercase tracking-wider text-zinc-400 font-medium block">
-              Client Satisfaction Score
-            </span>
-          </div>
+              {/* Slider Navigation */}
+              {filteredReviews.length > 1 && (
+                <div className="flex items-center justify-center gap-4 mt-10 pt-8 border-t border-white/5">
+                  <button
+                    onClick={prev}
+                    aria-label="Previous review"
+                    className="w-12 h-12 rounded-full border border-white/20 hover:border-[#C5A46D] hover:text-[#C5A46D] flex items-center justify-center text-zinc-400 transition-colors group"
+                  >
+                    <ChevronLeft className="w-6 h-6 transition-transform group-hover:-translate-x-1" />
+                  </button>
+
+                  <div className="flex items-center gap-1.5">
+                    {filteredReviews.map((_, idx) => (
+                      <button
+                        key={idx}
+                        onClick={() => setActiveSlide(idx)}
+                        aria-label={`Go to review ${idx + 1}`}
+                        className={`h-2 rounded-full transition-all duration-300 ${
+                          activeSlide === idx ? 'w-8 bg-[#C5A46D]' : 'w-2 bg-white/20 hover:bg-white/40'
+                        }`}
+                      />
+                    ))}
+                  </div>
+
+                  <button
+                    onClick={next}
+                    aria-label="Next review"
+                    className="w-12 h-12 rounded-full border border-white/20 hover:border-[#C5A46D] hover:text-[#C5A46D] flex items-center justify-center text-zinc-400 transition-colors group"
+                  >
+                    <ChevronRight className="w-6 h-6 transition-transform group-hover:translate-x-1" />
+                  </button>
+                </div>
+              )}
+            </article>
+          )}
+        </div>
+
+        {/* Metrics Row - Modern Cards */}
+        <div className="metrics-row grid grid-cols-2 md:grid-cols-4 gap-6 pt-8 border-t border-white/10">
+          <article className="metric-card-modern text-center p-6 bg-[#131317] border border-[#242428] rounded-xl hover:border-[#C5A46D]/40 transition-all duration-300">
+            <span className="font-serif text-3xl sm:text-4xl font-bold text-[#C5A46D] block">100%</span>
+            <span className="text-[11px] uppercase tracking-wider text-zinc-400 font-medium block mt-2">Advance Reservations</span>
+          </article>
+
+          <article className="metric-card-modern text-center p-6 bg-[#131317] border border-[#242428] rounded-xl hover:border-[#C5A46D]/40 transition-all duration-300">
+            <span className="font-serif text-3xl sm:text-4xl font-bold text-[#C5A46D] block">6</span>
+            <span className="text-[11px] uppercase tracking-wider text-zinc-400 font-medium block mt-2">Passenger Capacity</span>
+          </article>
+
+          <article className="metric-card-modern text-center p-6 bg-[#131317] border border-[#242428] rounded-xl hover:border-[#C5A46D]/40 transition-all duration-300">
+            <span className="font-serif text-3xl sm:text-4xl font-bold text-[#C5A46D] block">7</span>
+            <span className="text-[11px] uppercase tracking-wider text-zinc-400 font-medium block mt-2">Service Categories</span>
+          </article>
+
+          <article className="metric-card-modern text-center p-6 bg-[#131317] border border-[#242428] rounded-xl hover:border-[#C5A46D]/40 transition-all duration-300">
+            <span className="font-serif text-3xl sm:text-4xl font-bold text-[#C5A46D] block">5</span>
+            <span className="text-[11px] uppercase tracking-wider text-zinc-400 font-medium block mt-2">States + DC Served</span>
+          </article>
         </div>
       </div>
     </section>

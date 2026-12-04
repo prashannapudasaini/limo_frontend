@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Car, Users, Briefcase, Plus, Edit3, Trash2, 
+import {
+  Car, Users, Briefcase, Plus, Edit3, Trash2,
   CheckCircle, RefreshCw, X, Star, Eye, EyeOff, Image as ImageIcon
 } from 'lucide-react';
 import Button from '../../components/common/Button';
@@ -15,18 +15,18 @@ const AdminFleetPage = () => {
   const [notification, setNotification] = useState(null);
 
   const [formData, setFormData] = useState({
-    name: '',
-    subtitle: '',
-    category: 'Sedan',
-    passengers: 3,
-    luggage: 3,
-    base_rate: '195',
-    hourly_rate: '115',
-    price_display: '$115/hr or from $195',
-    image: '/images/custom/fleet-sedan.webp',
-    gallery: '/images/custom/fleet-sedan.webp',
-    description: '',
-    features: '',
+    name: '2025 Lincoln Navigator L',
+    subtitle: 'Black Luxury SUV',
+    category: 'SUV',
+    passengers: 6,
+    luggage: 6,
+    base_rate: '375',
+    hourly_rate: '125',
+    price_display: '$125/hr (3-Hour Minimum)',
+    image: '/images/custom/fleet-suv.webp',
+    gallery: '/images/custom/fleet-suv.webp',
+    description: 'Spacious black 2025 Lincoln Navigator L offering luxurious comfort for groups up to 6 passengers.',
+    features: 'Extended wheelbase\nSecond-row heated & ventilated captain chairs\nPanoramic glass roof with power privacy blinds\nIntelligent all-wheel drive\nBespoke ambient interior illumination',
     featured: false,
     is_active: true
   });
@@ -55,18 +55,18 @@ const AdminFleetPage = () => {
   const handleOpenCreate = () => {
     setEditingVehicle(null);
     setFormData({
-      name: '',
-      subtitle: '',
-      category: 'Sedan',
-      passengers: 3,
-      luggage: 3,
-      base_rate: '195',
-      hourly_rate: '115',
-      price_display: '$115/hr or from $195',
-      image: '/images/custom/fleet-sedan.webp',
-      gallery: '/images/custom/fleet-sedan.webp',
-      description: '',
-      features: 'Acoustic noise-insulated double glazing\nHandcrafted leather seating\nComplimentary Wi-Fi\nChilled bottled water',
+      name: '2025 Lincoln Navigator L',
+      subtitle: 'Black Luxury SUV',
+      category: 'SUV',
+      passengers: 6,
+      luggage: 6,
+      base_rate: '375',
+      hourly_rate: '125',
+      price_display: '$125/hr (3-Hour Minimum)',
+      image: '/images/custom/fleet-suv.webp',
+      gallery: '/images/custom/fleet-suv.webp',
+      description: 'Spacious black 2025 Lincoln Navigator L offering luxurious comfort for groups up to 6 passengers.',
+      features: 'Extended wheelbase\nSecond-row heated & ventilated captain chairs\nPanoramic glass roof with power privacy blinds\nIntelligent all-wheel drive\nBespoke ambient interior illumination',
       featured: false,
       is_active: true
     });
@@ -76,18 +76,18 @@ const AdminFleetPage = () => {
   const handleOpenEdit = (v) => {
     setEditingVehicle(v);
     setFormData({
-      name: v.name || '',
-      subtitle: v.subtitle || '',
-      category: v.category || 'Sedan',
-      passengers: v.passengers ?? 3,
-      luggage: v.luggage ?? 3,
-      base_rate: v.base_rate !== undefined ? String(v.base_rate) : '',
-      hourly_rate: v.hourly_rate !== undefined ? String(v.hourly_rate) : '',
-      price_display: v.price_display || '',
-      image: v.image || '',
+      name: v.name || '2025 Lincoln Navigator L',
+      subtitle: v.subtitle || 'Black Luxury SUV',
+      category: v.category || 'SUV',
+      passengers: v.passengers ?? 6,
+      luggage: v.luggage ?? 6,
+      base_rate: v.base_rate !== undefined ? String(v.base_rate) : '375',
+      hourly_rate: v.hourly_rate !== undefined ? String(v.hourly_rate) : '125',
+      price_display: v.price_display || '$125/hr (3-Hour Minimum)',
+      image: v.image || '/images/custom/fleet-suv.webp',
       gallery: Array.isArray(v.gallery) ? v.gallery.join('\n') : (v.image || ''),
-      description: v.description || '',
-      features: Array.isArray(v.features) ? v.features.join('\n') : '',
+      description: v.description || 'Spacious black 2025 Lincoln Navigator L offering luxurious comfort for groups up to 6 passengers.',
+      features: Array.isArray(v.features) ? v.features.join('\n') : 'Extended wheelbase\nSecond-row heated & ventilated captain chairs\nPanoramic glass roof with power privacy blinds\nIntelligent all-wheel drive\nBespoke ambient interior illumination',
       featured: Boolean(v.featured),
       is_active: v.is_active !== false
     });
@@ -185,7 +185,7 @@ const AdminFleetPage = () => {
             Fleet Management
           </h1>
           <p className="text-xs text-luxury-textSecondary mt-1">
-            Manage luxury sedans, SUVs, Sprinters, and presidential stretch limousines displayed across the website.
+            Manage your luxury SUV fleet displayed across the website.
           </p>
         </div>
 
@@ -216,7 +216,7 @@ const AdminFleetPage = () => {
         {vehicles.map((v) => (
           <div
             key={v.id}
-            className={`bg-luxury-surface border rounded-2xl overflow-hidden shadow-luxury transition-all flex flex-col justify-between group ${
+            className={`bg-luxury-surface border rounded-2xl overflow-hidden shadow-luxury transition-all flex flex-col justify-between ${
               v.is_active !== false ? 'border-luxury-border' : 'border-luxury-border/40 opacity-70'
             }`}
           >
@@ -224,7 +224,7 @@ const AdminFleetPage = () => {
               {/* Photo */}
               <div className="relative aspect-video w-full bg-black overflow-hidden">
                 <img
-                  src={v.image || '/images/custom/fleet-sedan.webp'}
+                  src={v.image || '/images/custom/fleet-suv.webp'}
                   alt={v.name}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
@@ -306,7 +306,7 @@ const AdminFleetPage = () => {
                 <button
                   type="button"
                   onClick={() => handleDelete(v)}
-                  className="p-1.5 rounded-lg bg-luxury-card text-luxury-textSecondary hover:text-red-400 transition-colors"
+                  className="p-1.5 rounded-lg bg-luxury-card text-luxury-textSecondary hover:red-400 transition-colors"
                   title="Delete Vehicle"
                 >
                   <Trash2 className="w-4 h-4" />
@@ -345,7 +345,7 @@ const AdminFleetPage = () => {
                     required
                     value={formData.name}
                     onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
-                    placeholder="e.g. Executive Luxury Sedan"
+                    placeholder="e.g. 2025 Lincoln Navigator L"
                     className="w-full bg-luxury-card border border-luxury-border rounded-xl px-3.5 py-2.5 text-xs text-luxury-textPrimary focus:outline-none focus:border-luxury-gold"
                   />
                 </div>
@@ -358,7 +358,7 @@ const AdminFleetPage = () => {
                     type="text"
                     value={formData.subtitle}
                     onChange={(e) => setFormData(prev => ({ ...prev, subtitle: e.target.value }))}
-                    placeholder="e.g. Mercedes-Benz S-Class / Cadillac CT6"
+                    placeholder="e.g. Black Luxury SUV"
                     className="w-full bg-luxury-card border border-luxury-border rounded-xl px-3.5 py-2.5 text-xs text-luxury-textPrimary focus:outline-none focus:border-luxury-gold"
                   />
                 </div>
@@ -372,9 +372,7 @@ const AdminFleetPage = () => {
                     onChange={(e) => setFormData(prev => ({ ...prev, category: e.target.value }))}
                     className="w-full bg-luxury-card border border-luxury-border rounded-xl px-3.5 py-2.5 text-xs text-luxury-textPrimary focus:outline-none focus:border-luxury-gold"
                   >
-                    <option value="Sedan">Executive Sedan</option>
                     <option value="SUV">Luxury SUV</option>
-                    <option value="Executive Van">Mercedes Sprinter</option>
                     <option value="Stretch Limousine">Stretch Limousine</option>
                   </select>
                 </div>
@@ -387,7 +385,7 @@ const AdminFleetPage = () => {
                     type="text"
                     value={formData.price_display}
                     onChange={(e) => setFormData(prev => ({ ...prev, price_display: e.target.value }))}
-                    placeholder="$115/hr or from $195"
+                    placeholder="$125/hr (3-Hour Minimum)"
                     className="w-full bg-luxury-card border border-luxury-border rounded-xl px-3.5 py-2.5 text-xs text-luxury-textPrimary focus:outline-none focus:border-luxury-gold"
                   />
                 </div>
@@ -431,8 +429,8 @@ const AdminFleetPage = () => {
                     required
                     value={formData.image}
                     onChange={(e) => setFormData(prev => ({ ...prev, image: e.target.value }))}
-                    placeholder="/images/custom/fleet-sedan.webp"
-                    className="w-full bg-luxury-card border border-luxury-border rounded-xl px-3.5 py-2.5 text-xs text-luxury-textPrimary focus:outline-none focus:border-luxury-gold"
+                    placeholder="/images/custom/fleet-suv.webp"
+                    className="w-full bg-luxury-card border border-luxury-border rounded-xl px-3.5 py-2.5 text-xs text-luxury-textPrimary focus:outline-none focus-border-luxury-gold"
                   />
                 </div>
 
@@ -457,8 +455,8 @@ const AdminFleetPage = () => {
                     rows={4}
                     value={formData.features}
                     onChange={(e) => setFormData(prev => ({ ...prev, features: e.target.value }))}
-                    placeholder="Acoustic noise-insulated double glazing&#10;Handcrafted leather seating&#10;Complimentary in-cabin Wi-Fi"
-                    className="w-full bg-luxury-card border border-luxury-border rounded-xl px-3.5 py-2.5 text-xs text-luxury-textPrimary focus:outline-none focus:border-luxury-gold font-mono"
+                    placeholder="Extended wheelbase\nSecond-row heated & ventilated captain chairs\nPanoramic glass roof with power privacy blinds"
+                    className="w-full bg-luxury-card border border-luxury-border rounded-xl px-3.5 py-2.5 text-xs text-luxury-textPrimary focus:outline-none focus-border-luxury-gold font-mono"
                   />
                 </div>
 
