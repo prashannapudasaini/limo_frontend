@@ -1,0 +1,215 @@
+[
+  {
+    "id": "home",
+    "name": "Home Page",
+    "slug": "/",
+    "title": "Luxury Ground Transportation for Professionals | Everest Executive Limo LLC",
+    "meta_description": "Professional, reliable, safe, and comfortable private luxury SUV transportation. 2025 Lincoln Navigator L for up to 6 passengers. Airport transfers, corporate travel, and long-distance reservations across Pennsylvania and the Northeast.",
+    "status": "published",
+    "last_updated": "2026-12-04T14:00:00Z",
+    "sections": {
+      "hero": {
+        "eyebrow": "LUXURY GROUND TRANSPORTATION FOR PROFESSIONALS",
+        "title": "Travel in Comfort,",
+        "highlight": "Privacy & Confidence.",
+        "description": "Professional chauffeur-driven 2025 Lincoln Navigator L luxury SUV transportation. Airport transfers, corporate travel, and long-distance private reservations across Pennsylvania and the Northeast corridor.",
+        "primary_cta_text": "Book My Ride",
+        "primary_cta_link": "/booking",
+        "secondary_cta_text": "Explore Our Vehicle",
+        "secondary_cta_link": "/fleet",
+        "background_image": "/images/custom/fleet-suv.webp"
+      },
+      "services_preview": {
+        "eyebrow": "PRIVATE LUXURY SUV TRANSPORTATION",
+        "title": "Professional Chauffeur Service",
+        "highlight": "for Airport, Corporate & Long-Distance Travel",
+        "description": "Advance reservations in our black 2025 Lincoln Navigator L for airport transfers, corporate meetings, and private long-distance travel across PA, NY, NJ, MD & DC.",
+        "cta_text": "View All 7 Services",
+        "cta_link": "/services"
+      },
+      "fleet_preview": {
+        "eyebrow": "OUR VEHICLE • 2025 LINCOLN NAVIGATOR L",
+        "title": "Spacious. Stylish.",
+        "highlight": "Versatile.",
+        "description": "Our black 2025 Lincoln Navigator L offers spacious comfort for groups of up to six passengers. Whether you're traveling for business, heading to the airport, or attending a special occasion, enjoy luxury transportation without compromise.",
+        "cta_text": "Explore Our Vehicle",
+        "cta_link": "/fleet"
+      },
+      "why_choose": {
+        "eyebrow": "WHY CHOOSE EVEREST EXECUTIVE",
+        "title": "Private Luxury Transportation",
+        "highlight": "Built on Trust & Professionalism",
+        "description": "Everest Executive Limo LLC provides professional, reliable, safe, and comfortable private transportation in our black 2025 Lincoln Navigator L for up to 6 passengers across Pennsylvania and the Northeast."
+      }
+    }
+  },
+  {
+    "id": "about",
+    "name": "About Us",
+    "slug": "/about",
+    "title": "About Us | Everest Executive Limo LLC",
+    "meta_description": "Learn about Everest Executive Limo LLC, our professional chauffeur standards, mission, and commitment to luxury ground transportation in our 2025 Lincoln Navigator L.",
+    "status": "published",
+    "last_updated": "2026-12-04T14:00:00Z",
+    "sections": {
+      "hero": {
+        "eyebrow": "ABOUT EVEREST EXECUTIVE",
+        "title": "Private Luxury Transportation.",
+        "subtitle": "Professional chauffeur-driven 2025 Lincoln Navigator L service based in Palmyra, Pennsylvania.",
+        "background_image": "/images/custom/fleet-suv.webp"
+      },
+      "story": {
+        "eyebrow": "OUR STORY",
+        "title": "More Than Transportation. A Commitment.",
+        "paragraph_1": "Everest Executive Limo LLC was created to provide professional, reliable, safe, and comfortable private transportation. We operate a single dedicated vehicle — a black 2025 Lincoln Navigator L — offering personalized service for up to 6 passengers.",
+        "paragraph_2": "Based at 1039 E Cherry Street, Palmyra, PA 17078, we serve Hershey, Harrisburg, Lancaster, Lebanon, and surrounding Pennsylvania communities, with long-distance service to New York, New Jersey, Maryland, and Washington D.C. We accept advance private reservations only."
+      },
+      "mission": {
+        "quote": "To deliver professional, reliable, safe, and comfortable private luxury SUV transportation that honors our clients' time, safeguards their peace of mind, and provides transparent pricing with advance reservations."
+      }
+    }
+  },
+  {
+    "id": "services",
+    "name": "Our Services",
+    "slug": "/services",
+    "title": "Private Luxury SUV Transportation Services | Everest Executive Limo LLC",
+    "meta_description": "Complete transportation services: Airport Transfers, Corporate Transportation, Private Chauffeur Service, Hotel Transfers, Weddings, Special Events & Galas, and Long-Distance Travel. All in our 2025 Lincoln Navigator L.",
+    "status": "published",
+    "last_updated": "2026-12-04T14:00:00Z",
+    "sections": {
+      "hero": {
+        "eyebrow": "OUR SERVICES",
+        "title": "Private Luxury SUV Transportation.",
+        "subtitle": "Serving Hershey, Harrisburg, Lancaster, Lebanon, and connecting Pennsylvania with New York, New Jersey, Maryland, and Washington D.C. in our black 2025 Lincoln Navigator L.",
+        "background_image": "/images/custom/fleet-suv.webp"
+      },
+      "intro": {
+        "eyebrow": "LUXURY GROUND TRANSPORTATION FOR PROFESSIONALS",
+        "title": "Executive Transportation Designed for Efficiency, Privacy & Professionalism",
+        "description": "Your business schedule demands more than just a ride — it requires dependable, discreet, and detail-oriented service. Everest Executive Limo LLC provides refined transportation for corporate meetings, conferences, business travel, and airport transfers. Whether you're welcoming a business client, traveling to an important meeting, or preparing for a high-stakes presentation, our professional chauffeur service and luxury 2025 Lincoln Navigator L help you arrive comfortably and on time. With personalized service, attention to detail, and a commitment to punctuality, Everest Executive Limo LLC delivers a seamless, professional travel experience."
+      }
+    }
+  },
+  {
+    "id": "airports",
+    "name": "Airport Transportation",
+    "slug": "/airport-transportation",
+    "title": "Airport Transportation | MDT, PHL, JFK, LGA, EWR, BWI, DCA",
+    "meta_description": "Private airport transfers to Harrisburg (MDT), Philadelphia (PHL), New York (JFK, LGA), Newark (EWR), Baltimore (BWI), and Washington D.C. (DCA) in our 2025 Lincoln Navigator L.",
+    "status": "published",
+    "last_updated": "2026-12-04T14:00:00Z",
+    "sections": {
+      "hero": {
+        "eyebrow": "AIRPORT TRANSPORTATION",
+        "title": "Airport Transfers & Long-Distance Travel",
+        "subtitle": "Reliable private transportation to MDT, PHL, JFK, LGA, EWR, BWI, DCA. Long-distance service connecting Hershey, Harrisburg, Lancaster, Lebanon with PA, NY, NJ, MD & DC.",
+        "background_image": "/images/custom/airport-tarmac.webp"
+      },
+      "intro": {
+        "eyebrow": "RELIABLE AIRPORT LOGISTICS",
+        "title": "Seamless Airport Transfers",
+        "description": "We provide reliable transportation to and from major airports, ensuring a smooth and stress-free journey with advance reservations and clear pricing. Our black 2025 Lincoln Navigator L accommodates up to 6 passengers with luggage."
+      }
+    }
+  },
+  {
+    "id": "service-areas",
+    "name": "Service Areas",
+    "slug": "/service-areas",
+    "title": "Service Areas | PA, NY, NJ, MD & Washington D.C.",
+    "meta_description": "Confirmed executive chauffeur service areas across Pennsylvania (Hershey, Harrisburg, Lancaster, Lebanon), New York, New Jersey, Maryland, and Washington D.C.",
+    "status": "published",
+    "last_updated": "2026-12-04T14:00:00Z",
+    "sections": {
+      "hero": {
+        "eyebrow": "SERVICE COVERAGE",
+        "title": "Wherever Your Journey Takes You.",
+        "subtitle": "Explore the confirmed locations and corridors served by Everest Executive Limo LLC.",
+        "background_image": "/images/custom/fleet-suv.webp"
+      },
+      "intro": {
+        "eyebrow": "REGIONAL EXCELLENCE",
+        "title": "Focused Ground Coverage Across Pennsylvania and the Northeast",
+        "description": "We operate from Palmyra, Pennsylvania, serving Hershey, Harrisburg, Lancaster, Lebanon, and surrounding communities as our primary service area. Long-distance transportation is available to New York, New Jersey, Maryland, and Washington D.C. with advance reservations."
+      }
+    }
+  },
+  {
+    "id": "fleet",
+    "name": "Our Vehicle",
+    "slug": "/fleet",
+    "title": "2025 Lincoln Navigator L | Everest Executive Limo LLC",
+    "meta_description": "Our black 2025 Lincoln Navigator L luxury SUV — spacious comfort for up to 6 passengers. $125/hr with 3-hour minimum. Exterior and interior photos, amenities, and transparent pricing.",
+    "status": "published",
+    "last_updated": "2026-12-04T14:00:00Z",
+    "sections": {
+      "hero": {
+        "eyebrow": "OUR VEHICLE",
+        "title": "2025 Lincoln Navigator L",
+        "subtitle": "Spacious. Stylish. Versatile. — Private luxury SUV transportation for up to 6 passengers.",
+        "background_image": "/images/custom/fleet-escalade-front.webp"
+      },
+      "intro": {
+        "eyebrow": "OUR VEHICLE • 2025 LINCOLN NAVIGATOR L",
+        "title": "Spacious. Stylish. Versatile.",
+        "description": "Our black Lincoln Navigator L offers spacious comfort for groups of up to six passengers. Whether you're traveling for business, heading to the airport, or attending a special occasion, enjoy luxury transportation without compromise."
+      }
+    }
+  },
+  {
+    "id": "contact",
+    "name": "Contact Us",
+    "slug": "/contact",
+    "title": "Contact | Everest Executive Limo LLC",
+    "meta_description": "Contact Everest Executive Limo LLC for private 2025 Lincoln Navigator L reservations. Call (929) 403-7867, WhatsApp 9294037867, or email 202322abl@gmail.com. Office: 1039 E Cherry Street, Palmyra, PA 17078.",
+    "status": "published",
+    "last_updated": "2026-12-04T14:00:00Z",
+    "sections": {
+      "hero": {
+        "eyebrow": "EVEREST EXECUTIVE LIMO LLC",
+        "title": "We're Here to Assist Your Journey.",
+        "subtitle": "Welcome to Everest Executive Limo LLC. Reach out for private 2025 Lincoln Navigator L reservations, airport transfers, or corporate travel across Hershey, Harrisburg, Lancaster, Lebanon, and the Tri-State corridor.",
+        "background_image": "/images/custom/fleet-suv.webp"
+      },
+      "info": {
+        "phone": "+1 (929) 403-7867",
+        "email": "202322abl@gmail.com",
+        "address": "1039 E Cherry Street, Palmyra, PA 17078",
+        "hours": "Advance Private Reservations"
+      }
+    }
+  },
+  {
+    "id": "privacy-policy",
+    "name": "Privacy Policy",
+    "slug": "/privacy-policy",
+    "title": "Privacy Policy | Everest Executive Limo LLC",
+    "meta_description": "Information collection, data protection, and customer privacy handling policies.",
+    "status": "published",
+    "last_updated": "2026-12-04T14:00:00Z",
+    "sections": {
+      "hero": {
+        "eyebrow": "LEGAL & TRANSPARENCY",
+        "title": "Privacy Policy",
+        "subtitle": "How Everest Executive Limo LLC collects, protects, and handles your personal and itinerary information."
+      }
+    }
+  },
+  {
+    "id": "terms-and-conditions",
+    "name": "Terms and Conditions",
+    "slug": "/terms-and-conditions",
+    "title": "Terms and Conditions | Everest Executive Limo LLC",
+    "meta_description": "General service terms, quotation rules, cancellation windows, and passenger responsibilities.",
+    "status": "published",
+    "last_updated": "2026-12-04T14:00:00Z",
+    "sections": {
+      "hero": {
+        "eyebrow": "LEGAL & TERMS",
+        "title": "Terms and Conditions",
+        "subtitle": "General service guidelines, quotation processes, and reservation terms governing your ground travel."
+      }
+    }
+  }
+]

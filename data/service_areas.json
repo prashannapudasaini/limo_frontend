@@ -1,0 +1,84 @@
+[
+  {
+    "id": 1,
+    "key": "pa",
+    "state": "Pennsylvania",
+    "status": "Primary Operations Base",
+    "description": "Our core operational territory based in Palmyra, PA. Serving Hershey, Harrisburg, Lancaster, Lebanon, and surrounding Pennsylvania communities with professional chauffeur-driven 2025 Lincoln Navigator L transportation.",
+    "cities": [
+      "Hershey (The Hotel Hershey, Hershey Medical Center, Hersheypark)",
+      "Harrisburg (State Capitol, Downtown, Riverfront, Midtown)",
+      "Lancaster (Historic Downtown, Commercial Corridors, Amish Country Access)",
+      "Lebanon (City Center, WellSpan Health, Regional Business)",
+      "Palmyra (Office Location: 1039 E Cherry Street)",
+      "Surrounding PA Communities (Annville, Hummelstown, Elizabethtown, Lititz, Ephrata)"
+    ],
+    "airports": ["MDT (Harrisburg International)", "PHL (Philadelphia International)"],
+    "is_active": true,
+    "display_order": 1
+  },
+  {
+    "id": 2,
+    "key": "ny",
+    "state": "New York",
+    "status": "Long-Distance Service",
+    "description": "Scheduled point-to-point executive charters between Pennsylvania and New York. Avoid crowded Amtrak cars or flight delays with private, quiet cabin transit.",
+    "cities": [
+      "Manhattan (Midtown, Financial District, Hudson Yards, Upper East/West Side)",
+      "Brooklyn (DUMBO, Brooklyn Heights, Williamsburg)",
+      "Queens & Long Island Regional Access",
+      "White Plains & Westchester Executive Parks"
+    ],
+    "airports": ["JFK (John F. Kennedy)", "LGA (LaGuardia)"],
+    "is_active": true,
+    "display_order": 2
+  },
+  {
+    "id": 3,
+    "key": "nj",
+    "state": "New Jersey",
+    "status": "Long-Distance Service",
+    "description": "Dedicated chauffeured transportation along the I-95 and New Jersey Turnpike corridors, connecting major life sciences campuses, financial offices, and Newark Airport.",
+    "cities": [
+      "Princeton (University & Pharmaceutical Research Campuses)",
+      "Newark & Jersey City Financial Waterfront",
+      "Morristown, Summit & Somerset Corporate Corridors",
+      "Cherry Hill & Mount Laurel Corporate Centers"
+    ],
+    "airports": ["EWR (Newark Liberty)"],
+    "is_active": true,
+    "display_order": 3
+  },
+  {
+    "id": 4,
+    "key": "md",
+    "state": "Maryland",
+    "status": "Long-Distance Service",
+    "description": "Executive ground transit between Central Pennsylvania and Maryland, including Baltimore and BWI Airport access.",
+    "cities": [
+      "Baltimore (Inner Harbor, Downtown, Johns Hopkins)",
+      "Annapolis (State Capital & Naval Academy)",
+      "Columbia & Howard County Corporate Parks",
+      "BWI Airport Corridor"
+    ],
+    "airports": ["BWI (Baltimore/Washington International)"],
+    "is_active": true,
+    "display_order": 4
+  },
+  {
+    "id": 5,
+    "key": "dc",
+    "state": "Washington D.C.",
+    "status": "Long-Distance Service",
+    "description": "Executive ground transit for trade delegations, corporate leadership, and state officials traveling between Central Pennsylvania and the nation's capital.",
+    "cities": [
+      "Downtown Washington D.C. (K Street, Penn Quarter, McPherson Square)",
+      "Capitol Hill & Federal Agency Headquarters",
+      "Georgetown & Embassy Row",
+      "Arlington & Alexandria, VA (Crystal City, Pentagon City)"
+    ],
+    "airports": ["DCA (Ronald Reagan Washington National)", "BWI (Baltimore/Washington)", "IAD (Dulles - via long-distance)"],
+    "is_active": true,
+    "display_order": 5
+  }
+]

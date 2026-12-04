@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "name": "2025 Lincoln Navigator L",
+    "subtitle": "Black Luxury SUV",
+    "category": "SUV",
+    "passengers": 6,
+    "luggage": 6,
+    "base_rate": 375.0,
+    "hourly_rate": 125.0,
+    "price_display": "$125/hr (3-Hour Minimum)",
+    "image": "/images/custom/fleet-suv.jpg",
+    "gallery": [
+      "/images/custom/fleet-suv.jpg",
+      "/images/custom/fleet-escalade-front.jpg"
+    ],
+    "description": "Spacious. Stylish. Versatile. Our black Lincoln Navigator L offers spacious comfort for groups of up to six passengers. Whether you're traveling for business, heading to the airport, or attending a special occasion, enjoy luxury transportation without compromise.",
+    "features": [
+      "Extended wheelbase with maximum luggage capacity",
+      "Second-row heated & ventilated captain chairs",
+      "Panoramic glass roof with power privacy blinds",
+      "Intelligent all-wheel drive for all-weather traction",
+      "Bespoke multi-color ambient interior illumination",
+      "Ample space for 6 standard suitcases & carry-ons"
+    ],
+    "featured": true,
+    "is_active": true,
+    "display_order": 1
+  }
+]

@@ -8,34 +8,34 @@ const trustItems = [
   {
     icon: ShieldCheck,
     title: 'Professional Chauffeurs',
-    subtitle: 'Courteous and experienced'
+    subtitle: 'Courteous & experienced'
   },
   {
     icon: Car,
-    title: 'Luxury Fleet',
-    subtitle: 'Exceptional vehicles'
+    title: '2025 Lincoln Navigator L',
+    subtitle: 'Black Luxury SUV'
   },
   {
     icon: Plane,
     title: 'Airport Transfers',
-    subtitle: 'Reliable and stress-free'
+    subtitle: 'MDT, PHL, JFK, LGA, EWR, BWI, DCA'
   },
   {
     icon: Building2,
-    title: 'Business & Corporate',
-    subtitle: 'Travel with confidence'
+    title: 'Corporate & Long-Distance',
+    subtitle: 'PA, NY, NJ, MD, DC'
   }
 ];
 
 const HeroSection = () => {
   const [heroData, setHeroData] = useState({
     eyebrow: 'LUXURY GROUND TRANSPORTATION FOR PROFESSIONALS',
-    title: 'Arrive in Comfort.',
-    highlight: 'Confidence.',
-    description: 'Travel in comfort, privacy, and confidence with personalized chauffeur-driven 2025 Lincoln Navigator L luxury SUV transportation across Pennsylvania and the Northeast.',
+    title: 'Travel in Comfort,',
+    highlight: 'Privacy & Confidence.',
+    description: 'Professional chauffeur-driven 2025 Lincoln Navigator L luxury SUV transportation. Airport transfers, corporate travel, and long-distance private reservations across Pennsylvania and the Northeast corridor.',
     primary_cta_text: 'Book My Ride',
     primary_cta_link: '/booking',
-    secondary_cta_text: 'Explore 2025 Navigator L',
+    secondary_cta_text: 'Explore Our Vehicle',
     secondary_cta_link: '/fleet',
     background_image: '/images/custom/fleet-suv.webp'
   });

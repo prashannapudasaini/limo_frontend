@@ -6,25 +6,25 @@ import { getServices } from '../../services/api';
 const defaultServices = [
   {
     title: 'Airport Transfers',
-    subtitle: 'Punctual, stress-free terminal & FBO private aviation connections.',
+    subtitle: 'Reliable private transportation to MDT, PHL, JFK, LGA, EWR, BWI, DCA.',
     image: '/images/custom/service-airport.webp',
     path: '/airport-transportation'
   },
   {
     title: 'Corporate Transportation',
-    subtitle: 'Executive roadshows, board meetings & executive black car travel.',
+    subtitle: 'Executive travel for Hershey, Harrisburg, Lancaster, Lebanon & Northeast corridor.',
     image: '/images/custom/service-corporate.webp',
     path: '/services'
   },
   {
-    title: 'Special Events & Galas',
-    subtitle: 'Arrive in red-carpet luxury style for milestone evenings & weddings.',
-    image: '/images/custom/service-events.webp',
+    title: 'Private Chauffeur Service',
+    subtitle: 'Dedicated hourly 2025 Lincoln Navigator L at $125/hr (3-hr minimum).',
+    image: '/images/custom/fleet-suv.webp',
     path: '/services'
   },
   {
-    title: 'Private Chauffeur Service',
-    subtitle: 'Dedicated hourly private 2025 Lincoln Navigator L transportation ($125/hr, 3-hr min).',
+    title: 'Long-Distance Travel',
+    subtitle: 'Private PA to NY, NJ, MD, DC intercity ground transportation.',
     image: '/images/custom/fleet-suv.webp',
     path: '/services'
   }
@@ -61,17 +61,17 @@ const ServicesPreview = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12 sm:mb-16">
           <div className="lg:col-span-7">
             <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.25em] text-[#C5A46D] block mb-3">
-              PREMIUM CHAUFFEURED SERVICES
+              PRIVATE LUXURY SUV TRANSPORTATION
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-white leading-[1.12]">
-              Exceptional Transportation<br />
-              <span className="italic font-serif text-[#C5A46D]">for Every Occasion</span>
+              Professional Chauffeur Service<br />
+              <span className="italic font-serif text-[#C5A46D]">for Airport, Corporate & Long-Distance Travel</span>
             </h2>
           </div>
 
           <div className="lg:col-span-5 flex flex-col items-start lg:items-end justify-between gap-5">
             <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-normal lg:text-right max-w-md">
-              From commercial and private airport transfers to corporate leadership travel and gala celebrations, we deliver an uncompromised standard of punctuality, privacy, and luxury.
+              Advance reservations in our black 2025 Lincoln Navigator L for airport transfers, corporate meetings, and private long-distance travel across PA, NY, NJ, MD & DC.
             </p>
 
             <Link

@@ -28,6 +28,10 @@ const ContactPage = () => {
       setError("Please complete your name, email, and message.");
       return;
     }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(formData.email.trim())) {
+      setError("Please enter a valid email address.");
+      return;
+    }
 
     setLoading(true);
     setError(null);
@@ -69,6 +73,14 @@ const ContactPage = () => {
               <Phone className="w-4 h-4 text-[#C5A46D]" />
               <span>Call Now</span>
             </a>
+            <a
+              href="https://wa.me/19294037867"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-green-600 hover:bg-green-700 text-white text-xs font-semibold uppercase tracking-wider transition-all w-full sm:w-auto min-h-[44px]"
+            >
+              <span>WhatsApp</span>
+            </a>
             <Link
               to="/booking"
               className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#C5A46D] hover:bg-[#D5B982] text-[#0B0B0C] text-xs font-bold uppercase tracking-wider transition-all shadow-luxury-gold w-full sm:w-auto min-h-[44px]"
@@ -109,13 +121,35 @@ const ContactPage = () => {
                   </div>
                   <div>
                     <span className="text-[10px] uppercase tracking-wider text-zinc-400 block font-medium">
-                      Phone &amp; WhatsApp
+                      Phone
                     </span>
                     <span className="text-base font-semibold text-white group-hover:text-luxury-gold transition-colors">
                       +1 (929) 403-7867
                     </span>
                     <p className="text-xs text-zinc-400 mt-0.5">
-                      Call or message via WhatsApp (9294037867) for reservations and inquiries.
+                      Call for reservations and inquiries.
+                    </p>
+                  </div>
+                </a>
+
+                <a
+                  href="https://wa.me/19294037867"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-4 p-5 rounded-2xl bg-luxury-surface border border-luxury-border hover:border-luxury-gold/50 transition-colors group shadow-luxury"
+                >
+                  <div className="w-12 h-12 rounded-xl bg-luxury-card border border-luxury-gold/30 flex items-center justify-center text-green-600 shrink-0 group-hover:border-green-600">
+                    <span className="text-2xl">💬</span>
+                  </div>
+                  <div>
+                    <span className="text-[10px] uppercase tracking-wider text-zinc-400 block font-medium">
+                      WhatsApp
+                    </span>
+                    <span className="text-base font-semibold text-white group-hover:text-green-600 transition-colors">
+                      +1 9294037867
+                    </span>
+                    <p className="text-xs text-zinc-400 mt-0.5">
+                      Message us directly on WhatsApp for quick responses.
                     </p>
                   </div>
                 </a>

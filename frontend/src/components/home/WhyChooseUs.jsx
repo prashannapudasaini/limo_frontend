@@ -1,26 +1,26 @@
 import React from 'react';
-import { Armchair, UserCheck, Clock, ShieldCheck } from 'lucide-react';
+import { Armchair, UserCheck, Plane, ShieldCheck } from 'lucide-react';
 
 const features = [
   {
-    icon: Armchair,
-    title: 'Comfort & Convenience',
-    description: 'Acoustic cabin isolation, climate pre-conditioning, and fine leather recliners.'
+    icon: ShieldCheck,
+    title: 'Private Luxury SUV',
+    description: '2025 Lincoln Navigator L — black, spacious, up to 6 passengers with luggage.'
   },
   {
     icon: UserCheck,
-    title: 'Professional Service',
-    description: 'Experienced, discreet chauffeurs dressed in formal executive attire.'
+    title: 'Professional Chauffeurs',
+    description: 'Experienced, discreet chauffeurs in formal executive attire.'
   },
   {
-    icon: Clock,
-    title: 'Dependable Transportation',
-    description: 'Punctual scheduled arrivals and coordinated airport transfers across PA & Tri-State.'
+    icon: Plane,
+    title: 'Airport Transfers',
+    description: 'MDT, PHL, JFK, LGA, EWR, BWI, DCA — advance reservations with clear pricing.'
   },
   {
-    icon: ShieldCheck,
-    title: 'Personalized Travel',
-    description: 'Private 2025 Lincoln Navigator L reservations tailored to your itinerary.'
+    icon: Armchair,
+    title: 'Corporate & Long-Distance',
+    description: 'Serving Hershey, Harrisburg, Lancaster, Lebanon & Northeast corridor (PA, NY, NJ, MD, DC).'
   }
 ];
 
@@ -33,16 +33,16 @@ const WhyChooseUs = () => {
           <div className="lg:col-span-7 space-y-6">
             <div>
               <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.25em] text-[#C5A46D] block mb-3">
-                WHY CHOOSE EVEREST
+                WHY CHOOSE EVEREST EXECUTIVE
               </span>
               <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-white leading-[1.12]">
-                More Than a Ride —<br />
-                <span className="italic font-serif text-[#C5A46D]">A Premium Experience</span>
+                Private Luxury Transportation<br />
+                <span className="italic font-serif text-[#C5A46D]">Built on Trust & Professionalism</span>
               </h2>
             </div>
 
             <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-normal max-w-xl">
-              We are committed to providing a superior travel experience with professional chauffeurs, an immaculate luxury fleet, and an unwavering focus on your comfort and peace of mind.
+              Everest Executive Limo LLC provides professional, reliable, safe, and comfortable private transportation in our black 2025 Lincoln Navigator L for up to 6 passengers across Pennsylvania and the Northeast.
             </p>
 
             {/* 2x2 Circular Features Grid */}

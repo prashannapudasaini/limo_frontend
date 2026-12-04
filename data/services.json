@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "slug": "airport-transfers",
+    "title": "Airport Transfers",
+    "serviceParam": "Airport Transportation",
+    "category": "Airport",
+    "price_display": "Starting from $195",
+    "hourly_rate": 125.0,
+    "description": "Reliable private airport transportation to and from MDT, PHL, JFK, LGA, EWR, BWI, DCA, and regional hubs. Travel comfortably in our black 2025 Lincoln Navigator L with advance reservations and clear pricing.",
+    "benefits": [
+      "Direct service to MDT, PHL, JFK, LGA, EWR, BWI, and DCA",
+      "Curbside pickup or inside terminal meet-and-greet by arrangement",
+      "Spacious luggage capacity for up to 6 passengers in our 2025 Lincoln Navigator L",
+      "Advance booking with transparent pricing before confirmation"
+    ],
+    "image": "/images/custom/service-airport.jpg",
+    "featured": true,
+    "is_active": true,
+    "display_order": 1
+  },
+  {
+    "id": 2,
+    "slug": "corporate-transportation",
+    "title": "Corporate Transportation",
+    "serviceParam": "Corporate & Executive Travel",
+    "category": "Executive",
+    "price_display": "Starting from $225",
+    "hourly_rate": 125.0,
+    "description": "Executive transportation designed for efficiency, privacy, and professionalism. Your business schedule demands more than just a ride — it requires dependable, discreet, and detail-oriented service across Hershey, Harrisburg, Lancaster, Lebanon, and the Northeast corridor.",
+    "benefits": [
+      "Discreet, punctual chauffeur service in our black 2025 Lincoln Navigator L",
+      "Quiet cabin ideal for calls, preparation, and business travel",
+      "Serving Hershey, Harrisburg, Lancaster, Lebanon, and regional business centers",
+      "Ideal for corporate meetings, conferences, and executive airport transfers"
+    ],
+    "image": "/images/custom/service-corporate.jpg",
+    "featured": true,
+    "is_active": true,
+    "display_order": 2
+  },
+  {
+    "id": 3,
+    "slug": "private-chauffeur",
+    "title": "Private Chauffeur Service",
+    "serviceParam": "Private Hourly Chauffeur",
+    "category": "Hourly",
+    "price_display": "$125/hour (3 hr minimum)",
+    "hourly_rate": 125.0,
+    "description": "Dedicated hourly private chauffeur service at $125/hr (3-hour minimum) in our black 2025 Lincoln Navigator L. Enjoy flexible point-to-point or multi-stop travel tailored to your advance reservation.",
+    "benefits": [
+      "$125/hr rate with a 3-hour minimum reservation",
+      "Additional hours billed in convenient 30-minute increments",
+      "Dedicated vehicle and chauffeur for your scheduled itinerary",
+      "Clear terms: garage-to-garage travel time, tolls/parking additional, optional post-trip gratuity"
+    ],
+    "image": "/images/custom/fleet-suv.jpg",
+    "featured": true,
+    "is_active": true,
+    "display_order": 3
+  },
+  {
+    "id": 4,
+    "slug": "hotel-transfers",
+    "title": "Hotel Transfers",
+    "serviceParam": "Corporate & Executive Travel",
+    "category": "Hospitality",
+    "price_display": "Starting from $185",
+    "hourly_rate": 125.0,
+    "description": "Seamless door-to-door private SUV transfers connecting premier resorts and hotels in Hershey, Harrisburg, Lancaster, Lebanon, Philadelphia, New York, and Washington D.C.",
+    "benefits": [
+      "Private luxury transfers to The Hotel Hershey and regional resorts",
+      "Luggage assistance from hotel lobby to our black 2025 Lincoln Navigator L",
+      "Smooth connections between hotels, meetings, and regional airports",
+      "Advance private reservations with clear, upfront trip pricing"
+    ],
+    "image": "/images/custom/fleet-suv.jpg",
+    "featured": false,
+    "is_active": true,
+    "display_order": 4
+  },
+  {
+    "id": 5,
+    "slug": "weddings",
+    "title": "Weddings",
+    "serviceParam": "Special Events Transportation",
+    "category": "Ceremony",
+    "price_display": "Custom wedding package",
+    "hourly_rate": 145.0,
+    "description": "Refined black-and-gold presentation for weddings, bridal parties, and VIP family transportation in our immaculate 2025 Lincoln Navigator L.",
+    "benefits": [
+      "Spacious black 2025 Lincoln Navigator L seating up to 6 guests",
+      "Professional chauffeur in formal executive attire",
+      "Coordinated arrival and departure timing for your ceremony and reception",
+      "Advance reservations tailored to your wedding day schedule"
+    ],
+    "image": "/images/custom/service-events.jpg",
+    "featured": true,
+    "is_active": true,
+    "display_order": 5
+  },
+  {
+    "id": 6,
+    "slug": "special-events",
+    "title": "Special Events & Galas",
+    "serviceParam": "Special Events Transportation",
+    "category": "Events",
+    "price_display": "Starting from $250",
+    "hourly_rate": 135.0,
+    "description": "Arrive in comfort and style for galas, concerts, sporting events, and milestone evenings across Central Pennsylvania, Philadelphia, New York, New Jersey, and D.C.",
+    "benefits": [
+      "Private group comfort for up to 6 passengers in our 2025 Lincoln Navigator L",
+      "Scheduled door-to-door pickup and return without parking stress",
+      "Clean, climate-controlled luxury cabin with privacy glass",
+      "Advance booking with transparent fare details"
+    ],
+    "image": "/images/custom/service-events.jpg",
+    "featured": false,
+    "is_active": true,
+    "display_order": 6
+  },
+  {
+    "id": 7,
+    "slug": "long-distance",
+    "title": "Long-Distance Travel",
+    "serviceParam": "Corporate & Executive Travel",
+    "category": "Intercity",
+    "price_display": "Custom quote per route",
+    "hourly_rate": 125.0,
+    "description": "Private long-distance ground transportation between Pennsylvania (Hershey, Harrisburg, Lancaster, Lebanon) and New York, New Jersey, Maryland, and Washington D.C.",
+    "benefits": [
+      "Direct city-to-city travel across PA, NY, NJ, MD, and Washington D.C.",
+      "Comfortable seating for up to 6 passengers in our 2025 Lincoln Navigator L",
+      "No crowded terminals or train transfers — travel on your schedule",
+      "Advance private reservations with clear, itemized pricing"
+    ],
+    "image": "/images/custom/fleet-escalade-front.jpg",
+    "featured": true,
+    "is_active": true,
+    "display_order": 7
+  }
+]

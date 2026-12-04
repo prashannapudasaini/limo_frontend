@@ -8,8 +8,8 @@ const CtaBanner = () => {
       {/* Background with Subtle Luxury Vehicle Image & Deep Gradients */}
       <div className="absolute inset-0 z-0">
         <img
-          src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=2200&q=85"
-          alt="Everest Executive luxury vehicle at twilight"
+          src="/images/custom/fleet-suv.webp"
+          alt="Everest Executive Limo LLC - Black 2025 Lincoln Navigator L Luxury SUV"
           className="w-full h-full object-cover object-center filter brightness-[0.25] contrast-[1.2]"
           loading="lazy"
         />
@@ -23,19 +23,19 @@ const CtaBanner = () => {
         <div className="inline-flex items-center gap-2 mb-4">
           <span className="w-8 h-[1px] bg-luxury-gold inline-block"></span>
           <span className="text-[11px] sm:text-xs uppercase tracking-[0.3em] font-semibold text-luxury-gold">
-            ELEVATE YOUR TRAVEL
+            PRIVATE LUXURY SUV TRANSPORTATION
           </span>
           <span className="w-8 h-[1px] bg-luxury-gold inline-block"></span>
         </div>
 
         {/* Heading */}
         <h2 className="font-serif text-3xl sm:text-5xl md:text-6xl font-normal text-white mb-6 tracking-tight leading-[1.12]">
-          Your Journey Deserves the Exceptional.
+          Your Private 2025 Lincoln Navigator L Awaits.
         </h2>
 
         {/* Description */}
         <p className="text-sm sm:text-base md:text-lg text-zinc-300 max-w-2xl mx-auto mb-10 leading-relaxed font-normal">
-          Experience executive transportation designed around your comfort and convenience. Receive a tailored, all-inclusive quotation for your corporate itinerary or airport transfer.
+          Professional chauffeur-driven transportation for airport transfers, corporate travel, and long-distance private reservations. Advance booking with transparent pricing.
         </p>
 
         {/* CTAs */}
@@ -44,7 +44,7 @@ const CtaBanner = () => {
             to="/booking"
             className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-luxury-gold text-luxury-bg font-semibold text-xs sm:text-sm uppercase tracking-wider hover:bg-luxury-goldHover transition-all duration-200 shadow-luxury-gold hover:shadow-luxury-glow active:scale-95 w-full sm:w-auto"
           >
-            <span>Request Your Ride</span>
+            <span>Book My Ride</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
 
@@ -53,7 +53,7 @@ const CtaBanner = () => {
             className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white font-medium text-xs sm:text-sm tracking-wider transition-all duration-200 active:scale-95 backdrop-blur-sm w-full sm:w-auto"
           >
             <Phone className="w-4 h-4 text-luxury-gold" />
-            <span>Speak with Dispatch</span>
+            <span>Call: (929) 403-7867</span>
           </a>
         </div>
       </div>

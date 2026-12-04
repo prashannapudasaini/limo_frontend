@@ -2,7 +2,7 @@ import React from 'react';
 import { useSearchParams } from 'react-router-dom';
 import PageHero from '../components/common/PageHero';
 import MultiStepBookingForm from '../components/booking/MultiStepBookingForm';
-import { Phone, Clock, CheckCircle2 } from 'lucide-react';
+import { Phone, MapPin, CheckCircle2 } from 'lucide-react';
 
 const BookingPage = () => {
   const [searchParams] = useSearchParams();
@@ -28,7 +28,7 @@ const BookingPage = () => {
 
             {/* Reassurance & Direct Dispatch Assistance */}
             <div className="lg:col-span-4 space-y-6">
-              {/* Direct 24/7 Dispatch Card */}
+              {/* Direct Assistance Card */}
               <div className="bg-luxury-surface border border-luxury-border rounded-2xl p-6 shadow-luxury">
                 <span className="text-[10px] uppercase tracking-widest font-semibold text-luxury-gold block mb-2">
                   DIRECT ASSISTANCE
@@ -52,48 +52,48 @@ const BookingPage = () => {
               {/* Executive Commitments */}
               <div className="bg-luxury-surface border border-luxury-border rounded-2xl p-6 shadow-luxury space-y-4">
                 <h4 className="text-xs uppercase tracking-wider font-semibold text-white">
-                  Executive Travel Guarantees
+                  Service Standards
                 </h4>
 
                 <div className="space-y-3.5 text-xs">
                   <div className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-luxury-gold shrink-0 mt-0.5" />
                     <p className="text-zinc-400 leading-normal">
-                      <strong className="text-white">FlightAware Tracking:</strong> Chauffeur adjusts staging automatically based on real-time flight telemetry.
+                      <strong className="text-white">Professional Chauffeurs:</strong> Experienced, discreet drivers in formal executive attire.
                     </p>
                   </div>
 
                   <div className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-luxury-gold shrink-0 mt-0.5" />
                     <p className="text-zinc-400 leading-normal">
-                      <strong className="text-white">45-Minute Grace Period:</strong> Complimentary wait time for all commercial domestic & international arrivals.
+                      <strong className="text-white">Advance Reservations:</strong> Book ahead for scheduled airport pickups, corporate travel, and special occasions.
                     </p>
                   </div>
 
                   <div className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-luxury-gold shrink-0 mt-0.5" />
                     <p className="text-zinc-400 leading-normal">
-                      <strong className="text-white">All-Inclusive Flat Rates:</strong> All highway tolls, port fees, and surcharges included with zero surge pricing.
+                      <strong className="text-white">Transparent Pricing:</strong> $125/hr with 3-hour minimum. Additional time billed in 30-min increments.
                     </p>
                   </div>
 
                   <div className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-luxury-gold shrink-0 mt-0.5" />
                     <p className="text-zinc-400 leading-normal">
-                      <strong className="text-white">Strict Discretion:</strong> Certified professional chauffeurs bound by NDA protocols.
+                      <strong className="text-white">Optional Gratuity:</strong> Driver gratuity is always optional, never automatic.
                     </p>
                   </div>
                 </div>
               </div>
 
-              {/* Operating Hubs Summary */}
+              {/* Service Areas Summary */}
               <div className="bg-luxury-card border border-luxury-border rounded-xl p-5 text-xs text-zinc-400 space-y-2">
                 <div className="flex items-center gap-2 text-luxury-gold font-semibold uppercase tracking-wider text-[11px]">
-                  <Clock className="w-3.5 h-3.5" />
-                  <span>Primary Airport Corridors</span>
+                  <MapPin className="w-3.5 h-3.5" />
+                  <span>Primary Service Areas</span>
                 </div>
                 <p className="leading-relaxed">
-                  Daily nonstop service connecting Harrisburg (MDT), Philadelphia (PHL), New York (JFK & LGA), Newark (EWR), Baltimore (BWI), and Dulles (IAD).
+                  Hershey, Harrisburg, Lancaster, Lebanon, PA — Long-distance to NY, NJ, MD & Washington D.C.
                 </p>
               </div>
             </div>

@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "item_type": "vehicle",
+    "item_id": 1,
+    "title": "2025 Lincoln Navigator L (Black Luxury SUV)",
+    "base_rate": 375.0,
+    "hourly_rate": 125.0,
+    "minimum_hours": 3,
+    "display_text": "$125/hr (3-Hour Minimum) — $375 Base",
+    "custom_quote_note": "Hourly rate $125/hr with 3-hour minimum ($375). Additional time billed in 30-minute increments ($62.50 each). Garage travel time, tolls, and parking additional if applicable. Optional post-trip driver gratuity separate.",
+    "is_visible": true
+  },
+  {
+    "id": 2,
+    "item_type": "service",
+    "item_id": 1,
+    "title": "Airport Transfers (MDT / PHL / JFK / LGA / EWR / BWI / DCA)",
+    "base_rate": 195.0,
+    "hourly_rate": null,
+    "minimum_hours": null,
+    "display_text": "Starting from $195 (Flat rate point-to-point)",
+    "custom_quote_note": "Flat rate varies by airport. Includes luggage assistance. Garage travel, tolls, parking additional if applicable. Optional post-trip driver gratuity separate.",
+    "is_visible": true
+  },
+  {
+    "id": 3,
+    "item_type": "service",
+    "item_id": 2,
+    "title": "Corporate Transportation & Executive Travel",
+    "base_rate": 225.0,
+    "hourly_rate": 125.0,
+    "minimum_hours": 3,
+    "display_text": "Starting from $225 or $125/hr as-directed",
+    "custom_quote_note": "Discreet, professional chauffeur service. $125/hr with 3-hour minimum for hourly charters. Garage travel, tolls, parking additional if applicable. Optional post-trip driver gratuity separate.",
+    "is_visible": true
+  },
+  {
+    "id": 4,
+    "item_type": "service",
+    "item_id": 5,
+    "title": "Hotel Transfers",
+    "base_rate": 185.0,
+    "hourly_rate": 125.0,
+    "minimum_hours": 3,
+    "display_text": "Starting from $185 or $125/hr as-directed",
+    "custom_quote_note": "Door-to-door private SUV transfers. $125/hr with 3-hour minimum for hourly charters. Garage travel, tolls, parking additional if applicable. Optional post-trip driver gratuity separate.",
+    "is_visible": true
+  },
+  {
+    "id": 5,
+    "item_type": "service",
+    "item_id": 5,
+    "title": "Weddings & Special Events",
+    "base_rate": 375.0,
+    "hourly_rate": 145.0,
+    "minimum_hours": 3,
+    "display_text": "Custom packages from $375 (3-hour minimum)",
+    "custom_quote_note": "Professional chauffeur in formal attire. $145/hr with 3-hour minimum. Garage travel, tolls, parking additional if applicable. Optional post-trip driver gratuity separate.",
+    "is_visible": true
+  },
+  {
+    "id": 6,
+    "item_type": "service",
+    "item_id": 6,
+    "title": "Long-Distance Travel (PA, NY, NJ, MD, DC)",
+    "base_rate": 495.0,
+    "hourly_rate": 125.0,
+    "minimum_hours": 3,
+    "display_text": "Custom quote per route or $125/hr as-directed",
+    "custom_quote_note": "Private intercity ground transportation. $125/hr with 3-hour minimum for hourly charters. Garage travel, tolls, parking additional if applicable. Optional post-trip driver gratuity separate.",
+    "is_visible": true
+  }
+]

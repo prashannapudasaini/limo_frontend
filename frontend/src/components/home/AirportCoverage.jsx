@@ -28,6 +28,16 @@ const defaultAirports = [
     code: 'EWR',
     name: 'Newark Liberty International Airport',
     rate: 'From $425'
+  },
+  {
+    code: 'BWI',
+    name: 'Baltimore/Washington International',
+    rate: 'From $375'
+  },
+  {
+    code: 'DCA',
+    name: 'Ronald Reagan Washington National',
+    rate: 'From $395'
   }
 ];
 
@@ -79,11 +89,11 @@ const AirportCoverage = () => {
             </span>
 
             <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-white leading-[1.12]">
-              Seamless Airport Transfers
+              Airport Transfers & Long-Distance Travel
             </h2>
 
             <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-normal max-w-md">
-              We provide reliable transportation to and from major airports, ensuring a smooth and stress-free journey with all-inclusive pricing and flight monitoring.
+              Reliable private transportation to MDT, PHL, JFK, LGA, EWR, BWI, DCA. Long-distance service connecting Hershey, Harrisburg, Lancaster, Lebanon with PA, NY, NJ, MD & DC.
             </p>
 
             <div className="pt-2">
@@ -97,10 +107,10 @@ const AirportCoverage = () => {
             </div>
           </div>
 
-          {/* Right Column: 5 Glass Airport Cards with Flat Rates */}
+          {/* Right Column: 7 Glass Airport Cards with Flat Rates */}
           <div className="lg:col-span-7">
             {/* Desktop / Tablet Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3 sm:gap-4">
               {airportsList.map((airport, idx) => (
                 <Link
                   key={idx}

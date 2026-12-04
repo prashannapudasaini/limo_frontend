@@ -18,15 +18,24 @@ const AIRPORTS = [
   { code: "DCA", name: "Ronald Reagan Washington National Airport (DCA)" }
 ];
 
+// Duration options: 3-hour minimum, 30-minute increments
 const DURATION_OPTIONS = [
   { value: 3, label: "3.0 Hours (Minimum — $375.00)" },
   { value: 3.5, label: "3.5 Hours ($437.50)" },
   { value: 4, label: "4.0 Hours ($500.00)" },
   { value: 4.5, label: "4.5 Hours ($562.50)" },
   { value: 5, label: "5.0 Hours ($625.00)" },
+  { value: 5.5, label: "5.5 Hours ($687.50)" },
   { value: 6, label: "6.0 Hours ($750.00)" },
+  { value: 6.5, label: "6.5 Hours ($812.50)" },
+  { value: 7, label: "7.0 Hours ($875.00)" },
+  { value: 7.5, label: "7.5 Hours ($937.50)" },
   { value: 8, label: "8.0 Hours ($1,000.00)" }
 ];
+
+const HOURLY_RATE = 125;
+const MIN_HOURS = 3;
+const HALF_HOUR_RATE = HOURLY_RATE / 2; // $62.50
 
 const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
   const [searchParams] = useSearchParams();
@@ -59,6 +68,22 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
   });
 
   const isHourly = formData.trip_type === 'hourly';
+
+  // Calculate pricing locally for immediate feedback
+  const calculateLocalPricing = (durationHours) => {
+    if (!isHourly) return { baseFare: 0, additionalTime: 0, total: 0 };
+
+    const billedHours = Math.max(MIN_HOURS, Math.round(durationHours * 2) / 2);
+    const baseFare = MIN_HOURS * HOURLY_RATE; // $375
+    const additionalHalfHours = Math.max(0, (billedHours - MIN_HOURS) / 0.5);
+    const additionalTime = additionalHalfHours * HALF_HOUR_RATE;
+    const total = baseFare + additionalTime;
+
+    return { baseFare, additionalTime, total, billedHours };
+  };
+
+  // Local pricing state for immediate display
+  const localPricing = calculateLocalPricing(formData.duration_hours);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -128,12 +153,19 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
       setError('Please enter a valid email address.');
       return;
     }
+    if (formData.passengers > 6) {
+      setError('Maximum passenger capacity is 6 for the 2025 Lincoln Navigator L.');
+      return;
+    }
 
     setLoading(true);
     setError(null);
 
     try {
-      const estimatedTotal = quoteData?.estimated_total || (isHourly ? 375 : 250);
+      // Use local pricing for immediate calculation, fallback to quoteData
+      const pricing = isHourly ? localPricing : { total: quoteData?.estimated_total || 250 };
+      const estimatedTotal = pricing.total;
+
       const validStops = stops.map((s) => s.trim()).filter(Boolean);
       const notesWithStops = [
         validStops.length > 0 ? `Stops: ${validStops.join(' -> ')}` : '',
@@ -146,8 +178,8 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
         ...formData,
         service_type: isHourly ? 'Private Hourly Chauffeur' : formData.service_type,
         customer_notes: notesWithStops,
-        duration_hours: Math.max(3, Math.round(formData.duration_hours)),
-        billable_hours: formData.duration_hours,
+        duration_hours: isHourly ? Math.max(MIN_HOURS, Math.round(formData.duration_hours * 2) / 2) : 1,
+        billable_hours: isHourly ? localPricing.billedHours : 1,
         estimated_quote: estimatedTotal,
         transportation_fare: estimatedTotal,
         quote_breakdown: quoteData || {}
@@ -222,9 +254,11 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
     );
   }
 
-  const baseFare = quoteData?.base_transportation_fare ?? (isHourly ? 375 : 250);
-  const addlTime = quoteData?.additional_time_charge ?? 0;
-  const estTotal = quoteData?.estimated_total ?? (baseFare + addlTime);
+  // Use quoteData if available, otherwise use local calculation
+  const baseFare = isHourly ? localPricing.baseFare : (quoteData?.base_transportation_fare ?? 0);
+  const addlTime = isHourly ? localPricing.additionalTime : (quoteData?.additional_time_charge ?? 0);
+  const estTotal = isHourly ? localPricing.total : (quoteData?.estimated_total ?? (baseFare + addlTime));
+  const billedHours = isHourly ? localPricing.billedHours : 1;
 
   return (
     <form
@@ -237,7 +271,7 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
           Book Your Ride
         </h2>
         <p className="text-xs sm:text-sm text-zinc-500">
-          Get an instant quote in seconds • 2025 Lincoln Navigator L (Up to 6 Passengers)
+          2025 Lincoln Navigator L • Up to 6 Passengers • $125/hr (3-Hour Minimum)
         </p>
       </div>
 
@@ -492,7 +526,7 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
       {isHourly && (
         <div>
           <label className="block text-xs font-semibold text-zinc-700 mb-1.5">
-            Duration (3-Hour Minimum • 30-Min Increments)
+            Duration (3-Hour Minimum • 30-Min Increments @ $62.50)
           </label>
           <select
             name="duration_hours"
@@ -504,6 +538,9 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
               <option key={d.value} value={d.value}>{d.label}</option>
             ))}
           </select>
+          <p className="text-[11px] text-zinc-500 mt-1.5">
+            Billed duration: <strong>{billedHours.toFixed(1)} hours</strong> = <strong>${localPricing.total.toFixed(2)}</strong> transportation fare
+          </p>
         </div>
       )}
 
@@ -562,18 +599,33 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
         </div>
 
         <div className="space-y-1 text-xs text-zinc-600">
-          <div className="flex justify-between">
-            <span>Base Transportation Fare:</span>
-            <span className="font-semibold text-zinc-900">${Number(baseFare).toFixed(2)}</span>
-          </div>
-          {addlTime > 0 && (
-            <div className="flex justify-between">
-              <span>Additional 30-Min Increments:</span>
-              <span className="font-semibold text-zinc-900">${Number(addlTime).toFixed(2)}</span>
-            </div>
+          {isHourly ? (
+            <>
+              <div className="flex justify-between">
+                <span>Base Transportation Fare (3 hrs @ $125/hr):</span>
+                <span className="font-semibold text-zinc-900">$375.00</span>
+              </div>
+              {addlTime > 0 && (
+                <div className="flex justify-between">
+                  <span>Additional Time ({((billedHours - 3) / 0.5).toFixed(0)} × 30-min @ $62.50):</span>
+                  <span className="font-semibold text-zinc-900">${Number(addlTime).toFixed(2)}</span>
+                </div>
+              )}
+            </>
+          ) : (
+            <>
+              <div className="flex justify-between">
+                <span>Base Transportation Fare:</span>
+                <span className="font-semibold text-zinc-900">${Number(baseFare).toFixed(2)}</span>
+              </div>
+            </>
           )}
           <div className="flex justify-between">
-            <span>Garage Travel, Tolls &amp; Parking:</span>
+            <span>Garage Travel Time:</span>
+            <span>Admin-entered per route</span>
+          </div>
+          <div className="flex justify-between">
+            <span>Tolls &amp; Parking:</span>
             <span>Additional if applicable</span>
           </div>
           <div className="flex justify-between">

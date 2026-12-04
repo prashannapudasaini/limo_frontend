@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  Plane, Briefcase, Clock, Building2, Heart, Award, 
-  Compass, ArrowRight, Check, ShieldCheck 
+import {
+  Plane, Briefcase, Clock, Building2, Heart, Award,
+  Compass, ArrowRight, Check
 } from 'lucide-react';
 import PageHero from '../components/common/PageHero';
 import { getServices } from '../services/api';
@@ -30,7 +30,7 @@ const services = [
     title: "Corporate Transportation",
     icon: Briefcase,
     image: "/images/custom/service-corporate.webp",
-    description: "Luxury ground transportation for professionals. Executive transportation designed for efficiency, privacy, and professionalism across Hershey, Harrisburg, Lancaster, Lebanon, and the Northeast corridor.",
+    description: "Executive transportation designed for efficiency, privacy, and professionalism. Your business schedule demands more than just a ride — it requires dependable, discreet, and detail-oriented service across Hershey, Harrisburg, Lancaster, Lebanon, and the Northeast corridor.",
     benefits: [
       "Discreet, punctual chauffeur service in our black 2025 Lincoln Navigator L",
       "Quiet cabin ideal for calls, preparation, and business travel",
@@ -44,7 +44,7 @@ const services = [
     serviceParam: "Private Hourly Chauffeur",
     title: "Private Chauffeur Service",
     icon: Clock,
-    image: "/images/custom/fleet-escalade-front.webp",
+    image: "/images/custom/fleet-suv.webp",
     description: "Dedicated hourly private chauffeur service at $125/hr (3-hour minimum) in our black 2025 Lincoln Navigator L. Enjoy flexible point-to-point or multi-stop travel tailored to your advance reservation.",
     benefits: [
       "$125/hr rate with a 3-hour minimum reservation",
@@ -163,7 +163,7 @@ const ServicesPage = () => {
         backgroundImage="/images/custom/fleet-suv.webp"
       />
 
-      {/* 2. Introduction */}
+      {/* 2. Corporate Transportation Section */}
       <section className="py-16 md:py-24 bg-[#0B0B0C]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center space-y-4">
@@ -174,7 +174,13 @@ const ServicesPage = () => {
               Executive Transportation Designed for Efficiency, Privacy &amp; Professionalism
             </h2>
             <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-normal">
-              Everest Executive Limo LLC provides reliable, safe, and comfortable private transportation in our black 2025 Lincoln Navigator L for up to 6 passengers. Whether you are traveling for corporate meetings, airport transfers (MDT, PHL, JFK, LGA, EWR, BWI, DCA), or special occasions, we deliver dependable advance-reservation service with clear pricing.
+              Your business schedule demands more than just a ride — it requires dependable, discreet, and detail-oriented service. Everest Executive Limo LLC provides refined transportation for corporate meetings, conferences, business travel, and airport transfers.
+            </p>
+            <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-normal">
+              Whether you're welcoming a business client, traveling to an important meeting, or preparing for a high-stakes presentation, our professional chauffeur service and luxury 2025 Lincoln Navigator L help you arrive comfortably and on time.
+            </p>
+            <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-normal">
+              With personalized service, attention to detail, and a commitment to punctuality, Everest Executive Limo LLC delivers a seamless, professional travel experience.
             </p>
           </div>
         </div>
