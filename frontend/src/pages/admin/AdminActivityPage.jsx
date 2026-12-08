@@ -30,16 +30,16 @@ const AdminActivityPage = () => {
   const getActionBadge = (action) => {
     const act = (action || '').toLowerCase();
     if (act.includes('login')) {
-      return 'bg-blue-950/50 text-blue-400 border-blue-800/60';
+      return 'bg-blue-50 text-blue-700 border-blue-200';
     }
     if (act.includes('delete') || act.includes('failed')) {
-      return 'bg-red-950/50 text-red-400 border-red-800/60';
+      return 'bg-red-50 text-red-700 border-red-200';
     }
     if (act.includes('status') || act.includes('booking')) {
-      return 'bg-emerald-950/50 text-emerald-400 border-emerald-800/60';
+      return 'bg-emerald-50 text-emerald-700 border-emerald-200';
     }
     if (act.includes('pricing') || act.includes('page') || act.includes('fleet') || act.includes('service')) {
-      return 'bg-amber-950/50 text-amber-400 border-amber-800/60';
+      return 'bg-amber-50 text-amber-700 border-amber-200';
     }
     return 'bg-luxury-card text-luxury-gold border-luxury-gold/30';
   };
@@ -60,7 +60,7 @@ const AdminActivityPage = () => {
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-luxury-border">
         <div>
-          <span className="text-[10px] uppercase tracking-widest text-luxury-gold font-bold block mb-1">
+          <span className="text-[10px] text-luxury-gold font-semibold block mb-1">
             Security & Compliance Audit
           </span>
           <h1 className="font-serif text-2xl sm:text-3xl font-normal text-luxury-textPrimary">
@@ -107,7 +107,7 @@ const AdminActivityPage = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="bg-luxury-card/80 border-b border-luxury-border text-luxury-textSecondary uppercase tracking-wider font-semibold">
+              <tr className="bg-luxury-card/80 border-b border-luxury-border text-luxury-textSecondary font-semibold">
                 <th className="py-3.5 px-4">Action</th>
                 <th className="py-3.5 px-4">Administrator</th>
                 <th className="py-3.5 px-4">Affected Record / Details</th>
@@ -126,7 +126,7 @@ const AdminActivityPage = () => {
                 filteredLogs.map((log) => (
                   <tr key={log.id} className="hover:bg-luxury-card/40 transition-colors">
                     <td className="py-3.5 px-4 whitespace-nowrap">
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-mono tracking-wider uppercase border ${getActionBadge(log.action)}`}>
+                      <span className={`px-2 py-0.5 rounded text-[11px] font-mono border ${getActionBadge(log.action)}`}>
                         {log.action}
                       </span>
                     </td>

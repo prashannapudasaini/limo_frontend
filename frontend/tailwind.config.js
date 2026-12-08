@@ -8,24 +8,25 @@ export default {
     extend: {
       colors: {
         luxury: {
-          bg: "#0B0B0C",           // Main background: #0B0B0C
-          surface: "#151517",      // Secondary background: #151517
-          card: "#1D1D20",         // Card background: #1D1D20
-          elevated: "#242428",
-          border: "#28282D",
-          borderLight: "#383840",
-          gold: "#C5A46D",         // Luxury gold: #C5A46D
-          goldHover: "#D5B982",    // Gold hover: #D5B982
-          goldLight: "#E8D8B8",
-          goldMuted: "rgba(197, 164, 109, 0.15)",
-          ivory: "#F7F5F0",        // Ivory: #F7F5F0
-          lightBg: "#F7F5F0",
-          white: "#FFFFFF",        // White: #FFFFFF
-          textDark: "#171717",     // Main dark text: #171717
-          textPrimary: "#F5F3EF",
-          textSecondary: "#A7A5A0",// Secondary text: #A7A5A0
-          textMuted: "#6E6D68",
-        }
+        // Values live in src/index.css as RGB channels (:root = public site, .admin-theme = admin panel)
+        bg: "rgb(var(--lx-bg) / <alpha-value>)",
+        surface: "rgb(var(--lx-surface) / <alpha-value>)",
+        card: "rgb(var(--lx-card) / <alpha-value>)",
+        elevated: "rgb(var(--lx-elevated) / <alpha-value>)",
+        border: "rgb(var(--lx-border) / <alpha-value>)",
+        borderLight: "rgb(var(--lx-border-light) / <alpha-value>)",
+        gold: "rgb(var(--lx-gold) / <alpha-value>)",
+        goldHover: "rgb(var(--lx-gold-hover) / <alpha-value>)",
+        goldLight: "rgb(var(--lx-gold-light) / <alpha-value>)",
+        ivory: "rgb(var(--lx-ivory) / <alpha-value>)",
+        lightBg: "rgb(var(--lx-light-bg) / <alpha-value>)",
+        white: "rgb(var(--lx-white) / <alpha-value>)",
+        textDark: "rgb(var(--lx-text-dark) / <alpha-value>)",
+        textPrimary: "rgb(var(--lx-text-primary) / <alpha-value>)",
+        textSecondary: "rgb(var(--lx-text-secondary) / <alpha-value>)",
+        textMuted: "rgb(var(--lx-text-muted) / <alpha-value>)",
+        goldMuted: "var(--lx-gold-muted)",
+      }
       },
       fontFamily: {
         serif: ['"Cormorant Garamond"', 'Playfair Display', 'Georgia', 'serif'],

@@ -131,7 +131,7 @@ const AdminPricingPage = () => {
     <div className="space-y-6 animate-fade-in">
       {/* Toast Notification */}
       {notification && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-xl bg-emerald-950/90 text-emerald-300 border border-emerald-800 shadow-luxury text-xs font-medium animate-fade-in">
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-luxury text-xs font-medium animate-fade-in">
           <CheckCircle className="w-4 h-4 shrink-0" />
           <span>{notification}</span>
         </div>
@@ -140,7 +140,7 @@ const AdminPricingPage = () => {
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-luxury-border">
         <div>
-          <span className="text-[10px] uppercase tracking-widest text-luxury-gold font-bold block mb-1">
+          <span className="text-[10px] text-luxury-gold font-semibold block mb-1">
             Commercial Rates & Transparency
           </span>
           <h1 className="font-serif text-2xl sm:text-3xl font-normal text-luxury-textPrimary">
@@ -191,7 +191,7 @@ const AdminPricingPage = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="bg-luxury-card/80 border-b border-luxury-border text-luxury-textSecondary uppercase tracking-wider font-semibold">
+              <tr className="bg-luxury-card/80 border-b border-luxury-border text-luxury-textSecondary font-semibold">
                 <th className="py-3.5 px-4">Service / Vehicle Title</th>
                 <th className="py-3.5 px-4">Type</th>
                 <th className="py-3.5 px-4">Base Starting Rate</th>
@@ -221,7 +221,7 @@ const AdminPricingPage = () => {
                       )}
                     </td>
                     <td className="py-3.5 px-4">
-                      <span className="px-2 py-0.5 rounded text-[10px] font-mono uppercase tracking-wider bg-luxury-card border border-luxury-border text-luxury-gold">
+                      <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-luxury-card border border-luxury-border text-luxury-gold">
                         {item.item_type}
                       </span>
                     </td>
@@ -245,8 +245,8 @@ const AdminPricingPage = () => {
                         onClick={() => handleToggleVisibility(item)}
                         className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-medium border transition-colors ${
                           item.is_visible !== false
-                            ? 'bg-emerald-950/40 text-emerald-400 border-emerald-800/50 hover:bg-emerald-950/60'
-                            : 'bg-zinc-900 text-zinc-500 border-zinc-800 hover:bg-zinc-850'
+                            ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-50'
+                            : 'bg-luxury-elevated text-luxury-textMuted border-luxury-border hover:bg-zinc-850'
                         }`}
                       >
                         {item.is_visible !== false ? (
@@ -273,7 +273,7 @@ const AdminPricingPage = () => {
                         <button
                           type="button"
                           onClick={() => handleDelete(item)}
-                          className="p-1.5 rounded-lg bg-luxury-card text-luxury-textSecondary hover:text-red-400 transition-colors"
+                          className="p-1.5 rounded-lg bg-luxury-card text-luxury-textSecondary hover:text-red-700 transition-colors"
                           title="Delete Pricing Rule"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -290,10 +290,10 @@ const AdminPricingPage = () => {
 
       {/* Modal Create / Edit */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-md">
           <div className="bg-luxury-surface border border-luxury-border rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl animate-scale-up">
             <div className="p-5 border-b border-luxury-border flex items-center justify-between">
-              <h3 className="font-serif text-lg font-bold text-luxury-textPrimary">
+              <h3 className="font-serif text-lg font-semibold text-luxury-textPrimary">
                 {editingItem ? 'Edit Price Schedule' : 'Create New Price Schedule'}
               </h3>
               <button

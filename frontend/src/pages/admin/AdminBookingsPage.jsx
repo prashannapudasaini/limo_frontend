@@ -193,7 +193,7 @@ const AdminBookingsPage = () => {
     <div className="space-y-6 animate-fade-in pb-12">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-xl bg-emerald-950/90 text-emerald-300 border border-emerald-800 shadow-luxury text-xs font-medium animate-fade-in">
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-luxury text-xs font-medium animate-fade-in">
           <Check className="w-4 h-4 shrink-0" />
           <span>{toastMessage}</span>
         </div>
@@ -202,7 +202,7 @@ const AdminBookingsPage = () => {
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-luxury-border">
         <div>
-          <span className="text-[10px] uppercase tracking-widest text-luxury-gold font-bold block mb-1">
+          <span className="text-[10px] text-luxury-gold font-semibold block mb-1">
             Dispatch Operations
           </span>
           <h1 className="font-serif text-2xl sm:text-3xl font-normal text-luxury-textPrimary">
@@ -319,7 +319,7 @@ const AdminBookingsPage = () => {
           <div className="hidden lg:block bg-luxury-surface border border-luxury-border rounded-2xl overflow-x-auto shadow-luxury">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-luxury-card/90 border-b border-luxury-border text-luxury-textSecondary uppercase tracking-wider font-semibold text-[11px]">
+                <tr className="bg-luxury-card/90 border-b border-luxury-border text-luxury-textSecondary font-semibold text-[11px]">
                   <th className="py-3.5 px-3 whitespace-nowrap">Ref Code</th>
                   <th className="py-3.5 px-3 whitespace-nowrap">Customer Name</th>
                   <th className="py-3.5 px-3">Pickup Location</th>
@@ -340,7 +340,7 @@ const AdminBookingsPage = () => {
                     className="hover:bg-luxury-card/40 transition-colors cursor-pointer group"
                   >
                     <td className="py-3 px-3 whitespace-nowrap">
-                      <span className="font-mono font-bold text-luxury-gold group-hover:underline">
+                      <span className="font-mono font-semibold text-luxury-gold group-hover:underline">
                         {booking.reference_code}
                       </span>
                     </td>
@@ -383,14 +383,14 @@ const AdminBookingsPage = () => {
                           <button
                             type="button"
                             onClick={(e) => handleQuickStatusChange(booking.id, 'Confirmed', e)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs shadow-sm transition-all active:scale-95"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs shadow-sm transition-colors active:scale-95"
                             title="Accept & Confirm Request"
                           >
                             <Check className="w-3.5 h-3.5" />
                             <span>Accept</span>
                           </button>
                         ) : (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-950/60 text-emerald-400 font-mono text-[10px] uppercase border border-emerald-800/60 font-semibold tracking-wider">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-mono text-[11px] border border-emerald-200 font-semibold">
                             <Check className="w-3 h-3" /> Accepted
                           </span>
                         )}
@@ -400,7 +400,7 @@ const AdminBookingsPage = () => {
                           <button
                             type="button"
                             onClick={(e) => handleQuickStatusChange(booking.id, 'Under Review', e)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-medium text-xs shadow-sm transition-all active:scale-95"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-medium text-xs shadow-sm transition-colors active:scale-95"
                             title="Mark Under Review"
                           >
                             <Clock className="w-3.5 h-3.5" />
@@ -415,7 +415,7 @@ const AdminBookingsPage = () => {
                             e.stopPropagation();
                             setSelectedBooking(booking);
                           }}
-                          className="p-1.5 rounded-lg bg-luxury-card hover:bg-luxury-gold hover:text-luxury-bg border border-luxury-border text-luxury-textSecondary transition-all"
+                          className="p-1.5 rounded-lg bg-luxury-card hover:bg-luxury-gold hover:text-luxury-bg border border-luxury-border text-luxury-textSecondary transition-colors"
                           title="View Complete Journey Details"
                         >
                           <Eye className="w-4 h-4" />
@@ -425,7 +425,7 @@ const AdminBookingsPage = () => {
                         <button
                           type="button"
                           onClick={(e) => handleDelete(booking.id, e)}
-                          className="p-1.5 rounded-lg bg-luxury-card hover:bg-red-600 hover:text-white border border-luxury-border text-red-400 hover:border-red-500 transition-all"
+                          className="p-1.5 rounded-lg bg-luxury-card hover:bg-red-600 hover:text-luxury-textPrimary border border-luxury-border text-red-700 hover:border-red-500 transition-colors"
                           title="Delete Request"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -452,7 +452,7 @@ const AdminBookingsPage = () => {
                 className="bg-luxury-surface border border-luxury-border rounded-xl p-4 shadow-luxury hover:border-luxury-gold/40 transition-colors cursor-pointer space-y-3"
               >
                 <div className="flex items-center justify-between pb-2 border-b border-luxury-border/60">
-                  <span className="font-mono font-bold text-xs text-luxury-gold">
+                  <span className="font-mono font-semibold text-xs text-luxury-gold">
                     {booking.reference_code}
                   </span>
                   <Badge variant={booking.status} size="xs">
@@ -495,13 +495,13 @@ const AdminBookingsPage = () => {
                       <button
                         type="button"
                         onClick={(e) => handleQuickStatusChange(booking.id, 'Confirmed', e)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs shadow-sm transition-all"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs shadow-sm transition-colors"
                       >
                         <Check className="w-3 h-3" />
                         <span>Accept</span>
                       </button>
                     ) : (
-                      <span className="px-2 py-0.5 rounded text-[10px] font-mono uppercase bg-emerald-950/40 text-emerald-400 border border-emerald-800/50">
+                      <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-50 text-emerald-700 border border-emerald-200">
                         Accepted
                       </span>
                     )}
@@ -510,7 +510,7 @@ const AdminBookingsPage = () => {
                       <button
                         type="button"
                         onClick={(e) => handleQuickStatusChange(booking.id, 'Under Review', e)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-medium text-xs shadow-sm transition-all"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-medium text-xs shadow-sm transition-colors"
                       >
                         <Clock className="w-3 h-3" />
                         <span>Review</span>
@@ -528,7 +528,7 @@ const AdminBookingsPage = () => {
                     <button
                       type="button"
                       onClick={(e) => handleDelete(booking.id, e)}
-                      className="p-1.5 rounded-lg bg-luxury-card hover:bg-red-600 hover:text-white border border-luxury-border text-red-400 transition-colors"
+                      className="p-1.5 rounded-lg bg-luxury-card hover:bg-red-600 hover:text-luxury-textPrimary border border-luxury-border text-red-700 transition-colors"
                       title="Delete Request"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -554,7 +554,7 @@ const AdminBookingsPage = () => {
       {/* Manual Booking Creation Modal */}
       {createModalOpen && (
         <div
-          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-black/40 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
           onClick={() => setCreateModalOpen(false)}
         >
           <div
@@ -568,7 +568,7 @@ const AdminBookingsPage = () => {
                   <Plus className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="font-serif text-lg font-bold text-luxury-textPrimary">
+                  <h3 className="font-serif text-lg font-semibold text-luxury-textPrimary">
                     Create Manual Booking Request
                   </h3>
                   <span className="text-[11px] text-luxury-textSecondary">
@@ -589,7 +589,7 @@ const AdminBookingsPage = () => {
             <form onSubmit={handleManualFormSubmit} className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 text-xs">
               {/* Customer Contact */}
               <div className="bg-luxury-card border border-luxury-border rounded-xl p-4 space-y-3">
-                <span className="text-[11px] uppercase tracking-wider font-semibold text-luxury-gold block">
+                <span className="text-[11px] font-semibold text-luxury-gold block">
                   1. Customer Contact Details
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -637,7 +637,7 @@ const AdminBookingsPage = () => {
 
               {/* Journey Itinerary */}
               <div className="bg-luxury-card border border-luxury-border rounded-xl p-4 space-y-3">
-                <span className="text-[11px] uppercase tracking-wider font-semibold text-luxury-gold block">
+                <span className="text-[11px] font-semibold text-luxury-gold block">
                   2. Journey Itinerary & Timing
                 </span>
 
@@ -763,7 +763,7 @@ const AdminBookingsPage = () => {
 
               {/* Vehicle & Specs */}
               <div className="bg-luxury-card border border-luxury-border rounded-xl p-4 space-y-3">
-                <span className="text-[11px] uppercase tracking-wider font-semibold text-luxury-gold block">
+                <span className="text-[11px] font-semibold text-luxury-gold block">
                   3. Vehicle & Passenger Capacity
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -839,7 +839,7 @@ const AdminBookingsPage = () => {
                   variant="primary"
                   size="sm"
                   loading={createLoading}
-                  className="font-bold text-xs"
+                  className="font-semibold text-xs"
                 >
                   Create & Record Booking
                 </Button>

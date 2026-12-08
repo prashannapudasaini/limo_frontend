@@ -148,7 +148,7 @@ const AdminServicesPage = () => {
     <div className="space-y-6 animate-fade-in">
       {/* Toast Notification */}
       {notification && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-xl bg-emerald-950/90 text-emerald-300 border border-emerald-800 shadow-luxury text-xs font-medium animate-fade-in">
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-luxury text-xs font-medium animate-fade-in">
           <CheckCircle className="w-4 h-4 shrink-0" />
           <span>{notification}</span>
         </div>
@@ -157,7 +157,7 @@ const AdminServicesPage = () => {
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-luxury-border">
         <div>
-          <span className="text-[10px] uppercase tracking-widest text-luxury-gold font-bold block mb-1">
+          <span className="text-[10px] text-luxury-gold font-semibold block mb-1">
             Service Portfolio
           </span>
           <h1 className="font-serif text-2xl sm:text-3xl font-normal text-luxury-textPrimary">
@@ -195,7 +195,7 @@ const AdminServicesPage = () => {
         {services.map((svc) => (
           <div
             key={svc.id}
-            className={`bg-luxury-surface border rounded-2xl overflow-hidden shadow-luxury transition-all flex flex-col justify-between group ${
+            className={`bg-luxury-surface border rounded-2xl overflow-hidden shadow-luxury transition-colors flex flex-col justify-between group ${
               svc.is_active !== false ? 'border-luxury-border' : 'border-luxury-border/40 opacity-70'
             }`}
           >
@@ -205,14 +205,14 @@ const AdminServicesPage = () => {
                 <img
                   src={svc.image || '/images/custom/service-corporate.webp'}
                   alt={svc.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover transition-transform duration-500"
                 />
                 <div className="absolute top-2 left-2 flex items-center gap-1.5">
-                  <span className="px-2 py-0.5 rounded text-[10px] font-mono tracking-wider uppercase bg-black/80 backdrop-blur-md text-luxury-gold border border-luxury-gold/30">
+                  <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-black/80 backdrop-blur-md text-luxury-gold border border-luxury-gold/30">
                     {svc.category}
                   </span>
                   {svc.featured && (
-                    <span className="px-2 py-0.5 rounded text-[10px] font-mono tracking-wider uppercase bg-luxury-gold text-luxury-bg font-bold flex items-center gap-1">
+                    <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-luxury-gold text-luxury-bg font-semibold flex items-center gap-1">
                       <Star className="w-3 h-3 fill-current" /> Featured
                     </span>
                   )}
@@ -222,7 +222,7 @@ const AdminServicesPage = () => {
               {/* Body */}
               <div className="p-5 space-y-3">
                 <div className="flex items-start justify-between gap-2">
-                  <h3 className="font-serif text-lg font-bold text-luxury-textPrimary">
+                  <h3 className="font-serif text-lg font-semibold text-luxury-textPrimary">
                     {svc.title}
                   </h3>
                   <span className="text-xs font-mono font-medium text-luxury-gold whitespace-nowrap">
@@ -237,7 +237,7 @@ const AdminServicesPage = () => {
                 {/* Key Benefits */}
                 {Array.isArray(svc.benefits) && svc.benefits.length > 0 && (
                   <div className="pt-2 border-t border-luxury-border/60 space-y-1">
-                    <span className="text-[10px] uppercase tracking-wider text-luxury-textMuted font-semibold">
+                    <span className="text-[10px] text-luxury-textMuted font-semibold">
                       Key Inclusions:
                     </span>
                     <ul className="text-xs text-luxury-textSecondary space-y-1">
@@ -260,8 +260,8 @@ const AdminServicesPage = () => {
                 onClick={() => handleToggleActive(svc)}
                 className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium border transition-colors ${
                   svc.is_active !== false
-                    ? 'bg-emerald-950/40 text-emerald-400 border-emerald-800/50'
-                    : 'bg-zinc-900 text-zinc-500 border-zinc-800'
+                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                    : 'bg-luxury-elevated text-luxury-textMuted border-luxury-border'
                 }`}
               >
                 {svc.is_active !== false ? (
@@ -287,7 +287,7 @@ const AdminServicesPage = () => {
                 <button
                   type="button"
                   onClick={() => handleDelete(svc)}
-                  className="p-1.5 rounded-lg bg-luxury-card text-luxury-textSecondary hover:text-red-400 transition-colors"
+                  className="p-1.5 rounded-lg bg-luxury-card text-luxury-textSecondary hover:text-red-700 transition-colors"
                   title="Delete Service"
                 >
                   <Trash2 className="w-4 h-4" />
@@ -300,10 +300,10 @@ const AdminServicesPage = () => {
 
       {/* Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-md overflow-y-auto">
           <div className="bg-luxury-surface border border-luxury-border rounded-2xl w-full max-w-xl my-8 overflow-hidden shadow-2xl animate-scale-up">
             <div className="p-5 border-b border-luxury-border flex items-center justify-between">
-              <h3 className="font-serif text-lg font-bold text-luxury-textPrimary">
+              <h3 className="font-serif text-lg font-semibold text-luxury-textPrimary">
                 {editingService ? `Edit Service: ${editingService.title}` : 'Add New Transportation Service'}
               </h3>
               <button

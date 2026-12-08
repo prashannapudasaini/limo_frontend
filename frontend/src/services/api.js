@@ -102,32 +102,16 @@ export const requestPasswordReset = async (email) => {
   return response.data;
 };
 
-export const resetPassword = async (email, code, newPassword) => {
-  const response = await api.post('/auth/reset-password', { email, code, newPassword });
+export const resetPassword = async (token, newPassword) => {
+  const response = await api.post('/auth/reset-password', { token, new_password: newPassword });
   return response.data;
 };
 
 // ================= DASHBOARD STATS =================
 export const getDashboardStats = async () => {
-  try {
-    const response = await api.get('/stats');
-    return response.data;
-  } catch {
-    return {
-      total_requests: 48,
-      new_requests: 5,
-      pending_requests: 8,
-      confirmed_bookings: 32,
-      completed_bookings: 28,
-      total_fleet: 4,
-      total_services: 7,
-      unread_messages: 2,
-      recent_bookings: [],
-      recent_messages: [],
-      recent_activity: [],
-      on_time_rate: '99.9%',
-    };
-  }
+  // No fallback figures: a failed request must show as an error, never as made-up numbers.
+  const response = await api.get('/stats');
+  return response.data;
 };
 
 // ================= BOOKING REQUESTS =================
@@ -403,3 +387,67 @@ export const chatWithConcierge = async (message, history = []) => {
 };
 
 export default api;
+
+
+// ================= NOTIFICATIONS =================
+export const getNotificationSummary = async () => {
+  const response = await api.get('/notifications/summary');
+  return response.data;
+};
+
+export const getNotifications = async (params = {}) => {
+  const response = await api.get('/notifications', { params });
+  return response.data;
+};
+
+export const markNotificationsRead = async ({ ids, type, all } = {}) => {
+  const response = await api.post('/notifications/read', { ids, type, all: !!all });
+  return response.data;
+};
+
+// ================= BUSINESS MODULES =================
+export const getCalendar = async (from, to) => {
+  const response = await api.get('/admin/calendar', { params: { from, to } });
+  return response.data;
+};
+
+export const getCustomers = async (params = {}) => {
+  const response = await api.get('/admin/customers', { params });
+  return response.data;
+};
+
+export const getCustomer = async (email) => {
+  const response = await api.get('/admin/customers/detail', { params: { email } });
+  return response.data;
+};
+
+export const getPayments = async (params = {}) => {
+  const response = await api.get('/admin/payments', { params });
+  return response.data;
+};
+
+export const getReportSummary = async (params = {}) => {
+  const response = await api.get('/admin/reports/summary', { params });
+  return response.data;
+};
+
+export const getOverview = async () => {
+  const response = await api.get('/admin/overview');
+  return response.data;
+};
+
+// ================= TEAM & PERMISSIONS =================
+export const getTeam = async () => {
+  const response = await api.get('/admin/team');
+  return response.data;
+};
+
+export const createTeamMember = async (data) => {
+  const response = await api.post('/admin/team', data);
+  return response.data;
+};
+
+export const updateTeamMember = async (id, data) => {
+  const response = await api.patch(`/admin/team/${id}`, data);
+  return response.data;
+};

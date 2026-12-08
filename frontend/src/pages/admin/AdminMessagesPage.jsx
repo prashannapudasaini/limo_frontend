@@ -81,7 +81,7 @@ const AdminMessagesPage = () => {
     <div className="space-y-6 animate-fade-in">
       {/* Toast Notification */}
       {notification && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-xl bg-emerald-950/90 text-emerald-300 border border-emerald-800 shadow-luxury text-xs font-medium animate-fade-in">
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-luxury text-xs font-medium animate-fade-in">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{notification}</span>
         </div>
@@ -90,7 +90,7 @@ const AdminMessagesPage = () => {
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-luxury-border">
         <div>
-          <span className="text-[10px] uppercase tracking-widest text-luxury-gold font-bold block mb-1">
+          <span className="text-[10px] text-luxury-gold font-semibold block mb-1">
             Inbound Communications
           </span>
           <h1 className="font-serif text-2xl sm:text-3xl font-normal text-luxury-textPrimary">
@@ -158,7 +158,7 @@ const AdminMessagesPage = () => {
           {messages.map((msg) => (
             <div
               key={msg.id}
-              className={`p-5 rounded-2xl border shadow-luxury transition-all space-y-3 ${
+              className={`p-5 rounded-2xl border shadow-luxury transition-colors space-y-3 ${
                 msg.is_read
                   ? 'bg-luxury-surface border-luxury-border'
                   : 'bg-luxury-surface border-luxury-gold/60 shadow-luxury-glow'
@@ -166,15 +166,15 @@ const AdminMessagesPage = () => {
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-luxury-border/60">
                 <div className="flex items-center gap-2.5">
-                  <span className="font-serif font-bold text-base text-luxury-textPrimary">
+                  <span className="font-serif font-semibold text-base text-luxury-textPrimary">
                     {msg.name}
                   </span>
                   {!msg.is_read ? (
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-luxury-gold text-luxury-bg font-bold uppercase tracking-wider">
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-luxury-gold text-luxury-bg font-semibold">
                       New Inquiry
                     </span>
                   ) : (
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-luxury-card text-luxury-textMuted border border-luxury-border uppercase tracking-wider">
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-luxury-card text-luxury-textMuted border border-luxury-border">
                       Handled
                     </span>
                   )}
@@ -214,7 +214,7 @@ const AdminMessagesPage = () => {
               {/* Internal Notes Section */}
               <div className="bg-luxury-card/60 p-3 rounded-xl border border-luxury-border/40 text-xs space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="font-semibold text-luxury-textSecondary text-[11px] uppercase tracking-wider">
+                  <span className="font-semibold text-luxury-textSecondary text-[11px]">
                     Internal Dispatch Notes:
                   </span>
                   {editingNoteId !== msg.id && (
@@ -258,7 +258,7 @@ const AdminMessagesPage = () => {
                     </div>
                   </div>
                 ) : (
-                  <p className="text-[11px] text-luxury-textMuted italic">
+                  <p className="text-[11px] text-luxury-textMuted">
                     {msg.internal_notes || 'No internal notes added.'}
                   </p>
                 )}
@@ -282,7 +282,7 @@ const AdminMessagesPage = () => {
                 <button
                   type="button"
                   onClick={() => handleDelete(msg)}
-                  className="p-1.5 rounded-lg bg-luxury-card text-luxury-textSecondary hover:text-red-400 transition-colors"
+                  className="p-1.5 rounded-lg bg-luxury-card text-luxury-textSecondary hover:text-red-700 transition-colors"
                   title="Delete Inquiry"
                 >
                   <Trash2 className="w-4 h-4" />

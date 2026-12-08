@@ -137,7 +137,7 @@ const AdminServiceAreasPage = () => {
     <div className="space-y-6 animate-fade-in">
       {/* Toast Notification */}
       {notification && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-xl bg-emerald-950/90 text-emerald-300 border border-emerald-800 shadow-luxury text-xs font-medium animate-fade-in">
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-luxury text-xs font-medium animate-fade-in">
           <CheckCircle className="w-4 h-4 shrink-0" />
           <span>{notification}</span>
         </div>
@@ -146,7 +146,7 @@ const AdminServiceAreasPage = () => {
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-luxury-border">
         <div>
-          <span className="text-[10px] uppercase tracking-widest text-luxury-gold font-bold block mb-1">
+          <span className="text-[10px] text-luxury-gold font-semibold block mb-1">
             Regional Coverage Management
           </span>
           <h1 className="font-serif text-2xl sm:text-3xl font-normal text-luxury-textPrimary">
@@ -184,7 +184,7 @@ const AdminServiceAreasPage = () => {
         {areas.map((area) => (
           <div
             key={area.id}
-            className={`bg-luxury-surface border rounded-2xl p-6 shadow-luxury transition-all flex flex-col justify-between ${
+            className={`bg-luxury-surface border rounded-2xl p-6 shadow-luxury transition-colors flex flex-col justify-between ${
               area.is_active !== false ? 'border-luxury-border' : 'border-luxury-border/40 opacity-75'
             }`}
           >
@@ -196,11 +196,11 @@ const AdminServiceAreasPage = () => {
                     <span className="p-2 rounded-lg bg-luxury-card border border-luxury-gold/30 text-luxury-gold">
                       <MapPin className="w-4 h-4" />
                     </span>
-                    <h2 className="font-serif text-xl font-bold text-luxury-textPrimary">
+                    <h2 className="font-serif text-xl font-semibold text-luxury-textPrimary">
                       {area.state}
                     </h2>
                   </div>
-                  <span className="inline-block mt-2 px-2.5 py-0.5 rounded text-[10px] font-mono tracking-wider uppercase bg-luxury-gold/10 text-luxury-gold border border-luxury-gold/30">
+                  <span className="inline-block mt-2 px-2.5 py-0.5 rounded text-[11px] font-mono bg-luxury-gold/10 text-luxury-gold border border-luxury-gold/30">
                     {area.status}
                   </span>
                 </div>
@@ -211,8 +211,8 @@ const AdminServiceAreasPage = () => {
                     onClick={() => handleToggleActive(area)}
                     className={`px-2.5 py-1 rounded-lg text-[11px] font-medium border transition-colors ${
                       area.is_active !== false
-                        ? 'bg-emerald-950/40 text-emerald-400 border-emerald-800/50'
-                        : 'bg-zinc-900 text-zinc-500 border-zinc-800'
+                        ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                        : 'bg-luxury-elevated text-luxury-textMuted border-luxury-border'
                     }`}
                   >
                     {area.is_active !== false ? 'Active' : 'Inactive'}
@@ -228,7 +228,7 @@ const AdminServiceAreasPage = () => {
                   <button
                     type="button"
                     onClick={() => handleDelete(area)}
-                    className="p-1.5 rounded-lg bg-luxury-card text-luxury-textSecondary hover:text-red-400 transition-colors"
+                    className="p-1.5 rounded-lg bg-luxury-card text-luxury-textSecondary hover:text-red-700 transition-colors"
                     title="Delete Territory"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -244,7 +244,7 @@ const AdminServiceAreasPage = () => {
               {/* Confirmed Cities */}
               {Array.isArray(area.cities) && area.cities.length > 0 && (
                 <div className="pt-3 border-t border-luxury-border/60 space-y-1.5">
-                  <span className="text-[11px] uppercase tracking-wider text-luxury-gold font-semibold flex items-center gap-1.5">
+                  <span className="text-[11px] text-luxury-gold font-semibold flex items-center gap-1.5">
                     <Building2 className="w-3.5 h-3.5" /> Confirmed Key Cities & Corridors:
                   </span>
                   <ul className="text-xs text-luxury-textSecondary space-y-1 pl-1">
@@ -265,7 +265,7 @@ const AdminServiceAreasPage = () => {
                     <Plane className="w-3 h-3 text-luxury-gold" /> Airports:
                   </span>
                   {area.airports.map((ap, idx) => (
-                    <span key={idx} className="px-2 py-0.5 rounded text-[10px] font-mono bg-luxury-card border border-luxury-border text-luxury-textPrimary">
+                    <span key={idx} className="px-2 py-0.5 rounded text-[11px] font-mono bg-luxury-card border border-luxury-border text-luxury-textPrimary">
                       {ap}
                     </span>
                   ))}
@@ -278,10 +278,10 @@ const AdminServiceAreasPage = () => {
 
       {/* Modal Create / Edit */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-md">
           <div className="bg-luxury-surface border border-luxury-border rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl animate-scale-up">
             <div className="p-5 border-b border-luxury-border flex items-center justify-between">
-              <h3 className="font-serif text-lg font-bold text-luxury-textPrimary">
+              <h3 className="font-serif text-lg font-semibold text-luxury-textPrimary">
                 {editingArea ? `Edit Territory: ${editingArea.state}` : 'Add New Service Region'}
               </h3>
               <button

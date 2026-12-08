@@ -60,7 +60,7 @@ const AdminLoginPage = () => {
             alt="Everest Executive Limousine"
             className="h-16 w-auto object-contain mx-auto mb-4 drop-shadow-[0_4px_12px_rgba(197,164,109,0.3)]"
           />
-          <span className="text-[10px] uppercase tracking-widest text-luxury-gold font-bold block mb-1">
+          <span className="text-[10px] text-luxury-gold font-semibold block mb-1">
             Dispatch Administration
           </span>
           <h1 className="font-serif text-2xl sm:text-3xl font-normal text-luxury-textPrimary">
@@ -72,15 +72,15 @@ const AdminLoginPage = () => {
         </div>
 
         {error && (
-          <div className="mb-6 p-3.5 rounded-xl bg-red-950/40 border border-red-800/60 text-red-300 text-xs flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
+          <div className="mb-6 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 shrink-0 text-red-700" />
             <span>{error}</span>
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs uppercase tracking-wider font-medium text-luxury-textSecondary mb-2">
+            <label className="block text-xs font-medium text-luxury-textSecondary mb-2">
               Administrator Email
             </label>
             <div className="relative">
@@ -97,7 +97,7 @@ const AdminLoginPage = () => {
 
           <div>
             <div className="flex items-center justify-between mb-2">
-              <label className="text-xs uppercase tracking-wider font-medium text-luxury-textSecondary">
+              <label className="text-xs font-medium text-luxury-textSecondary">
                 Password
               </label>
               <button
@@ -129,7 +129,7 @@ const AdminLoginPage = () => {
               variant="primary"
               size="md"
               loading={loading}
-              className="w-full justify-center text-xs uppercase tracking-wider font-bold"
+              className="w-full justify-center text-xs font-semibold"
             >
               Sign In to Console <ArrowRight className="w-3.5 h-3.5 ml-2" />
             </Button>
@@ -144,12 +144,12 @@ const AdminLoginPage = () => {
 
       {/* Forgot Password Modal */}
       {forgotModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-md">
           <div className="bg-luxury-surface border border-luxury-border rounded-2xl w-full max-w-md overflow-hidden shadow-2xl p-6 space-y-4 animate-scale-up">
             <div className="flex items-center justify-between pb-3 border-b border-luxury-border">
               <div className="flex items-center gap-2">
                 <KeyRound className="w-4 h-4 text-luxury-gold" />
-                <h3 className="font-serif text-base font-bold text-luxury-textPrimary">
+                <h3 className="font-serif text-base font-semibold text-luxury-textPrimary">
                   Reset Administrator Password
                 </h3>
               </div>
@@ -163,12 +163,12 @@ const AdminLoginPage = () => {
             </div>
 
             {forgotSuccess ? (
-              <div className="p-4 rounded-xl bg-emerald-950/40 border border-emerald-800/60 text-emerald-300 text-xs space-y-2">
+              <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs space-y-2">
                 <div className="flex items-center gap-2 font-semibold">
-                  <CheckCircle className="w-4 h-4 text-emerald-400" />
+                  <CheckCircle className="w-4 h-4 text-emerald-700" />
                   <span>Password Reset Link Sent</span>
                 </div>
-                <p className="text-[11px] leading-relaxed text-emerald-300/80">
+                <p className="text-[11px] leading-relaxed text-emerald-700">
                   {forgotSuccess}
                 </p>
                 <div className="pt-2">

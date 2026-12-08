@@ -100,7 +100,7 @@ const BookingDetailModal = ({ booking, onClose, onUpdated, onDeleted }) => {
 
   return (
     <div 
-      className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-black/40 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
       onClick={onClose}
     >
       <div 
@@ -111,7 +111,7 @@ const BookingDetailModal = ({ booking, onClose, onUpdated, onDeleted }) => {
         <div className="shrink-0 p-4 sm:p-5 border-b border-luxury-border flex items-center justify-between bg-luxury-surface z-10">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="font-mono text-base sm:text-lg font-bold text-luxury-gold">
+              <span className="font-mono text-base sm:text-lg font-semibold text-luxury-gold">
                 {booking.reference_code}
               </span>
               <Badge variant={status}>{status}</Badge>
@@ -133,15 +133,15 @@ const BookingDetailModal = ({ booking, onClose, onUpdated, onDeleted }) => {
         {/* Scrollable Modal Body */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 text-xs sm:text-sm">
           {successMsg && (
-            <div className="p-3 bg-emerald-950/50 border border-emerald-800/70 rounded-xl text-emerald-300 flex items-center gap-2 animate-fade-in text-xs">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-700 flex items-center gap-2 animate-fade-in text-xs">
+              <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
               <span>{successMsg}</span>
             </div>
           )}
 
           {/* Quick Action Decision Bar */}
           <div className="bg-luxury-card/90 border border-luxury-gold/30 rounded-xl p-3 sm:p-4 space-y-2">
-            <span className="text-[11px] uppercase tracking-wider font-semibold text-luxury-gold block">
+            <span className="text-[11px] font-semibold text-luxury-gold block">
               Quick Dispatch Decision:
             </span>
             <div className="flex flex-wrap items-center gap-2">
@@ -149,7 +149,7 @@ const BookingDetailModal = ({ booking, onClose, onUpdated, onDeleted }) => {
                 type="button"
                 onClick={() => handleUpdateWithStatus('Confirmed', 'accept')}
                 disabled={actionLoading !== null}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition-all shadow-md active:scale-95 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition-colors shadow-md active:scale-95 disabled:opacity-50"
               >
                 <Check className="w-3.5 h-3.5" />
                 <span>{actionLoading === 'accept' ? 'Accepting...' : 'Accept & Confirm Request'}</span>
@@ -159,7 +159,7 @@ const BookingDetailModal = ({ booking, onClose, onUpdated, onDeleted }) => {
                 type="button"
                 onClick={() => handleUpdateWithStatus('Under Review', 'review')}
                 disabled={actionLoading !== null}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-semibold text-xs transition-all active:scale-95 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-semibold text-xs transition-colors active:scale-95 disabled:opacity-50"
               >
                 <Clock className="w-3.5 h-3.5" />
                 <span>{actionLoading === 'review' ? 'Updating...' : 'Put Under Review'}</span>
@@ -169,7 +169,7 @@ const BookingDetailModal = ({ booking, onClose, onUpdated, onDeleted }) => {
                 type="button"
                 onClick={() => handleUpdateWithStatus('Quote Sent', 'quote')}
                 disabled={actionLoading !== null}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-purple-700 hover:bg-purple-600 text-white font-semibold text-xs transition-all active:scale-95 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-purple-700 hover:bg-purple-600 text-white font-semibold text-xs transition-colors active:scale-95 disabled:opacity-50"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>{actionLoading === 'quote' ? 'Updating...' : 'Mark Quote Sent'}</span>
@@ -179,7 +179,7 @@ const BookingDetailModal = ({ booking, onClose, onUpdated, onDeleted }) => {
 
           {/* Customer Information */}
           <div className="bg-luxury-card border border-luxury-border rounded-xl p-4 space-y-3">
-            <h4 className="text-xs uppercase tracking-wider font-semibold text-luxury-gold flex items-center gap-1.5">
+            <h4 className="text-xs font-semibold text-luxury-gold flex items-center gap-1.5">
               <User className="w-4 h-4" /> Client Contact Information
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -204,7 +204,7 @@ const BookingDetailModal = ({ booking, onClose, onUpdated, onDeleted }) => {
 
           {/* Journey Details */}
           <div className="bg-luxury-card border border-luxury-border rounded-xl p-4 space-y-3">
-            <h4 className="text-xs uppercase tracking-wider font-semibold text-luxury-gold flex items-center gap-1.5">
+            <h4 className="text-xs font-semibold text-luxury-gold flex items-center gap-1.5">
               <MapPin className="w-4 h-4" /> Itinerary & Journey Details
             </h4>
             <div className="space-y-2.5 text-xs">
@@ -215,7 +215,7 @@ const BookingDetailModal = ({ booking, onClose, onUpdated, onDeleted }) => {
                 </div>
                 <div>
                   <span className="text-luxury-textMuted block text-[11px]">Trip Type:</span>
-                  <span className="font-semibold uppercase text-luxury-textPrimary">{booking.trip_type}</span>
+                  <span className="font-semibold text-luxury-textPrimary">{booking.trip_type}</span>
                 </div>
               </div>
 
@@ -262,7 +262,7 @@ const BookingDetailModal = ({ booking, onClose, onUpdated, onDeleted }) => {
               {/* Airport & Flight details if present */}
               {booking.airport_code && (
                 <div className="bg-luxury-surface/90 p-3 rounded-lg border border-luxury-gold/30 space-y-1.5">
-                  <span className="text-[10px] uppercase font-bold text-luxury-gold flex items-center gap-1">
+                  <span className="text-[10px] font-semibold text-luxury-gold flex items-center gap-1">
                     <Plane className="w-3.5 h-3.5" /> Airport Transfer Information
                   </span>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -324,13 +324,13 @@ const BookingDetailModal = ({ booking, onClose, onUpdated, onDeleted }) => {
 
           {/* Dispatch Control & Status Management */}
           <div className="bg-luxury-card/90 border border-luxury-border rounded-xl p-4 space-y-4">
-            <h4 className="text-xs uppercase tracking-wider font-semibold text-luxury-gold flex items-center gap-1.5">
+            <h4 className="text-xs font-semibold text-luxury-gold flex items-center gap-1.5">
               <FileText className="w-4 h-4" /> Dispatch Management & Internal Notes
             </h4>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs uppercase tracking-wider text-luxury-textSecondary mb-1.5 font-medium">
+                <label className="block text-xs text-luxury-textSecondary mb-1.5 font-medium">
                   Update Request Status
                 </label>
                 <select
@@ -347,7 +347,7 @@ const BookingDetailModal = ({ booking, onClose, onUpdated, onDeleted }) => {
               </div>
 
               <div>
-                <label className="block text-xs uppercase tracking-wider text-luxury-textSecondary mb-1.5 font-medium">
+                <label className="block text-xs text-luxury-textSecondary mb-1.5 font-medium">
                   Final Transportation Fare ($)
                 </label>
                 <input
@@ -367,58 +367,58 @@ const BookingDetailModal = ({ booking, onClose, onUpdated, onDeleted }) => {
             {/* Itemized Billing Controls (30-min hours, Garage Travel, Tolls, Parking) */}
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-2 border-t border-luxury-border/60">
               <div>
-                <label className="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1">Billable Hrs</label>
+                <label className="block text-[11px] text-luxury-textMuted mb-1">Billable Hrs</label>
                 <input
                   type="number"
                   step="0.5"
                   min="3"
                   value={billableHours}
                   onChange={(e) => setBillableHours(e.target.value)}
-                  className="w-full bg-luxury-surface border border-luxury-border rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-luxury-gold"
+                  className="w-full bg-luxury-surface border border-luxury-border rounded-lg px-2.5 py-2 text-xs text-luxury-textPrimary focus:outline-none focus:border-luxury-gold"
                 />
               </div>
               <div>
-                <label className="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1">Garage ($)</label>
+                <label className="block text-[11px] text-luxury-textMuted mb-1">Garage ($)</label>
                 <input
                   type="number"
                   step="0.01"
                   min="0"
                   value={garageTravelCharge}
                   onChange={(e) => setGarageTravelCharge(e.target.value)}
-                  className="w-full bg-luxury-surface border border-luxury-border rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-luxury-gold"
+                  className="w-full bg-luxury-surface border border-luxury-border rounded-lg px-2.5 py-2 text-xs text-luxury-textPrimary focus:outline-none focus:border-luxury-gold"
                 />
               </div>
               <div>
-                <label className="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1">Tolls ($)</label>
+                <label className="block text-[11px] text-luxury-textMuted mb-1">Tolls ($)</label>
                 <input
                   type="number"
                   step="0.01"
                   min="0"
                   value={tollsAmount}
                   onChange={(e) => setTollsAmount(e.target.value)}
-                  className="w-full bg-luxury-surface border border-luxury-border rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-luxury-gold"
+                  className="w-full bg-luxury-surface border border-luxury-border rounded-lg px-2.5 py-2 text-xs text-luxury-textPrimary focus:outline-none focus:border-luxury-gold"
                 />
               </div>
               <div>
-                <label className="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1">Parking ($)</label>
+                <label className="block text-[11px] text-luxury-textMuted mb-1">Parking ($)</label>
                 <input
                   type="number"
                   step="0.01"
                   min="0"
                   value={parkingAmount}
                   onChange={(e) => setParkingAmount(e.target.value)}
-                  className="w-full bg-luxury-surface border border-luxury-border rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-luxury-gold"
+                  className="w-full bg-luxury-surface border border-luxury-border rounded-lg px-2.5 py-2 text-xs text-luxury-textPrimary focus:outline-none focus:border-luxury-gold"
                 />
               </div>
               <div>
-                <label className="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1">Other Fees ($)</label>
+                <label className="block text-[11px] text-luxury-textMuted mb-1">Other Fees ($)</label>
                 <input
                   type="number"
                   step="0.01"
                   min="0"
                   value={additionalFees}
                   onChange={(e) => setAdditionalFees(e.target.value)}
-                  className="w-full bg-luxury-surface border border-luxury-border rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-luxury-gold"
+                  className="w-full bg-luxury-surface border border-luxury-border rounded-lg px-2.5 py-2 text-xs text-luxury-textPrimary focus:outline-none focus:border-luxury-gold"
                 />
               </div>
             </div>
@@ -426,10 +426,10 @@ const BookingDetailModal = ({ booking, onClose, onUpdated, onDeleted }) => {
             {/* Separate Driver Gratuity & Receipt Summary */}
             <div className="bg-luxury-surface border border-luxury-border rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
               <div>
-                <span className="text-[10px] uppercase tracking-wider text-luxury-gold font-semibold block">
+                <span className="text-[10px] text-luxury-gold font-semibold block">
                   Driver Gratuity (Separate from Company Revenue)
                 </span>
-                <span className="text-zinc-300">
+                <span className="text-luxury-textSecondary">
                   {Number(booking.gratuity_amount || 0) > 0
                     ? `$${Number(booking.gratuity_amount).toFixed(2)} (${booking.gratuity_percentage || 0}% via ${booking.gratuity_method === 'cash_to_driver' ? 'Cash to Driver' : 'Card'})`
                     : 'No post-trip gratuity recorded yet'}
@@ -440,7 +440,7 @@ const BookingDetailModal = ({ booking, onClose, onUpdated, onDeleted }) => {
                   type="button"
                   onClick={() => handleUpdateWithStatus('Completed', 'complete')}
                   disabled={actionLoading !== null || status === 'Completed'}
-                  className="px-3 py-1.5 rounded-lg bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-600 hover:text-white text-[11px] font-semibold disabled:opacity-50"
+                  className="px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 hover:bg-emerald-600 hover:text-white text-[11px] font-semibold disabled:opacity-50"
                 >
                   Mark Completed
                 </button>
@@ -448,7 +448,7 @@ const BookingDetailModal = ({ booking, onClose, onUpdated, onDeleted }) => {
                   href={`/receipt/${booking.reference_code}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3 py-1.5 rounded-lg bg-luxury-gold/15 border border-luxury-gold/40 text-luxury-gold hover:bg-luxury-gold hover:text-black text-[11px] font-semibold"
+                  className="px-3 py-1.5 rounded-lg bg-luxury-gold/15 border border-luxury-gold/40 text-luxury-gold hover:bg-luxury-gold hover:text-white text-[11px] font-semibold"
                 >
                   Open Receipt
                 </a>
@@ -456,7 +456,7 @@ const BookingDetailModal = ({ booking, onClose, onUpdated, onDeleted }) => {
             </div>
 
             <div>
-              <label className="block text-xs uppercase tracking-wider text-luxury-textSecondary mb-1.5 font-medium">
+              <label className="block text-xs text-luxury-textSecondary mb-1.5 font-medium">
                 Internal Dispatch Notes
               </label>
               <textarea
@@ -476,7 +476,7 @@ const BookingDetailModal = ({ booking, onClose, onUpdated, onDeleted }) => {
             type="button"
             onClick={handleDelete}
             disabled={actionLoading === 'delete'}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs text-red-400 hover:bg-red-950/40 border border-transparent hover:border-red-900/50 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs text-red-700 hover:bg-red-50 border border-transparent hover:border-red-200 transition-colors"
           >
             <Trash2 className="w-3.5 h-3.5" />
             <span>{actionLoading === 'delete' ? 'Deleting...' : 'Delete Request'}</span>
@@ -491,7 +491,7 @@ const BookingDetailModal = ({ booking, onClose, onUpdated, onDeleted }) => {
               size="sm"
               onClick={handleSaveNotes}
               loading={actionLoading === 'save'}
-              className="font-bold text-xs"
+              className="font-semibold text-xs"
             >
               Save Changes
             </Button>

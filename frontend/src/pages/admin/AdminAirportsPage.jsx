@@ -139,7 +139,7 @@ const AdminAirportsPage = () => {
     <div className="space-y-6 animate-fade-in">
       {/* Toast Notification */}
       {notification && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-xl bg-emerald-950/90 text-emerald-300 border border-emerald-800 shadow-luxury text-xs font-medium animate-fade-in">
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-luxury text-xs font-medium animate-fade-in">
           <CheckCircle className="w-4 h-4 shrink-0" />
           <span>{notification}</span>
         </div>
@@ -148,7 +148,7 @@ const AdminAirportsPage = () => {
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-luxury-border">
         <div>
-          <span className="text-[10px] uppercase tracking-widest text-luxury-gold font-bold block mb-1">
+          <span className="text-[10px] text-luxury-gold font-semibold block mb-1">
             Aviation Logistics
           </span>
           <h1 className="font-serif text-2xl sm:text-3xl font-normal text-luxury-textPrimary">
@@ -186,7 +186,7 @@ const AdminAirportsPage = () => {
         {airports.map((airport) => (
           <div
             key={airport.id}
-            className={`bg-luxury-surface border rounded-2xl overflow-hidden shadow-luxury transition-all flex flex-col justify-between group ${
+            className={`bg-luxury-surface border rounded-2xl overflow-hidden shadow-luxury transition-colors flex flex-col justify-between group ${
               airport.is_active !== false ? 'border-luxury-border' : 'border-luxury-border/40 opacity-70'
             }`}
           >
@@ -196,13 +196,13 @@ const AdminAirportsPage = () => {
                 <img
                   src={airport.image || '/images/custom/service-airport.webp'}
                   alt={airport.name}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover transition-transform duration-500"
                 />
                 <div className="absolute top-2 left-2 flex items-center gap-2">
-                  <span className="font-mono text-sm font-bold px-2.5 py-1 rounded-lg bg-black/85 backdrop-blur-md text-luxury-gold border border-luxury-gold/40">
+                  <span className="font-mono text-sm font-semibold px-2.5 py-1 rounded-lg bg-black/85 backdrop-blur-md text-luxury-gold border border-luxury-gold/40">
                     {airport.code}
                   </span>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-mono tracking-wider uppercase bg-black/80 text-luxury-textSecondary">
+                  <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-black/80 text-luxury-textSecondary">
                     {airport.hubType}
                   </span>
                 </div>
@@ -211,7 +211,7 @@ const AdminAirportsPage = () => {
               {/* Body */}
               <div className="p-5 space-y-3">
                 <div>
-                  <h3 className="font-serif text-lg font-bold text-luxury-textPrimary">
+                  <h3 className="font-serif text-lg font-semibold text-luxury-textPrimary">
                     {airport.name}
                   </h3>
                   <div className="flex items-center gap-1.5 text-xs text-luxury-gold mt-0.5">
@@ -254,8 +254,8 @@ const AdminAirportsPage = () => {
                 onClick={() => handleToggleActive(airport)}
                 className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium border transition-colors ${
                   airport.is_active !== false
-                    ? 'bg-emerald-950/40 text-emerald-400 border-emerald-800/50'
-                    : 'bg-zinc-900 text-zinc-500 border-zinc-800'
+                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                    : 'bg-luxury-elevated text-luxury-textMuted border-luxury-border'
                 }`}
               >
                 {airport.is_active !== false ? (
@@ -281,7 +281,7 @@ const AdminAirportsPage = () => {
                 <button
                   type="button"
                   onClick={() => handleDelete(airport)}
-                  className="p-1.5 rounded-lg bg-luxury-card text-luxury-textSecondary hover:text-red-400 transition-colors"
+                  className="p-1.5 rounded-lg bg-luxury-card text-luxury-textSecondary hover:text-red-700 transition-colors"
                   title="Delete Airport"
                 >
                   <Trash2 className="w-4 h-4" />
@@ -294,10 +294,10 @@ const AdminAirportsPage = () => {
 
       {/* Modal Create / Edit */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-md overflow-y-auto">
           <div className="bg-luxury-surface border border-luxury-border rounded-2xl w-full max-w-xl my-8 overflow-hidden shadow-2xl animate-scale-up">
             <div className="p-5 border-b border-luxury-border flex items-center justify-between">
-              <h3 className="font-serif text-lg font-bold text-luxury-textPrimary">
+              <h3 className="font-serif text-lg font-semibold text-luxury-textPrimary">
                 {editingAirport ? `Edit Airport: ${editingAirport.code} (${editingAirport.name})` : 'Add Supported Airport'}
               </h3>
               <button
@@ -322,7 +322,7 @@ const AdminAirportsPage = () => {
                     value={formData.code}
                     onChange={(e) => setFormData(prev => ({ ...prev, code: e.target.value.toUpperCase() }))}
                     placeholder="e.g. MDT"
-                    className="w-full bg-luxury-card border border-luxury-border rounded-xl px-3.5 py-2.5 text-xs text-luxury-textPrimary focus:outline-none focus:border-luxury-gold font-mono uppercase"
+                    className="w-full bg-luxury-card border border-luxury-border rounded-xl px-3.5 py-2.5 text-xs text-luxury-textPrimary focus:outline-none focus:border-luxury-gold font-mono"
                   />
                 </div>
 

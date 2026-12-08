@@ -152,7 +152,7 @@ const AdminMediaPage = () => {
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-luxury-border">
         <div>
-          <span className="text-[10px] uppercase tracking-widest text-luxury-gold font-bold block mb-1">
+          <span className="text-[10px] text-luxury-gold font-semibold block mb-1">
             Digital Asset Management
           </span>
           <h1 className="font-serif text-2xl sm:text-3xl font-normal text-luxury-textPrimary">
@@ -227,7 +227,7 @@ const AdminMediaPage = () => {
           {mediaList.map((item) => (
             <div
               key={item.id}
-              className="bg-luxury-surface border border-luxury-border hover:border-luxury-gold/50 rounded-2xl overflow-hidden shadow-luxury transition-all flex flex-col justify-between group"
+              className="bg-luxury-surface border border-luxury-border hover:border-luxury-gold/50 rounded-2xl overflow-hidden shadow-luxury transition-colors flex flex-col justify-between group"
             >
               {/* Image Preview Box */}
               <div 
@@ -237,13 +237,13 @@ const AdminMediaPage = () => {
                 <img
                   src={item.url}
                   alt={item.alt || item.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover transition-transform duration-500"
                   onError={(e) => {
                     e.target.src = '/images/custom/hero-jet-limo.webp';
                   }}
                 />
                 <div className="absolute top-2 left-2">
-                  <span className="px-2 py-0.5 rounded text-[10px] font-mono tracking-wider uppercase bg-black/75 backdrop-blur-md text-luxury-gold border border-luxury-gold/30">
+                  <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-black/75 backdrop-blur-md text-luxury-gold border border-luxury-gold/30">
                     {item.category}
                   </span>
                 </div>
@@ -284,7 +284,7 @@ const AdminMediaPage = () => {
                       title="Copy Public URL"
                     >
                       {copiedId === item.id ? (
-                        <Check className="w-3.5 h-3.5 text-emerald-400" />
+                        <Check className="w-3.5 h-3.5 text-emerald-700" />
                       ) : (
                         <Copy className="w-3.5 h-3.5" />
                       )}
@@ -300,7 +300,7 @@ const AdminMediaPage = () => {
                     <button
                       type="button"
                       onClick={() => handleDelete(item)}
-                      className="p-1.5 rounded-lg bg-luxury-card text-luxury-textSecondary hover:text-red-400 transition-colors"
+                      className="p-1.5 rounded-lg bg-luxury-card text-luxury-textSecondary hover:text-red-700 transition-colors"
                       title="Delete Image"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -315,10 +315,10 @@ const AdminMediaPage = () => {
 
       {/* Upload or Edit Modal */}
       {(modalMode === 'upload' || modalMode === 'edit') && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-md">
           <div className="bg-luxury-surface border border-luxury-border rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl animate-scale-up">
             <div className="p-5 border-b border-luxury-border flex items-center justify-between">
-              <h3 className="font-serif text-lg font-bold text-luxury-textPrimary">
+              <h3 className="font-serif text-lg font-semibold text-luxury-textPrimary">
                 {modalMode === 'upload' ? 'Upload New Photograph' : 'Edit Photograph Details'}
               </h3>
               <button
@@ -440,7 +440,7 @@ const AdminMediaPage = () => {
       {/* Full Preview Modal */}
       {modalMode === 'preview' && activeMedia && (
         <div 
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-md"
           onClick={() => setModalMode(null)}
         >
           <div 

@@ -88,7 +88,7 @@ const AdminPagesPage = () => {
     return (
       <div className="py-20 flex flex-col items-center justify-center text-luxury-gold gap-3">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-luxury-gold"></div>
-        <span className="text-xs tracking-wider uppercase">Loading CMS Pages...</span>
+        <span className="text-xs">Loading CMS Pages...</span>
       </div>
     );
   }
@@ -99,8 +99,8 @@ const AdminPagesPage = () => {
       {notification && (
         <div className={`fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-xl border shadow-luxury text-xs font-medium animate-fade-in ${
           notification.type === 'error'
-            ? 'bg-red-950/90 text-red-300 border-red-800'
-            : 'bg-emerald-950/90 text-emerald-300 border-emerald-800'
+            ? 'bg-red-50 text-red-700 border-red-200'
+            : 'bg-emerald-50 text-emerald-700 border-emerald-200'
         }`}>
           <CheckCircle className="w-4 h-4 shrink-0" />
           <span>{notification.message}</span>
@@ -110,7 +110,7 @@ const AdminPagesPage = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-luxury-border">
         <div>
-          <span className="text-[10px] uppercase tracking-widest text-luxury-gold font-bold block mb-1">
+          <span className="text-[10px] text-luxury-gold font-semibold block mb-1">
             Content Management System
           </span>
           <h1 className="font-serif text-2xl sm:text-3xl font-normal text-luxury-textPrimary">
@@ -151,17 +151,17 @@ const AdminPagesPage = () => {
             <div
               key={page.id}
               onClick={() => handleSelectPage(page)}
-              className="bg-luxury-surface border border-luxury-border hover:border-luxury-gold/50 rounded-2xl p-5 shadow-luxury transition-all cursor-pointer group flex flex-col justify-between"
+              className="bg-luxury-surface border border-luxury-border hover:border-luxury-gold/50 rounded-2xl p-5 shadow-luxury transition-colors cursor-pointer group flex flex-col justify-between"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="w-8 h-8 rounded-lg bg-luxury-card border border-luxury-border flex items-center justify-center text-luxury-gold group-hover:border-luxury-gold/50">
                     <FileText className="w-4 h-4" />
                   </div>
-                  <span className={`px-2 py-0.5 rounded text-[10px] font-mono tracking-wider uppercase border ${
+                  <span className={`px-2 py-0.5 rounded text-[11px] font-mono border ${
                     page.status === 'published' 
-                      ? 'bg-emerald-950/50 text-emerald-400 border-emerald-800/60'
-                      : 'bg-amber-950/50 text-amber-400 border-amber-800/60'
+                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                      : 'bg-amber-50 text-amber-700 border-amber-200'
                   }`}>
                     {page.status}
                   </span>
@@ -203,7 +203,7 @@ const AdminPagesPage = () => {
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="font-serif text-lg font-bold text-luxury-textPrimary">
+                  <h2 className="font-serif text-lg font-semibold text-luxury-textPrimary">
                     Editing: {formData.name}
                   </h2>
                   <span className="font-mono text-xs text-luxury-gold">
@@ -293,7 +293,7 @@ const AdminPagesPage = () => {
                     <h3 className="font-serif text-base font-semibold text-luxury-textPrimary capitalize">
                       Section: {secKey.replace(/_/g, ' ')}
                     </h3>
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-luxury-gold bg-luxury-card px-2 py-0.5 rounded border border-luxury-border">
+                    <span className="text-[10px] font-mono text-luxury-gold bg-luxury-card px-2 py-0.5 rounded border border-luxury-border">
                       Editable CMS Section
                     </span>
                   </div>
@@ -358,10 +358,10 @@ const AdminPagesPage = () => {
                 <div className="space-y-3">
                   <div className="p-3 rounded-xl bg-luxury-card border border-luxury-border flex items-center justify-between">
                     <span className="text-luxury-textSecondary">Current Status:</span>
-                    <span className={`px-2 py-0.5 rounded text-[10px] font-mono tracking-wider uppercase border ${
+                    <span className={`px-2 py-0.5 rounded text-[11px] font-mono border ${
                       formData.status === 'published' 
-                        ? 'bg-emerald-950/50 text-emerald-400 border-emerald-800/60'
-                        : 'bg-amber-950/50 text-amber-400 border-amber-800/60'
+                        ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                        : 'bg-amber-50 text-amber-700 border-amber-200'
                     }`}>
                       {formData.status}
                     </span>

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, lazy, Suspense } from 'react';
 import { Routes, Route, useLocation, Navigate, Outlet } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import Navbar from './components/common/Navbar';
@@ -22,21 +22,46 @@ import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import TermsPage from './pages/TermsPage';
 import NotFoundPage from './pages/NotFoundPage';
 
-// Admin Pages
-import AdminLayout from './components/admin/AdminLayout';
-import AdminLoginPage from './pages/admin/AdminLoginPage';
-import AdminDashboardPage from './pages/admin/AdminDashboardPage';
-import AdminBookingsPage from './pages/admin/AdminBookingsPage';
-import AdminPagesPage from './pages/admin/AdminPagesPage';
-import AdminServicesPage from './pages/admin/AdminServicesPage';
-import AdminFleetPage from './pages/admin/AdminFleetPage';
-import AdminMediaPage from './pages/admin/AdminMediaPage';
-import AdminPricingPage from './pages/admin/AdminPricingPage';
-import AdminAirportsPage from './pages/admin/AdminAirportsPage';
-import AdminServiceAreasPage from './pages/admin/AdminServiceAreasPage';
-import AdminMessagesPage from './pages/admin/AdminMessagesPage';
-import AdminActivityPage from './pages/admin/AdminActivityPage';
-import AdminSettingsPage from './pages/admin/AdminSettingsPage';
+// Admin pages are code-split: the public site never downloads admin code.
+const AdminLayout = lazy(() => import('./components/admin/AdminLayout'));
+const AdminLoginPage = lazy(() => import('./pages/admin/AdminLoginPage'));
+const AdminResetPasswordPage = lazy(() => import('./pages/admin/AdminResetPasswordPage'));
+const AdminOverviewPage = lazy(() => import('./pages/admin/AdminOverviewPage'));
+const AdminBookingsPage = lazy(() => import('./pages/admin/AdminBookingsPage'));
+const AdminCalendarPage = lazy(() => import('./pages/admin/AdminCalendarPage'));
+const AdminCustomersPage = lazy(() => import('./pages/admin/AdminCustomersPage'));
+const AdminPaymentsPage = lazy(() => import('./pages/admin/AdminPaymentsPage'));
+const AdminReportsPage = lazy(() => import('./pages/admin/AdminReportsPage'));
+const AdminTeamPage = lazy(() => import('./pages/admin/AdminTeamPage'));
+const AdminPagesPage = lazy(() => import('./pages/admin/AdminPagesPage'));
+const AdminServicesPage = lazy(() => import('./pages/admin/AdminServicesPage'));
+const AdminFleetPage = lazy(() => import('./pages/admin/AdminFleetPage'));
+const AdminMediaPage = lazy(() => import('./pages/admin/AdminMediaPage'));
+const AdminPricingPage = lazy(() => import('./pages/admin/AdminPricingPage'));
+const AdminAirportsPage = lazy(() => import('./pages/admin/AdminAirportsPage'));
+const AdminServiceAreasPage = lazy(() => import('./pages/admin/AdminServiceAreasPage'));
+const AdminMessagesPage = lazy(() => import('./pages/admin/AdminMessagesPage'));
+const AdminActivityPage = lazy(() => import('./pages/admin/AdminActivityPage'));
+const AdminSettingsPage = lazy(() => import('./pages/admin/AdminSettingsPage'));
+
+const AdminFallback = () => (
+  <div className="admin-theme flex min-h-screen items-center justify-center">
+    <div className="h-6 w-6 animate-spin rounded-full border-2 border-luxury-border border-t-luxury-gold" aria-label="Loading" />
+  </div>
+);
+
+const AdminPage = ({ min = 1, children }) => (
+  <RequireLevel min={min}>
+    <Suspense fallback={<div className="py-16 text-center text-sm text-luxury-textSecondary">Loading</div>}>{children}</Suspense>
+  </RequireLevel>
+);
+
+// Role gate for routes; the API enforces the same rules server-side.
+const LEVEL = { superadmin: 3, manager: 2, dispatcher: 1 };
+const RequireLevel = ({ min, children }) => {
+  const { user } = useAuth();
+  return (LEVEL[user?.role] || 0) >= min ? children : <Navigate to="/admin" replace />;
+};
 
 // Scroll to top on route change
 function ScrollToTop() {
@@ -53,13 +78,11 @@ const ProtectedRoute = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-luxury-bg flex items-center justify-center text-luxury-gold">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-luxury-gold"></div>
-      </div>
+      <AdminFallback />
     );
   }
 
-  return isAuthenticated ? <AdminLayout /> : <Navigate to="/admin/login" replace />;
+  return isAuthenticated ? <Suspense fallback={<AdminFallback />}><AdminLayout /></Suspense> : <Navigate to="/admin/login" replace />;
 };
 
 // Public Website Layout
@@ -120,25 +143,32 @@ function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Route>
 
-        {/* Admin Login Route */}
-        <Route path="/admin/login" element={<AdminLoginPage />} />
+        {/* Admin sign-in and password reset */}
+        <Route path="/admin/login" element={<Suspense fallback={<AdminFallback />}><div className="admin-theme"><AdminLoginPage /></div></Suspense>} />
+        <Route path="/admin/reset-password" element={<Suspense fallback={<AdminFallback />}><AdminResetPasswordPage /></Suspense>} />
 
-        {/* Protected Admin Routes - Standardized & Simplified */}
+        {/* Protected admin. Nested pages load lazily inside the layout's Suspense. */}
         <Route path="/admin" element={<ProtectedRoute />}>
-          <Route index element={<AdminDashboardPage />} />
+          <Route index element={<AdminPage><AdminOverviewPage /></AdminPage>} />
           <Route path="dashboard" element={<Navigate to="/admin" replace />} />
           <Route path="booking-requests" element={<Navigate to="/admin/bookings" replace />} />
-          <Route path="bookings" element={<AdminBookingsPage />} />
-          <Route path="pages" element={<AdminPagesPage />} />
-          <Route path="services" element={<AdminServicesPage />} />
-          <Route path="fleet" element={<AdminFleetPage />} />
-          <Route path="media" element={<AdminMediaPage />} />
-          <Route path="pricing" element={<AdminPricingPage />} />
-          <Route path="airports" element={<AdminAirportsPage />} />
-          <Route path="service-areas" element={<AdminServiceAreasPage />} />
-          <Route path="messages" element={<AdminMessagesPage />} />
-          <Route path="activity" element={<AdminActivityPage />} />
-          <Route path="settings" element={<AdminSettingsPage />} />
+          <Route path="quotes" element={<Navigate to="/admin/bookings?status=Quote%20Sent" replace />} />
+          <Route path="bookings" element={<AdminPage><AdminBookingsPage /></AdminPage>} />
+          <Route path="calendar" element={<AdminPage><AdminCalendarPage /></AdminPage>} />
+          <Route path="customers" element={<AdminPage><AdminCustomersPage /></AdminPage>} />
+          <Route path="messages" element={<AdminPage><AdminMessagesPage /></AdminPage>} />
+          <Route path="activity" element={<AdminPage><AdminActivityPage /></AdminPage>} />
+          <Route path="payments" element={<AdminPage min={2}><AdminPaymentsPage /></AdminPage>} />
+          <Route path="reports" element={<AdminPage min={2}><AdminReportsPage /></AdminPage>} />
+          <Route path="fleet" element={<AdminPage min={2}><AdminFleetPage /></AdminPage>} />
+          <Route path="pricing" element={<AdminPage min={2}><AdminPricingPage /></AdminPage>} />
+          <Route path="pages" element={<AdminPage min={2}><AdminPagesPage /></AdminPage>} />
+          <Route path="services" element={<AdminPage min={2}><AdminServicesPage /></AdminPage>} />
+          <Route path="airports" element={<AdminPage min={2}><AdminAirportsPage /></AdminPage>} />
+          <Route path="service-areas" element={<AdminPage min={2}><AdminServiceAreasPage /></AdminPage>} />
+          <Route path="media" element={<AdminPage min={2}><AdminMediaPage /></AdminPage>} />
+          <Route path="settings" element={<AdminPage min={2}><AdminSettingsPage /></AdminPage>} />
+          <Route path="team" element={<AdminPage min={3}><AdminTeamPage /></AdminPage>} />
         </Route>
       </Routes>
     </AuthProvider>

@@ -113,7 +113,7 @@ const AdminSettingsPage = () => {
     return (
       <div className="py-20 flex flex-col items-center justify-center text-luxury-gold gap-3">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-luxury-gold"></div>
-        <span className="text-xs tracking-wider uppercase">Loading System Settings...</span>
+        <span className="text-xs">Loading System Settings...</span>
       </div>
     );
   }
@@ -124,8 +124,8 @@ const AdminSettingsPage = () => {
       {notification && (
         <div className={`fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-xl border shadow-luxury text-xs font-medium animate-fade-in ${
           notification.type === 'error'
-            ? 'bg-red-950/90 text-red-300 border-red-800'
-            : 'bg-emerald-950/90 text-emerald-300 border-emerald-800'
+            ? 'bg-red-50 text-red-700 border-red-200'
+            : 'bg-emerald-50 text-emerald-700 border-emerald-200'
         }`}>
           <CheckCircle className="w-4 h-4 shrink-0" />
           <span>{notification.message}</span>
@@ -135,7 +135,7 @@ const AdminSettingsPage = () => {
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-luxury-border">
         <div>
-          <span className="text-[10px] uppercase tracking-widest text-luxury-gold font-bold block mb-1">
+          <span className="text-[10px] text-luxury-gold font-semibold block mb-1">
             System Administration
           </span>
           <h1 className="font-serif text-2xl sm:text-3xl font-normal text-luxury-textPrimary">
@@ -167,7 +167,7 @@ const AdminSettingsPage = () => {
               <Building2 className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="font-serif text-base font-bold text-luxury-textPrimary">
+              <h2 className="font-serif text-base font-semibold text-luxury-textPrimary">
                 Company Contact & Dispatch Routing
               </h2>
               <span className="text-xs text-luxury-textSecondary">
@@ -264,7 +264,7 @@ const AdminSettingsPage = () => {
               <Share2 className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="font-serif text-base font-bold text-luxury-textPrimary">
+              <h2 className="font-serif text-base font-semibold text-luxury-textPrimary">
                 Social Media Profiles
               </h2>
               <span className="text-xs text-luxury-textSecondary">
@@ -331,7 +331,7 @@ const AdminSettingsPage = () => {
               <Globe className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="font-serif text-base font-bold text-luxury-textPrimary">
+              <h2 className="font-serif text-base font-semibold text-luxury-textPrimary">
                 Search Engine Optimization (SEO) & Metadata
               </h2>
               <span className="text-xs text-luxury-textSecondary">
@@ -410,7 +410,7 @@ const AdminSettingsPage = () => {
             <KeyRound className="w-4 h-4" />
           </div>
           <div>
-            <h2 className="font-serif text-base font-bold text-luxury-textPrimary">
+            <h2 className="font-serif text-base font-semibold text-luxury-textPrimary">
               Admin Account & Security Credentials
             </h2>
             <span className="text-xs text-luxury-textSecondary">
@@ -422,8 +422,8 @@ const AdminSettingsPage = () => {
         {passwordNotice && (
           <div className={`p-3 rounded-xl border text-xs font-medium ${
             passwordNotice.type === 'error'
-              ? 'bg-red-950/60 text-red-300 border-red-800'
-              : 'bg-emerald-950/60 text-emerald-300 border-emerald-800'
+              ? 'bg-red-50 text-red-700 border-red-200'
+              : 'bg-emerald-50 text-emerald-700 border-emerald-200'
           }`}>
             {passwordNotice.text}
           </div>
