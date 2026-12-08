@@ -1,0 +1,73 @@
+name: Frontend deploy
+
+# Manual only. Production uses the "production" environment: on a private repo with a
+# paid plan add required reviewers there; on the free plan the manual trigger is the gate.
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Where to deploy"
+        type: choice
+        options: [staging, production]
+        default: staging
+      target:
+        description: "Host serving the site (vercel if Vercel's Git integration is NOT connected; vps for Nginx on the VPS)"
+        type: choice
+        options: [vps, vercel]
+        default: vps
+
+permissions:
+  contents: read
+
+concurrency:
+  group: frontend-deploy-${{ inputs.environment }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: ${{ inputs.environment }}
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+      - name: Deploy to Vercel
+        if: inputs.target == 'vercel'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          flag=""; [ "${{ inputs.environment }}" = "production" ] && flag="--prod"
+          npx --yes vercel@latest deploy $flag --token "$VERCEL_TOKEN" --yes
+
+      - name: Deploy to VPS (atomic release + symlink switch)
+        if: inputs.target == 'vps'
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          SSH_HOST: ${{ secrets.DEPLOY_HOST }}
+          SSH_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          WEB_ROOT: ${{ vars.FRONTEND_WEB_ROOT }}   # e.g. /var/www/rideeverest (staging: /var/www/staging.rideeverest)
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          set -euo pipefail
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          rel="$WEB_ROOT/releases/$(date -u +%Y%m%d%H%M%S)-${GITHUB_SHA::7}"
+          ssh -i ~/.ssh/id_deploy "deploy@$SSH_HOST" "mkdir -p '$rel'"
+          rsync -az --delete -e "ssh -i ~/.ssh/id_deploy" dist/ "deploy@$SSH_HOST:$rel/"
+          ssh -i ~/.ssh/id_deploy "deploy@$SSH_HOST" "ln -sfn '$rel' '$WEB_ROOT/current.tmp' && mv -T '$WEB_ROOT/current.tmp' '$WEB_ROOT/current' && ls -1dt '$WEB_ROOT'/releases/* | tail -n +6 | xargs -r rm -rf"
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE_URL/")
+          echo "Site responded $code"; [ "$code" = "200" ]
