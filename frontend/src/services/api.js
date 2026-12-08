@@ -158,6 +158,18 @@ export const deleteBooking = async (id) => {
 
 export const exportBookingsCsvUrl = () => '/api/bookings/export';
 
+export const exportBookingsCsv = async () => {
+  const response = await api.get('/bookings/export', { responseType: 'blob' });
+  const url = window.URL.createObjectURL(new Blob([response.data]));
+  const link = document.createElement('a');
+  link.href = url;
+  link.setAttribute('download', 'everest_quote_requests.csv');
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.URL.revokeObjectURL(url);
+};
+
 // ================= PAGES CMS =================
 export const getPages = async () => {
   return cachedGet('/pages', 'pages:all');

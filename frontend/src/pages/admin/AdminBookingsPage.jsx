@@ -7,7 +7,7 @@ import {
 import Badge from '../../components/common/Badge';
 import Button from '../../components/common/Button';
 import BookingDetailModal from '../../components/admin/BookingDetailModal';
-import { getBookings, deleteBooking, updateBookingStatus, createBooking } from '../../services/api';
+import { getBookings, deleteBooking, updateBookingStatus, createBooking, exportBookingsCsv } from '../../services/api';
 
 const STATUS_FILTERS = [
   "All",
@@ -224,15 +224,15 @@ const AdminBookingsPage = () => {
             </button>
           )}
 
-          <a
-            href="/api/bookings/export"
-            download="everest_quote_requests.csv"
+          <button
+            type="button"
+            onClick={() => exportBookingsCsv().catch(() => alert('Export failed. Please try again.'))}
             className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-luxury-card border border-luxury-border text-xs text-luxury-gold hover:bg-luxury-elevated transition-colors font-medium"
             title="Export all requests to CSV spreadsheet"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Export CSV</span>
-          </a>
+          </button>
 
           <Button
             variant="secondary"
