@@ -1,33 +1,39 @@
 name: Frontend deploy
 
-# Manual only. Production uses the "production" environment: on a private repo with a
-# paid plan add required reviewers there; on the free plan the manual trigger is the gate.
+# Push to main (frontend files): lint, tests, build, audit and the admin-bundle leak check
+# must pass (verify), then the site ships to the Contabo VPS. The deploy job only runs once
+# the repository variable AUTO_DEPLOY is "true", the switch you flip after the one-time VPS
+# setup (see DEPLOY.md). Manual runs (Actions > Frontend deploy > Run workflow) deploy
+# regardless of that switch.
 on:
+  push:
+    branches: [main]
+    paths: ["frontend/**", ".github/workflows/frontend-*.yml"]
   workflow_dispatch:
     inputs:
       environment:
         description: "Where to deploy"
         type: choice
-        options: [staging, production]
-        default: staging
-      target:
-        description: "Host serving the site (vercel if Vercel's Git integration is NOT connected; vps for Nginx on the VPS)"
-        type: choice
-        options: [vps, vercel]
-        default: vps
+        options: [production, staging]
+        default: production
 
 permissions:
   contents: read
 
 concurrency:
-  group: frontend-deploy-${{ inputs.environment }}
+  group: frontend-deploy-${{ inputs.environment || 'production' }}
   cancel-in-progress: false
 
 jobs:
+  verify:
+    uses: ./.github/workflows/frontend-ci.yml
+
   deploy:
+    needs: verify
+    if: github.event_name == 'workflow_dispatch' || vars.AUTO_DEPLOY == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    environment: ${{ inputs.environment }}
+    environment: ${{ inputs.environment || 'production' }}
     defaults:
       run:
         working-directory: frontend
@@ -39,35 +45,55 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
-      - run: npm test
-      - run: npm run build
 
-      - name: Deploy to Vercel
-        if: inputs.target == 'vercel'
+      # Rebuilt here, not reused from CI: VITE_* values are baked into the bundle at build time.
+      - name: Build for production
         env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          VITE_GOOGLE_MAPS_API_KEY: ${{ vars.VITE_GOOGLE_MAPS_API_KEY }}
         run: |
-          flag=""; [ "${{ inputs.environment }}" = "production" ] && flag="--prod"
-          npx --yes vercel@latest deploy $flag --token "$VERCEL_TOKEN" --yes
+          [ -n "$VITE_GOOGLE_MAPS_API_KEY" ] || echo "::warning::VITE_GOOGLE_MAPS_API_KEY is empty: address autocomplete will not work on the deployed site"
+          npm run build
 
-      - name: Deploy to VPS (atomic release + symlink switch)
-        if: inputs.target == 'vps'
+      - name: Upload, switch the live link, health check, roll back on failure
         env:
           SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
           SSH_HOST: ${{ secrets.DEPLOY_HOST }}
           SSH_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
-          WEB_ROOT: ${{ vars.FRONTEND_WEB_ROOT }}   # e.g. /var/www/rideeverest (staging: /var/www/staging.rideeverest)
-          SITE_URL: ${{ vars.SITE_URL }}
+          WEB_ROOT: ${{ vars.FRONTEND_WEB_ROOT }}      # e.g. /var/www/rideeverest/site
+          LIVE_LINK: ${{ vars.FRONTEND_LIVE_LINK }}    # e.g. /var/www/rideeverest/frontend/frontend/dist
+          SITE_URL: ${{ vars.SITE_URL }}               # e.g. https://rideeverest.com
         run: |
           set -euo pipefail
+          : "${SSH_KEY:?secret DEPLOY_SSH_KEY is not set}" "${SSH_HOST:?secret DEPLOY_HOST is not set}" "${SSH_KNOWN_HOSTS:?secret DEPLOY_KNOWN_HOSTS is not set}"
+          : "${WEB_ROOT:?variable FRONTEND_WEB_ROOT is not set}" "${SITE_URL:?variable SITE_URL is not set}"
+          LIVE="${LIVE_LINK:-$WEB_ROOT/current}"
+          [[ "$WEB_ROOT" =~ ^/[A-Za-z0-9._/-]+$ && "$LIVE" =~ ^/[A-Za-z0-9._/-]+$ ]] || { echo "::error::FRONTEND_WEB_ROOT or FRONTEND_LIVE_LINK has unexpected characters"; exit 1; }
           install -m 700 -d ~/.ssh
           printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
           printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          rsh="ssh -i $HOME/.ssh/id_deploy"
+          remote() { $rsh "deploy@$SSH_HOST" "$1"; }
+
+          # Safety: the live path must already be a symlink (one-time cutover), never a real folder.
+          remote "[ -L '$LIVE' ]" || { echo "::error::$LIVE is not a symlink yet. Do the one-time cutover in DEPLOY.md first."; exit 1; }
+          prev="$(remote "readlink -f '$LIVE'")"
           rel="$WEB_ROOT/releases/$(date -u +%Y%m%d%H%M%S)-${GITHUB_SHA::7}"
-          ssh -i ~/.ssh/id_deploy "deploy@$SSH_HOST" "mkdir -p '$rel'"
-          rsync -az --delete -e "ssh -i ~/.ssh/id_deploy" dist/ "deploy@$SSH_HOST:$rel/"
-          ssh -i ~/.ssh/id_deploy "deploy@$SSH_HOST" "ln -sfn '$rel' '$WEB_ROOT/current.tmp' && mv -T '$WEB_ROOT/current.tmp' '$WEB_ROOT/current' && ls -1dt '$WEB_ROOT'/releases/* | tail -n +6 | xargs -r rm -rf"
-          code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE_URL/")
-          echo "Site responded $code"; [ "$code" = "200" ]
+
+          remote "mkdir -p '$rel'"
+          rsync -az --delete -e "$rsh" dist/ "deploy@$SSH_HOST:$rel/"
+          switch() { remote "ln -sfn '$1' '$LIVE.tmp' && mv -T '$LIVE.tmp' '$LIVE'"; }
+          switch "$rel"
+
+          code=000
+          for i in 1 2 3 4 5; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE_URL/" || true)
+            [ "$code" = "200" ] && break
+            sleep 3
+          done
+          if [ "$code" != "200" ]; then
+            echo "::error::$SITE_URL/ answered $code after the switch. Rolling back to $(basename "$prev")."
+            switch "$prev"
+            exit 1
+          fi
+          echo "Site responded 200"
+          remote "ls -1dt '$WEB_ROOT'/releases/* | tail -n +6 | xargs -r rm -rf"
