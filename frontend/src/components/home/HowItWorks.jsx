@@ -30,7 +30,7 @@ const steps = [
 
 const HowItWorks = () => {
   return (
-    <section className="py-20 md:py-28 bg-[#151517] border-y border-luxury-border relative overflow-hidden">
+    <section className="py-10 md:py-14 bg-[#151517] border-y border-luxury-border relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">

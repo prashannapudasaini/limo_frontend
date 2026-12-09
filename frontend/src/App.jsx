@@ -14,6 +14,8 @@ import ServicesPage from './pages/ServicesPage';
 import AirportPage from './pages/AirportPage';
 import ServiceAreasPage from './pages/ServiceAreasPage';
 import VehiclesPage from './pages/VehiclesPage';
+import Seo from './seo/Seo';
+import PassengerRulesPage from './pages/PassengerRulesPage';
 import BookingPage from './pages/BookingPage';
 import QuotePage from './pages/QuotePage';
 import ContactPage from './pages/ContactPage';
@@ -91,6 +93,7 @@ const PublicLayout = () => {
 
   return (
     <div className="flex flex-col min-h-screen bg-luxury-bg text-luxury-textPrimary">
+      <Seo />
       <Navbar />
       <main className="flex-grow">
         <div key={location.pathname} className="page-transition">
@@ -135,6 +138,7 @@ function App() {
           <Route path="/trip-complete/:referenceCode" element={<TripReceiptPage />} />
           
           {/* Legal Pages & Aliases */}
+          <Route path="/passenger-rules" element={<PassengerRulesPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="/privacy" element={<Navigate to="/privacy-policy" replace />} />
           <Route path="/terms-and-conditions" element={<TermsPage />} />

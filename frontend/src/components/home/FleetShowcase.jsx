@@ -10,40 +10,15 @@ const fleetCards = [
   {
     id: 'navigator',
     name: '2025 Lincoln Navigator L',
-    subtitle: 'Black Luxury SUV',
-    exteriorImage: '/images/custom/fleet-suv.webp',
-    cabinImage: '/images/custom/fleet-escalade-front.webp',
-    cabinFeature: 'Spacious. Stylish. Versatile. • $125/hr (3-Hour Minimum)',
-    passengers: 6,
-    luggage: 6,
-    link: '/fleet'
-  },
-  {
-    id: 'escalade',
-    name: 'Cadillac Escalade Stretch Limousine',
-    subtitle: 'Executive Stretch',
-    exteriorImage: '/images/custom/hero-jet-limo.webp',
-    cabinImage: '/images/custom/service-events.webp',
-    cabinFeature: 'Executive Stretch • Premium Cabin Experience',
-    passengers: 8,
-    luggage: 6,
+    subtitle: 'Black Luxury SUV • Up to 6 passengers',
+    image: '/images/custom/fleet-escalade-front.webp',
     link: '/fleet'
   }
 ];
 
 const FleetShowcase = () => {
-  const [activeViews, setActiveViews] = useState({
-    navigator: 'exterior',
-    escalade: 'exterior'
-  });
   const sectionRef = useRef(null);
   const leftImageRef = useRef(null);
-
-  const toggleView = (id, mode, e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setActiveViews((prev) => ({ ...prev, [id]: mode }));
-  };
 
   // GSAP animations
   useEffect(() => {
@@ -96,7 +71,7 @@ const FleetShowcase = () => {
   return (
     <section
       ref={sectionRef}
-      className="py-24 md:py-32 bg-[#0B0B0C] text-white relative overflow-hidden"
+      className="py-12 md:py-16 bg-[#0B0B0C] text-white relative overflow-hidden"
       aria-label="Our Fleet - Luxury Transportation Vehicles"
     >
       {/* Subtle background */}
@@ -127,39 +102,13 @@ const FleetShowcase = () => {
               <img
                 ref={leftImageRef}
                 src="/images/custom/fleet-suv.webp"
-                alt="2025 Lincoln Navigator L Black Luxury SUV - Everest Executive Limousine"
+                alt="2025 Lincoln Navigator L Black Luxury SUV - Everest Executive Limo LLC"
                 className="w-full h-80 md:h-96 object-cover object-center filter brightness-90 transition-transform duration-700"
                 loading="eager"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0C] via-transparent to-transparent opacity-90" />
               {/* Gold accent line */}
               <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C5A46D] to-transparent" />
-            </div>
-
-            {/* Interactive View Toggle */}
-            <div className="absolute top-4 right-4 z-20 flex items-center bg-black/80 backdrop-blur-md rounded-full p-0.5 border border-white/20 shadow-xl">
-              <button
-                type="button"
-                onClick={(e) => toggleView('navigator', 'exterior', e)}
-                className={`px-3 py-1 rounded-full text-[10px] uppercase tracking-wider font-semibold transition-all ${
-                  activeViews.navigator === 'exterior'
-                    ? 'bg-[#C5A46D] text-[#0B0B0C] shadow-sm'
-                    : 'text-zinc-400 hover:text-white'
-                }`}
-              >
-                Exterior
-              </button>
-              <button
-                type="button"
-                onClick={(e) => toggleView('navigator', 'cabin', e)}
-                className={`px-3 py-1 rounded-full text-[10px] uppercase tracking-wider font-semibold transition-all ${
-                  activeViews.navigator === 'cabin'
-                    ? 'bg-[#C5A46D] text-[#0B0B0C] shadow-sm'
-                    : 'text-zinc-400 hover:text-white'
-                }`}
-              >
-                Cabin
-              </button>
             </div>
 
             {/* Key Specs Bar */}
@@ -203,12 +152,9 @@ const FleetShowcase = () => {
             </div>
           </div>
 
-          {/* Right Column: Two Vehicle Cards */}
+          {/* Right Column: Vehicle Card */}
           <div className="lg:col-span-6 space-y-6">
             {fleetCards.map((car) => {
-              const currentMode = activeViews[car.id];
-              const currentImg = currentMode === 'cabin' ? car.cabinImage : car.exteriorImage;
-
               return (
                 <Link
                   key={car.id}
@@ -218,51 +164,16 @@ const FleetShowcase = () => {
                   {/* Vehicle Image Container */}
                   <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-black/70">
                     <img
-                      key={currentImg}
-                      src={currentImg}
-                      alt={`${car.name} ${currentMode}`}
+                      src={car.image}
+                      alt={`${car.name} black luxury SUV, front view`}
                       className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
                       loading="lazy"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#151517] via-transparent to-transparent opacity-85" />
 
-                    {/* Interactive View Pill Toggle */}
-                    <div className="absolute top-4 right-4 z-20 flex items-center bg-black/80 backdrop-blur-md rounded-full p-0.5 border border-white/20 shadow-xl">
-                      <button
-                        type="button"
-                        onClick={(e) => toggleView(car.id, 'exterior', e)}
-                        className={`px-3 py-1 rounded-full text-[10px] uppercase tracking-wider font-semibold transition-all ${
-                          currentMode === 'exterior'
-                            ? 'bg-[#C5A46D] text-[#0B0B0C] shadow-sm'
-                            : 'text-zinc-400 hover:text-white'
-                        }`}
-                      >
-                        Exterior
-                      </button>
-                      <button
-                        type="button"
-                        onClick={(e) => toggleView(car.id, 'cabin', e)}
-                        className={`px-3 py-1 rounded-full text-[10px] uppercase tracking-wider font-semibold transition-all ${
-                          currentMode === 'cabin'
-                            ? 'bg-[#C5A46D] text-[#0B0B0C] shadow-sm'
-                            : 'text-zinc-400 hover:text-white'
-                        }`}
-                      >
-                        Cabin
-                      </button>
-                    </div>
-
-                    {/* Cabin Feature Badge if in Cabin Mode */}
-                    {currentMode === 'cabin' && (
-                      <div className="absolute bottom-4 left-4 z-10 px-3 py-1 rounded-full bg-black/80 backdrop-blur-md border border-[#C5A46D]/40 text-[10px] text-[#C5A46D] flex items-center gap-1.5 font-medium">
-                        <Sparkles className="w-3 h-3 text-[#C5A46D]" />
-                        <span>{car.cabinFeature}</span>
-                      </div>
-                    )}
-
                     {/* Vehicle Badge */}
                     <div className="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-[#C5A46D]/30 text-[10px] uppercase tracking-[0.1em] font-semibold text-[#C5A46D]">
-                      {car.id === 'navigator' ? 'Luxury SUV' : 'Stretch Limo'}
+                      Luxury SUV
                     </div>
                   </div>
 
@@ -289,7 +200,7 @@ const FleetShowcase = () => {
                 to="/fleet"
                 className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border border-white/20 text-white text-xs font-semibold uppercase tracking-wider hover:border-[#C5A46D] hover:text-[#C5A46D] transition-colors"
               >
-                <span>View Full Fleet Details</span>
+                <span>View Vehicle Details</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -297,7 +208,7 @@ const FleetShowcase = () => {
         </div>
 
         {/* Pricing & Features Section */}
-        <div className="mt-20 pt-16 border-t border-white/10">
+        <div className="mt-10 pt-8 border-t border-white/10">
           <div className="text-center mb-12 md:mb-16">
             <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#C5A46D]/10 border border-[#C5A46D]/20 text-[#C5A46D] text-xs uppercase tracking-[0.2em] font-semibold mb-6">
               <span className="w-2 h-2 rounded-full bg-[#C5A46D]" />
@@ -308,13 +219,14 @@ const FleetShowcase = () => {
               <br />
               <span className="italic text-[#C5A46D]">No Surprises</span>
             </h3>
+            <p className="text-sm text-zinc-400 max-w-xl mx-auto">Tolls, parking and applicable fees are not included. Gratuity is optional and chosen after your trip.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               { icon: Clock, title: 'Hourly Rate', value: '$125/hr', detail: '3-hour minimum ($375)' },
               { icon: Briefcase, title: 'Additional Time', value: '$62.50', detail: 'Per 30-minute increment' },
-              { icon: Car, title: 'Garage Travel', value: 'Itemized', detail: 'Per route, admin-entered' },
+              { icon: Car, title: 'Garage Travel', value: 'Charged', detail: 'Travel to and from the garage' },
               { icon: Sparkles, title: 'Driver Gratuity', value: 'Optional', detail: 'Post-trip, never automatic' },
             ].map((item, index) => (
               <div
@@ -333,7 +245,7 @@ const FleetShowcase = () => {
         </div>
 
         {/* Bottom CTA */}
-        <div className="mt-20 pt-16 border-t border-white/10 text-center">
+        <div className="mt-10 pt-8 border-t border-white/10 text-center">
           <h3 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal text-white mb-4 tracking-tight">
             Ready to Reserve Your Lincoln Navigator L?
           </h3>

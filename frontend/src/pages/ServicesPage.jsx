@@ -5,6 +5,8 @@ import {
   Compass, ArrowRight, Check
 } from 'lucide-react';
 import PageHero from '../components/common/PageHero';
+import NavigatorRateSheet from '../components/common/NavigatorRateSheet';
+import GoogleReviewsSection from '../components/home/GoogleReviewsSection';
 import { getServices } from '../services/api';
 
 const services = [
@@ -18,7 +20,7 @@ const services = [
     description: "Reliable private airport transportation to and from MDT, PHL, JFK, LGA, EWR, BWI, DCA, and regional hubs. Travel comfortably in our black 2025 Lincoln Navigator L with advance reservations and clear pricing.",
     benefits: [
       "Direct service to MDT, PHL, JFK, LGA, EWR, BWI, and DCA",
-      "Curbside pickup or inside terminal meet-and-greet by arrangement",
+      "Pickup point coordinated with you by phone before arrival",
       "Spacious luggage capacity for up to 6 passengers in our 2025 Lincoln Navigator L",
       "Advance booking with transparent pricing before confirmation"
     ]
@@ -34,7 +36,7 @@ const services = [
     benefits: [
       "Discreet, punctual chauffeur service in our black 2025 Lincoln Navigator L",
       "Quiet cabin ideal for calls, preparation, and business travel",
-      "Serving Hershey, Harrisburg, Lancaster, Lebanon, and regional business centers",
+      "Serving Hershey, Harrisburg, Lancaster, Lebanon, and surrounding Pennsylvania communities",
       "Ideal for corporate meetings, conferences, and executive airport transfers"
     ]
   },
@@ -62,7 +64,7 @@ const services = [
     image: "/images/custom/fleet-suv.webp",
     description: "Seamless door-to-door private SUV transfers connecting premier resorts and hotels in Hershey, Harrisburg, Lancaster, Lebanon, Philadelphia, New York, and Washington D.C.",
     benefits: [
-      "Private luxury transfers to The Hotel Hershey and regional resorts",
+      "Private luxury transfers to Hershey-area hotels, resorts and regional hotels",
       "Luggage assistance from hotel lobby to our black 2025 Lincoln Navigator L",
       "Smooth connections between hotels, meetings, and regional airports",
       "Advance private reservations with clear, upfront trip pricing"
@@ -94,7 +96,7 @@ const services = [
     benefits: [
       "Private group comfort for up to 6 passengers in our 2025 Lincoln Navigator L",
       "Scheduled door-to-door pickup and return without parking stress",
-      "Clean, climate-controlled luxury cabin with privacy glass",
+      "Clean, climate-controlled luxury cabin",
       "Advance booking with transparent fare details"
     ]
   },
@@ -132,8 +134,12 @@ const ServicesPage = () => {
     getServices()
       .then(data => {
         if (Array.isArray(data) && data.length > 0) {
-          const activeOnly = data.filter(s => s.is_active !== false);
-          if (activeOnly.length > 0) {
+          // Only trust admin-edited rows that match our current services and contain no
+          // retired claims (Sprinter, FBO, 24/7, flight tracking...). Otherwise keep the built-in copy.
+          const retired = /sprinter|jet|fbo|24\/7|unlimited|flight[- ]?track|flightaware|meet[- ]and[- ]greet/i;
+          const known = new Set(services.map(x => x.title));
+          const activeOnly = data.filter(s => s.is_active !== false && known.has(s.title) && !retired.test(`${s.title} ${s.description} ${(s.benefits || []).join(' ')}`));
+          if (activeOnly.length === known.size) {
             const formatted = activeOnly.map((s, idx) => ({
               id: s.slug || `service-${s.id}`,
               num: String(idx + 1).padStart(2, '0'),
@@ -164,7 +170,7 @@ const ServicesPage = () => {
       />
 
       {/* 2. Corporate Transportation Section */}
-      <section className="py-16 md:py-24 bg-[#0B0B0C]">
+      <section className="py-8 md:py-12 bg-[#0B0B0C]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center space-y-4">
             <span className="text-[11px] sm:text-xs uppercase tracking-[0.3em] font-semibold text-[#C5A46D]">
@@ -187,7 +193,7 @@ const ServicesPage = () => {
       </section>
 
       {/* 3. The Alternating Service Sections */}
-      <div className="space-y-16 md:space-y-28 pb-24 md:pb-32">
+      <div className="space-y-8 md:space-y-14 pb-12 md:pb-16">
         {servicesList.map((service, index) => {
           const isEven = index % 2 === 0;
           const IconComp = service.icon || Briefcase;
@@ -273,21 +279,25 @@ const ServicesPage = () => {
         })}
       </div>
 
+      <NavigatorRateSheet />
+
+      <GoogleReviewsSection />
+
       {/* 4. Bottom Global CTA */}
-      <section className="py-20 md:py-28 bg-[#151517] border-t border-[#242428] text-center">
+      <section className="py-10 md:py-14 bg-[#151517] border-t border-[#242428] text-center">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal text-white mb-4 tracking-tight">
-            Need a Bespoke or Multi-City Itinerary?
+            Reserve Your Black Luxury SUV
           </h2>
           <p className="text-sm sm:text-base text-zinc-400 max-w-xl mx-auto mb-8 font-normal">
-            Our executive operations team coordinates custom charters, airport round-trips, and continuous standby services.
+            Reserve in advance, see your price before you confirm, and travel in a black luxury SUV with a professional chauffeur.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               to="/booking"
               className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#C5A46D] text-[#0B0B0C] font-semibold text-xs sm:text-sm uppercase tracking-wider hover:bg-[#D5B982] transition-all shadow-luxury-gold hover:shadow-luxury-glow w-full sm:w-auto"
             >
-              <span>Get a Custom Quote</span>
+              <span>Book My Ride</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <a

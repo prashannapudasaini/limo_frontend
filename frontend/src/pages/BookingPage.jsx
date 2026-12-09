@@ -18,7 +18,7 @@ const BookingPage = () => {
         backgroundImage="/images/custom/fleet-suv.webp"
       />
 
-      <section className="py-16 md:py-24 bg-[#0B0B0C]">
+      <section className="py-8 md:py-12 bg-[#0B0B0C]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             {/* Multi-Step Booking Form */}

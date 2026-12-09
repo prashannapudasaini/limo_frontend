@@ -9,19 +9,19 @@ const features = [
   {
     icon: Shield,
     title: 'Professional Chauffeurs',
-    description: 'Experienced, discreet drivers in formal executive attire. Every chauffeur is vetted, trained, and committed to your safety and privacy.',
-    stat: '100% Vetted',
+    description: 'A professional chauffeur with 10+ years of New York City driving experience, including TLC-licensed work. Your safety and comfort come first.',
+    stat: '10+ Years',
   },
   {
     icon: Car,
     title: '2025 Lincoln Navigator L',
-    description: 'Spacious black luxury SUV with seating for up to 6 passengers. Extended wheelbase, premium cabin, advanced safety features.',
+    description: 'Spacious black luxury SUV with seating for up to 6 passengers. Extended wheelbase, leather seating and plenty of luggage space.',
     stat: '6 Passengers',
   },
   {
     icon: MapPin,
     title: 'Airport Transfers',
-    description: 'Reliable service to MDT, PHL, JFK, LGA, EWR, BWI, DCA. Flight monitoring, meet-and-greet, luggage assistance included.',
+    description: 'Reliable service to MDT, PHL, JFK, LGA, EWR, BWI, DCA. Flight details taken at booking, luggage assistance, and an early-arrival plan for every pickup.',
     stat: '7 Airports',
   },
   {
@@ -39,7 +39,7 @@ const features = [
   {
     icon: Award,
     title: 'Transparent Pricing',
-    description: '$125/hr with 3-hour minimum. 30-minute increments. Garage travel, tolls, parking itemized separately. Optional gratuity only.',
+    description: '$125/hr with 3-hour minimum. 30-minute increments. Garage travel, tolls and parking are billed separately. Gratuity is always optional.',
     stat: 'No Hidden Fees',
   },
 ];
@@ -98,7 +98,7 @@ const WhyChooseUs = () => {
   return (
     <section
       ref={sectionRef}
-      className="py-24 md:py-32 bg-[#F7F5F0] text-[#171717] relative overflow-hidden"
+      className="py-12 md:py-16 bg-[#F7F5F0] text-[#171717] relative overflow-hidden"
       aria-label="Why Choose Everest Executive"
     >
       {/* Subtle gold accent lines */}

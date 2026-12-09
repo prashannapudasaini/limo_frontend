@@ -2,27 +2,28 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ShieldCheck, Clock, Armchair, HeartHandshake, ArrowRight, CheckCircle2 } from 'lucide-react';
 import PageHero from '../components/common/PageHero';
+import GoogleReviewsSection from '../components/home/GoogleReviewsSection';
 
 const values = [
   {
-    title: "Excellence",
+    title: "Safety",
     icon: ShieldCheck,
-    description: "An unwavering dedication to immaculate vehicle presentation, flawless conduct, and exceeding the highest expectations of executive ground travel."
+    description: "A clean, well-kept black luxury SUV and a professional chauffeur, every trip."
   },
   {
     title: "Reliability",
     icon: Clock,
-    description: "Dependable punctuality backed by proactive route reconnaissance, airport flight monitoring, and 24/7 dedicated dispatch coordination."
+    description: "Punctual pickups, planned routes and clear communication, because we reserve every trip in advance."
   },
   {
     title: "Comfort",
     icon: Armchair,
-    description: "Quiet acoustic cabins, climate pre-conditioning, fine leather seating, and a serene atmosphere designed for productivity or restful repose."
+    description: "Spacious leather seating for up to six passengers in a quiet, climate-controlled cabin."
   },
   {
     title: "Personal Attention",
     icon: HeartHandshake,
-    description: "Tailored travel arrangements that accommodate your exact schedule, luggage needs, route preferences, and confidentiality requirements."
+    description: "Transportation tailored to your schedule, luggage and route, with the privacy you expect."
   }
 ];
 
@@ -32,14 +33,14 @@ const AboutPage = () => {
       {/* Section 1: About Hero */}
       <PageHero
         eyebrow="ABOUT EVEREST"
-        title="Driven by Excellence. Defined by Comfort."
-        subtitle="Discover a more refined approach to executive transportation."
+        title="Safe. Reliable. Professional."
+        subtitle="Private luxury SUV transportation from Everest Executive Limo LLC."
         breadcrumb={[{ name: "About Us" }]}
-        backgroundImage="/images/custom/hero-jet-limo.webp"
+        backgroundImage="/images/custom/fleet-suv.webp"
       />
 
       {/* Section 2: Our Story (Split Editorial Layout) */}
-      <section className="py-20 md:py-28 bg-[#0B0B0C]">
+      <section className="py-10 md:py-14 bg-[#0B0B0C]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Left: Professional Chauffeur / Executive Transportation Photograph */}
@@ -47,17 +48,17 @@ const AboutPage = () => {
               <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-luxury-border group">
                 <img
                   src="/images/custom/service-corporate.webp"
-                  alt="Professional executive chauffeur opening luxury sedan door"
+                  alt="Black luxury full-size SUV used by Everest Executive Limo LLC"
                   className="w-full h-[480px] sm:h-[560px] object-cover object-center group-hover:scale-105 transition-transform duration-700 filter brightness-95"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
                 
                 <div className="absolute bottom-6 left-6 right-6 p-5 rounded-2xl bg-black/80 backdrop-blur-md border border-white/10">
                   <span className="text-[10px] uppercase tracking-[0.25em] text-luxury-gold font-bold block mb-1">
-                    WHITE-GLOVE DISCRETION
+                    PRIVATE & PROFESSIONAL
                   </span>
                   <p className="text-xs text-zinc-300 leading-relaxed font-normal">
-                    Formally vetted chauffeurs bound by non-disclosure ethics, ensuring complete privacy for corporate leadership.
+                    One professional chauffeur, one black luxury SUV, and your trip kept private.
                   </p>
                 </div>
               </div>
@@ -68,21 +69,22 @@ const AboutPage = () => {
               <div className="inline-flex items-center gap-2">
                 <span className="w-8 h-[1px] bg-luxury-gold inline-block"></span>
                 <span className="text-[11px] sm:text-xs uppercase tracking-[0.3em] font-semibold text-luxury-gold">
-                  OUR STORY
+                  ABOUT EVEREST EXECUTIVE LIMO LLC
                 </span>
               </div>
 
               <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-white leading-[1.15]">
-                More Than Transportation.<br />
-                <span className="italic text-luxury-gold font-serif">An Experience.</span>
+                Your Safety and Comfort
+                <br />
+                <span className="italic text-luxury-gold font-serif">Always Come First.</span>
               </h2>
 
               <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-normal">
-                Everest Executive Limousine was created to bring calm, precision, and sophistication to executive ground travel. We believe ground transportation should never feel transactional; it should be a seamless continuation of your professional standards and personal comfort.
+                At Everest Executive Limo LLC, we are committed to providing safe, reliable, and professional luxury transportation services. Our professional chauffeur brings over 10 years of driving experience in New York City, including experience as a TLC-licensed driver and working with professional limousine and chauffeur service companies.
               </p>
 
               <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-normal">
-                Based in Pennsylvania and serving the entire Mid-Atlantic corridor — including New York, New Jersey, and Washington D.C. — we specialize in high-touch airport transfers, corporate roadshows, and private charters where punctuality, discretion, and vehicle cleanliness are paramount.
+                With extensive experience in passenger transportation, we understand the importance of safety, punctuality, reliability, and customer satisfaction. Your safety and comfort are always our top priorities. We are committed to providing comfortable, dependable, and safe transportation tailored to your needs and schedule.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
@@ -90,10 +92,10 @@ const AboutPage = () => {
                   <CheckCircle2 className="w-5 h-5 text-luxury-gold shrink-0 mt-0.5" />
                   <div>
                     <h4 className="text-xs font-semibold uppercase tracking-wider text-white">
-                      Obsessive Punctuality
+                      10+ Years Experience
                     </h4>
                     <p className="text-xs text-zinc-400 mt-1">
-                      Chauffeurs staged 15 minutes before scheduled pickup times.
+                      Including New York City and TLC-licensed driving.
                     </p>
                   </div>
                 </div>
@@ -102,10 +104,10 @@ const AboutPage = () => {
                   <CheckCircle2 className="w-5 h-5 text-luxury-gold shrink-0 mt-0.5" />
                   <div>
                     <h4 className="text-xs font-semibold uppercase tracking-wider text-white">
-                      Immaculate Vehicles
+                      Newer Luxury SUVs
                     </h4>
                     <p className="text-xs text-zinc-400 mt-1">
-                      Deep sanitization, bottled spring water, and in-cabin charging.
+                      Luxury SUV models from 2025 through 2027.
                     </p>
                   </div>
                 </div>
@@ -115,12 +117,12 @@ const AboutPage = () => {
         </div>
       </section>
 
-      {/* Section 3: Our Mission (Full-width Dark Section with Background Image) */}
-      <section className="relative py-24 md:py-32 bg-[#151517] overflow-hidden border-y border-luxury-border">
+      {/* Section 3: Your Journey Matters to Us (Full-width Dark Section with Background Image) */}
+      <section className="relative py-12 md:py-16 bg-[#151517] overflow-hidden border-y border-luxury-border">
         <div className="absolute inset-0 z-0">
           <img
-            src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=2200&q=85"
-            alt="Everest Himalayan Mountain Vista"
+            src="/images/custom/airport-tarmac.webp"
+            alt="Black luxury SUV"
             className="w-full h-full object-cover object-center filter brightness-[0.22] contrast-[1.2]"
             loading="lazy"
           />
@@ -131,7 +133,7 @@ const AboutPage = () => {
           <div className="inline-flex items-center gap-2 mb-3">
             <span className="w-6 h-[1px] bg-luxury-gold inline-block"></span>
             <span className="text-[11px] sm:text-xs uppercase tracking-[0.3em] font-semibold text-luxury-gold">
-              OUR COMMITMENT
+              OUR PROMISE
             </span>
             <span className="w-6 h-[1px] bg-luxury-gold inline-block"></span>
           </div>
@@ -141,13 +143,13 @@ const AboutPage = () => {
           </h2>
 
           <p className="font-serif text-lg sm:text-2xl text-zinc-200 leading-relaxed italic max-w-3xl mx-auto font-normal">
-            "To deliver comfortable, dependable, and meticulously planned executive transportation that honors our clients' time, safeguards their peace of mind, and sets an uncompromised benchmark for luxury chauffeur service."
+            "We are dedicated to delivering a safe, comfortable, and professional travel experience every time."
           </p>
         </div>
       </section>
 
       {/* Section 4: Our Values (Four Elegant Value Blocks) */}
-      <section className="py-20 md:py-28 bg-[#0B0B0C]">
+      <section className="py-10 md:py-14 bg-[#0B0B0C]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <div className="inline-flex items-center gap-2 mb-3">
@@ -163,7 +165,7 @@ const AboutPage = () => {
             </h2>
 
             <p className="text-sm text-zinc-400 font-normal">
-              Four enduring principles that guide every dispatch, every client interaction, and every journey.
+              The principles behind every reservation we accept.
             </p>
           </div>
 
@@ -196,35 +198,40 @@ const AboutPage = () => {
       </section>
 
       {/* Section 5: The Experience (Large Image-Led Composition) */}
-      <section className="py-20 md:py-28 bg-[#151517] border-t border-luxury-border">
+      <section className="py-10 md:py-14 bg-[#151517] border-t border-luxury-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <div className="lg:col-span-6 space-y-6">
               <div className="inline-flex items-center gap-2">
                 <span className="w-8 h-[1px] bg-luxury-gold inline-block"></span>
                 <span className="text-[11px] sm:text-xs uppercase tracking-[0.3em] font-semibold text-luxury-gold">
-                  THE EXPERIENCE
+                  OUR FLEET
                 </span>
               </div>
 
               <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-white leading-[1.15]">
-                Every Detail Matters.
+                Luxury SUV Transportation.
               </h2>
 
               <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-normal">
-                True executive luxury is revealed in the unspoken details: the gentle door closure, the perfectly pre-chilled bottled spring water, the quiet acceleration that allows you to prepare for a major presentation without distraction.
+                We offer luxury SUV transportation featuring vehicle models from 2025 through 2027, including our black 2025 Lincoln Navigator L with comfortable seating for up to six passengers.
               </p>
 
               <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-normal">
-                We continuously inspect our fleet mechanically and cosmetically, train our team in defensive driving and discreet protocol, and ensure every passenger arrives refreshed and poised.
+                One vehicle means one standard: every reservation is planned in advance, every ride is private, and your pricing is clear before you confirm.
               </p>
+
+              <Link to="/fleet" className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-luxury-gold hover:text-luxury-goldHover">
+                <span>View Our Vehicle</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
 
             <div className="lg:col-span-6 relative">
               <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-luxury-border group">
                 <img
-                  src="https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=1200&q=85"
-                  alt="Luxury vehicle rear executive seating craftsmanship"
+                  src="/images/custom/fleet-escalade-front.webp"
+                  alt="Black full-size luxury SUV front view"
                   className="w-full h-[400px] sm:h-[480px] object-cover object-center group-hover:scale-105 transition-transform duration-700 filter brightness-95"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
@@ -234,14 +241,16 @@ const AboutPage = () => {
         </div>
       </section>
 
+      <GoogleReviewsSection />
+
       {/* Section 6: CTA */}
-      <section className="py-20 md:py-24 bg-[#0B0B0C] border-t border-luxury-border text-center">
+      <section className="py-10 md:py-12 bg-[#0B0B0C] border-t border-luxury-border text-center">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal text-white mb-4 tracking-tight">
             Experience the Everest Difference.
           </h2>
           <p className="text-sm sm:text-base text-zinc-400 max-w-xl mx-auto mb-8 font-normal">
-            Allow us to elevate your next journey with dependable, refined executive ground transportation.
+            Reserve private luxury SUV transportation across Pennsylvania and beyond.
           </p>
           <Link
             to="/booking"

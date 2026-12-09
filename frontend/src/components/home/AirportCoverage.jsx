@@ -7,13 +7,13 @@ import { Plane, MapPin, ArrowRight, CheckCircle2 } from 'lucide-react';
 gsap.registerPlugin(ScrollTrigger);
 
 const airports = [
-  { code: 'MDT', name: 'Harrisburg International', city: 'Harrisburg, PA', rate: 'From $195', distance: '45 mi', time: '45 min', featured: true },
-  { code: 'PHL', name: 'Philadelphia International', city: 'Philadelphia, PA', rate: 'From $295', distance: '95 mi', time: '1h 45m', featured: false },
-  { code: 'JFK', name: 'John F. Kennedy Intl', city: 'Queens, NY', rate: 'From $495', distance: '175 mi', time: '2h 45m', featured: true },
-  { code: 'LGA', name: 'LaGuardia', city: 'Queens, NY', rate: 'From $475', distance: '160 mi', time: '2h 30m', featured: false },
-  { code: 'EWR', name: 'Newark Liberty Intl', city: 'Newark, NJ', rate: 'From $425', distance: '145 mi', time: '2h 15m', featured: false },
-  { code: 'BWI', name: 'Baltimore/Washington Intl', city: 'Baltimore, MD', rate: 'From $375', distance: '110 mi', time: '1h 45m', featured: false },
-  { code: 'DCA', name: 'Ronald Reagan Washington National', city: 'Arlington, VA', rate: 'From $395', distance: '125 mi', time: '2h 00m', featured: false },
+  { code: 'MDT', name: 'Harrisburg International', city: 'Harrisburg, PA', featured: true },
+  { code: 'PHL', name: 'Philadelphia International', city: 'Philadelphia, PA', featured: false },
+  { code: 'JFK', name: 'John F. Kennedy Intl', city: 'Queens, NY', featured: true },
+  { code: 'LGA', name: 'LaGuardia', city: 'Queens, NY', featured: false },
+  { code: 'EWR', name: 'Newark Liberty Intl', city: 'Newark, NJ', featured: false },
+  { code: 'BWI', name: 'Baltimore/Washington Intl', city: 'Baltimore, MD', featured: false },
+  { code: 'DCA', name: 'Ronald Reagan Washington National', city: 'Arlington, VA', featured: false },
 ];
 
 const AirportCoverage = () => {
@@ -69,7 +69,7 @@ const AirportCoverage = () => {
   return (
     <section
       ref={sectionRef}
-      className="py-24 md:py-32 bg-[#0B0B0C] text-white relative overflow-hidden"
+      className="py-12 md:py-16 bg-[#0B0B0C] text-white relative overflow-hidden"
       aria-label="Airport Transportation Services"
     >
       {/* Background with subtle gradient */}
@@ -89,7 +89,7 @@ const AirportCoverage = () => {
               <span className="italic text-[#C5A46D]">Long-Distance Travel</span>
             </h2>
             <p className="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-md font-light">
-              Reliable private transportation to all 7 major airports. Long-distance service connecting Hershey, Harrisburg, Lancaster, Lebanon with PA, NY, NJ, MD & DC.
+              Private SUV transfers to MDT, PHL, JFK, LGA, EWR, BWI and DCA, booked in advance with your fare shown up front. Long-distance service connecting Hershey, Harrisburg, Lancaster, Lebanon with PA, NY, NJ, MD & DC.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
@@ -152,18 +152,16 @@ const AirportCoverage = () => {
                       </p>
                     </div>
 
-                    {/* Details */}
-                    <div className="space-y-2 text-xs text-zinc-400 mb-4">
-                      <div className="flex items-center gap-2">
-                        <MapPin className="w-3 h-3 text-[#C5A46D]/50" />
-                        <span>{airport.distance} • {airport.time}</span>
-                      </div>
-                    </div>
-
-                    {/* Rate */}
+                    {/* Quote link: fares come from the live quote tool, never hard-coded here */}
                     <div className="mt-auto pt-4 border-t border-white/10 flex items-center justify-between">
-                      <span className="text-[10px] uppercase tracking-wider text-zinc-500">Flat Rate</span>
-                      <span className="font-semibold text-[#C5A46D] text-sm">{airport.rate}</span>
+                      <span className="text-[10px] uppercase tracking-wider text-zinc-500">Flat fare</span>
+                      <Link
+                        to={`/quote?airport=${airport.code}`}
+                        className="font-semibold text-[#C5A46D] hover:text-[#D5B982] text-xs inline-flex items-center gap-1"
+                        aria-label={`Get an instant fare quote for ${airport.name}`}
+                      >
+                        Get quote <ArrowRight className="w-3 h-3" />
+                      </Link>
                     </div>
                   </div>
 
@@ -176,7 +174,7 @@ const AirportCoverage = () => {
         </div>
 
         {/* Service Areas Note */}
-        <div className="mt-16 pt-8 border-t border-white/10">
+        <div className="mt-8 pt-6 border-t border-white/10">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="text-center md:text-left">
               <div className="inline-flex items-center justify-center md:justify-start gap-2 px-4 py-2 rounded-full bg-[#C5A46D]/10 border border-[#C5A46D]/20 text-[#C5A46D] text-xs uppercase tracking-[0.2em] font-semibold mb-4">

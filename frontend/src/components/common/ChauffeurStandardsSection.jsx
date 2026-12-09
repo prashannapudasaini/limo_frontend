@@ -19,13 +19,13 @@ const standards = [
   },
   {
     icon: Radio,
-    title: "FlightAware® Radar Automated Staging",
-    description: "Our dispatch tracking stages your chauffeur curbside or at baggage claim 15 minutes before touchdown, whether your flight is early or delayed."
+    title: "Early Arrival & Airport Staging",
+    description: "Share your airline and flight number when you book. Your chauffeur plans to arrive early and will coordinate your pickup point with you by phone."
   },
   {
     icon: Sparkles,
     title: "Pristine Detailing & Vehicle Sanitization",
-    description: "Every vehicle is hand-washed, detailed, and sanitized before each charter, stocked with chilled Fiji® water, device fast-chargers, and Wi-Fi."
+    description: "Every vehicle is hand-washed, detailed, and sanitized before each charter, and kept comfortable for every ride."
   },
   {
     icon: Award,

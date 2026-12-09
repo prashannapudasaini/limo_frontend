@@ -2,7 +2,7 @@ import React, { useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowRight, Phone, MapPin, Shield, Clock } from 'lucide-react';
+import { ArrowRight, Phone, MapPin, Shield, Clock, Plane } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -68,7 +68,7 @@ const CtaBanner = () => {
   return (
     <section
       ref={sectionRef}
-      className="py-24 md:py-32 bg-[#0B0B0C] text-white relative overflow-hidden"
+      className="py-12 md:py-16 bg-[#0B0B0C] text-white relative overflow-hidden"
       aria-label="Book Your Luxury Transportation"
     >
       {/* Background Image with Ken Burns Effect */}

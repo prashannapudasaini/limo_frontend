@@ -4,13 +4,13 @@ import { Calendar, Clock, Users, Plane, MapPin, Plus, X, ArrowRight } from 'luci
 import GoogleAddressAutocomplete from '../booking/GoogleAddressAutocomplete';
 
 const AIRPORTS = [
-  { code: 'MDT', name: 'Harrisburg International Airport (MDT)', rate: 195 },
-  { code: 'PHL', name: 'Philadelphia International Airport (PHL)', rate: 295 },
-  { code: 'JFK', name: 'John F. Kennedy International Airport (JFK)', rate: 495 },
-  { code: 'LGA', name: 'LaGuardia Airport (LGA)', rate: 475 },
-  { code: 'EWR', name: 'Newark Liberty International Airport (EWR)', rate: 425 },
-  { code: 'BWI', name: 'Baltimore/Washington International (BWI)', rate: 285 },
-  { code: 'DCA', name: 'Ronald Reagan Washington National Airport (DCA)', rate: 315 },
+  { code: 'MDT', name: 'Harrisburg International Airport (MDT)' },
+  { code: 'PHL', name: 'Philadelphia International Airport (PHL)' },
+  { code: 'JFK', name: 'John F. Kennedy International Airport (JFK)' },
+  { code: 'LGA', name: 'LaGuardia Airport (LGA)' },
+  { code: 'EWR', name: 'Newark Liberty International Airport (EWR)' },
+  { code: 'BWI', name: 'Baltimore/Washington International (BWI)' },
+  { code: 'DCA', name: 'Ronald Reagan Washington National Airport (DCA)' },
 ];
 
 const HeroQuickBookingWidget = () => {

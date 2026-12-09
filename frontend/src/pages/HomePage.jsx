@@ -4,7 +4,7 @@ import ServicesPreview from '../components/home/ServicesPreview';
 import FleetShowcase from '../components/home/FleetShowcase';
 import WhyChooseUs from '../components/home/WhyChooseUs';
 import AirportCoverage from '../components/home/AirportCoverage';
-import TestimonialsSection from '../components/home/TestimonialsSection';
+import GoogleReviewsSection from '../components/home/GoogleReviewsSection';
 
 const HomePage = () => {
   return (
@@ -24,8 +24,8 @@ const HomePage = () => {
       {/* 5. Airport Transportation (Dark #0B0B0C, Runway backdrop, 5 airport glass cards: MDT, PHL, JFK, LGA, EWR) */}
       <AirportCoverage />
 
-      {/* 6. Verified Executive Client Reviews & Testimonials Social Proof */}
-      <TestimonialsSection />
+      {/* 6. Real Google reviews, directly above the closing CTA in the footer */}
+      <GoogleReviewsSection />
     </div>
   );
 };

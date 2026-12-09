@@ -40,12 +40,12 @@ const ServiceAreasMap = () => {
   const activeRegion = serviceRegions.find(r => r.id === activeTab) || serviceRegions[0];
 
   return (
-    <section className="py-20 md:py-28 bg-luxury-bg relative">
+    <section className="py-10 md:py-14 bg-luxury-bg relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Regional Service Coverage"
           title="Connecting Key East Coast Corridors"
-          subtitle="Everest Executive Limousine operates seamlessly throughout Pennsylvania, New York, New Jersey, and Washington D.C."
+          subtitle="Everest Executive Limo LLC operates seamlessly throughout Pennsylvania, New York, New Jersey, and Washington D.C."
           align="center"
         />
 

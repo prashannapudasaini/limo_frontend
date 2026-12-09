@@ -43,7 +43,7 @@ const MobileVipDock = () => {
           <span>Book Ride</span>
         </Link>
 
-        {/* 4. 24/7 Call Dispatch */}
+        {/* 4. Call */}
         <a
           href="tel:+19294037867"
           className="flex flex-col items-center justify-center p-1.5 text-emerald-400 hover:text-emerald-300 transition-colors"
@@ -52,7 +52,7 @@ const MobileVipDock = () => {
             <Phone className="w-4 h-4 mb-1" />
             <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
           </div>
-          <span className="text-[10px] tracking-wider uppercase font-medium">24/7 Call</span>
+          <span className="text-[10px] tracking-wider uppercase font-medium">Call</span>
         </a>
 
         {/* 5. Contact */}

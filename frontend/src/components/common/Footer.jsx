@@ -14,13 +14,13 @@ const Footer = () => {
               Ready for First-Class Ground Transportation?
             </h3>
             <p className="text-sm text-zinc-300">
-              Receive a bespoke, all-inclusive quotation for your executive travel, airport arrival, or special event.
+              Reserve private luxury SUV transportation for airport transfers, business travel, or a special event. See your price before you confirm.
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
             <Link to="/booking">
               <Button size="md" variant="primary" className="w-full sm:w-auto tracking-wide">
-                Request Your Ride <ArrowRight className="w-4 h-4 ml-2" />
+                Book My Ride <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
             </Link>
             <a href="tel:+19294037867">
@@ -38,7 +38,7 @@ const Footer = () => {
             <Link to="/" className="flex items-center gap-3">
               <img
                 src="/images/home/limologo.png"
-                alt="Everest Executive Limousine"
+                alt="Everest Executive Limo LLC"
                 className="h-14 sm:h-16 w-auto object-contain"
               />
               <div>
@@ -119,7 +119,7 @@ const Footer = () => {
                 <Link to="/about" className="hover:text-[#C5A46D] transition-colors">About Our Company</Link>
               </li>
               <li>
-                <Link to="/fleet" className="hover:text-[#C5A46D] transition-colors">Executive Fleet</Link>
+                <Link to="/fleet" className="hover:text-[#C5A46D] transition-colors">Our Vehicle</Link>
               </li>
               <li>
                 <Link to="/services" className="hover:text-[#C5A46D] transition-colors">All Services</Link>
@@ -131,13 +131,13 @@ const Footer = () => {
                 <Link to="/service-areas" className="hover:text-[#C5A46D] transition-colors">Regional Service Areas</Link>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-[#C5A46D] transition-colors">Contact & Dispatch</Link>
+                <Link to="/contact" className="hover:text-[#C5A46D] transition-colors">Contact</Link>
               </li>
               <li>
                 <Link to="/booking" className="hover:text-[#C5A46D] transition-colors font-semibold text-[#C5A46D]">Online Reservation (Booking)</Link>
               </li>
               <li>
-                <Link to="/quote" className="hover:text-[#C5A46D] transition-colors">Request a Quote</Link>
+                <Link to="/quote" className="hover:text-[#C5A46D] transition-colors">Instant Quote</Link>
               </li>
             </ul>
           </div>
@@ -212,24 +212,24 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Industry Accreditation & Trust Strip */}
+        {/* Service Highlights */}
         <div className="py-6 border-t border-[#242428] my-8">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
             <div className="flex flex-col items-center justify-center p-3 rounded-xl bg-white/[0.02] border border-white/5">
-              <span className="font-serif text-sm font-semibold text-white tracking-wide">NLA Member</span>
-              <span className="text-[10px] text-zinc-400 mt-0.5">National Limousine Association</span>
+              <span className="font-serif text-sm font-semibold text-white tracking-wide">Advance Booking</span>
+              <span className="text-[10px] text-zinc-400 mt-0.5">Private reservations only</span>
             </div>
             <div className="flex flex-col items-center justify-center p-3 rounded-xl bg-white/[0.02] border border-white/5">
-              <span className="font-serif text-sm font-semibold text-white tracking-wide">USDOT & PA PUC</span>
-              <span className="text-[10px] text-zinc-400 mt-0.5">Licensed & Insured Passenger Carrier</span>
+              <span className="font-serif text-sm font-semibold text-[#C5A46D] tracking-wide">7 Airports</span>
+              <span className="text-[10px] text-zinc-400 mt-0.5">MDT • PHL • JFK • LGA • EWR • BWI • DCA</span>
             </div>
             <div className="flex flex-col items-center justify-center p-3 rounded-xl bg-white/[0.02] border border-white/5">
-              <span className="font-serif text-sm font-semibold text-[#C5A46D] tracking-wide">FlightAware®</span>
-              <span className="text-[10px] text-zinc-400 mt-0.5">Integrated Live Radar Dispatch</span>
+              <span className="font-serif text-sm font-semibold text-white tracking-wide">PA • NY • NJ • MD • DC</span>
+              <span className="text-[10px] text-zinc-400 mt-0.5">Local & long-distance travel</span>
             </div>
             <div className="flex flex-col items-center justify-center p-3 rounded-xl bg-white/[0.02] border border-white/5">
-              <span className="font-serif text-sm font-semibold text-white tracking-wide">5.0 ★ Rating</span>
-              <span className="text-[10px] text-zinc-400 mt-0.5">Verified Executive Client Reviews</span>
+              <span className="font-serif text-sm font-semibold text-white tracking-wide">All-Inclusive Pricing</span>
+              <span className="text-[10px] text-zinc-400 mt-0.5">Review your fare before you book</span>
             </div>
           </div>
         </div>
@@ -237,7 +237,7 @@ const Footer = () => {
         {/* Bottom Legal & Disclaimer */}
         <div className="pt-8 border-t border-[#242428] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
           <div>
-            &copy; {new Date().getFullYear()} Everest Executive Limousine. All rights reserved.
+            &copy; {new Date().getFullYear()} Everest Executive Limo LLC. All rights reserved.
           </div>
           
           <div className="flex items-center gap-6">
@@ -246,6 +246,9 @@ const Footer = () => {
             </Link>
             <Link to="/terms-and-conditions" className="hover:text-white transition-colors">
               Terms & Conditions
+            </Link>
+            <Link to="/passenger-rules" className="hover:text-white transition-colors">
+              Passenger Rules
             </Link>
             <Link to="/admin/login" className="flex items-center gap-1 text-zinc-400 hover:text-[#C5A46D] transition-colors">
               <Lock className="w-3 h-3" /> Admin Portal

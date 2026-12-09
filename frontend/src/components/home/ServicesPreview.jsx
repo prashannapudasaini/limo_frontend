@@ -12,7 +12,7 @@ const services = [
     icon: Plane,
     title: 'Airport Transfers',
     description: 'Reliable private transportation to MDT, PHL, JFK, LGA, EWR, BWI, DCA with advance reservations and clear pricing.',
-    highlights: ['All 7 major airports served', 'Meet-and-greet available', 'Flight tracking included', 'Up to 6 passengers + luggage'],
+    highlights: ['MDT, PHL, JFK, LGA, EWR, BWI & DCA', 'Flat airport fares quoted up front', 'Flight details taken at booking', 'Up to 6 passengers + luggage'],
     accentColor: '#C5A46D',
     bgGradient: 'from-[#0B0B0C] to-[#151517]',
   },
@@ -115,7 +115,7 @@ const ServicesPreview = () => {
     <section
       ref={sectionRef}
       id="services"
-      className="py-24 md:py-32 bg-[#0B0B0C] text-white relative overflow-hidden"
+      className="py-12 md:py-16 bg-[#0B0B0C] text-white relative overflow-hidden"
       aria-label="Executive Transportation Services"
     >
       {/* Subtle background pattern */}

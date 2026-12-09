@@ -113,11 +113,11 @@ const Navbar = () => {
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center justify-between">
-              {/* Everest Executive Limousine Brand Logo */}
+              {/* Everest Executive Limo LLC Brand Logo */}
               <Link to="/" className="flex items-center gap-3 group focus:outline-none">
                 <img
                   src="/images/home/limologo.png"
-                  alt="Everest Executive Limousine"
+                  alt="Everest Executive Limo LLC"
                   className="h-12 sm:h-14 md:h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
                 />
                 <div className="flex flex-col">
@@ -211,7 +211,7 @@ const Navbar = () => {
               <div className="flex items-center gap-2.5">
                 <img
                   src="/images/home/limologo.png"
-                  alt="Everest Executive Limousine"
+                  alt="Everest Executive Limo LLC"
                   className="h-12 w-auto object-contain"
                 />
                 <div className="flex flex-col">
@@ -265,7 +265,7 @@ const Navbar = () => {
               className="flex items-center justify-center gap-2 py-3 rounded-xl border border-zinc-800 text-xs text-zinc-300 hover:text-[#C5A46D] transition-colors"
             >
               <Phone className="w-3.5 h-3.5 text-[#C5A46D]" />
-              <span>24/7 Dispatch: (929) 403-7867</span>
+              <span>Reservations: (929) 403-7867</span>
             </a>
           </div>
         </div>

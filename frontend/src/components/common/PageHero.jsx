@@ -11,7 +11,7 @@ const PageHero = ({
   className = ""
 }) => {
   return (
-    <div className={`relative pt-32 pb-16 sm:pb-20 overflow-hidden bg-luxury-bg border-b border-luxury-border ${className}`}>
+    <div className={`relative pt-32 pb-8 sm:pb-10 overflow-hidden bg-luxury-bg border-b border-luxury-border ${className}`}>
       {/* Background Image with Dark Gradient Wash */}
       <div className="absolute inset-0 z-0">
         <img

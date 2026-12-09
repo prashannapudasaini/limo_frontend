@@ -43,7 +43,7 @@ const TripReceiptPage = () => {
         backgroundImage="/images/custom/fleet-suv.webp"
       />
 
-      <section className="py-12 md:py-20 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto">
+      <section className="py-6 md:py-10 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto">
         {loading ? (
           <div className="py-16 text-center text-zinc-400 text-sm">Loading your reservation details...</div>
         ) : error ? (

@@ -105,7 +105,7 @@ const TrustBar = () => {
   return (
     <section
       ref={sectionRef}
-      className="py-16 md:py-20 bg-[#0B0B0C] border-y border-[#1E1E22] relative overflow-hidden"
+      className="py-8 md:py-10 bg-[#0B0B0C] border-y border-[#1E1E22] relative overflow-hidden"
       aria-label="Trust Indicators"
     >
       {/* Subtle gold accent lines */}

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Users, Briefcase, Check, ArrowRight, ShieldCheck, Search, Filter, Sparkles, Car, Phone, Star, CheckCircle2, Scale } from 'lucide-react';
 import PageHero from '../components/common/PageHero';
@@ -15,11 +15,11 @@ const VEHICLES_DATABASE = [
     baggage: 6,
     priceFlat: 250,
     priceHourly: 125,
-    priceDisplay: '$125/hr • From $250 Airport Transfer',
+    priceDisplay: '$125/hr • 3-hour minimum',
     image: '/images/custom/fleet-suv.webp',
-    legroom: '43.8 in Extended Luxury Cabin',
-    noiseLevel: '< 62 dB Whisper Quiet',
-    amenities: ['Up to 6 Passengers', 'Extended Luggage Hold', 'Tri-Zone Climate Control', 'Privacy Glass'],
+    legroom: 'Full-size luxury SUV cabin',
+    noiseLevel: 'Quiet, comfortable ride',
+    amenities: ['Up to 6 Passengers', 'Spacious Luggage Space', 'Climate-Controlled Cabin', 'Leather Seating'],
     seoKeywords: '2025 Lincoln Navigator L, black luxury SUV Hershey Harrisburg Lancaster Lebanon MDT PHL JFK',
     description: 'Our black 2025 Lincoln Navigator L offers spacious comfort for groups of up to six passengers. Whether you’re traveling for business, heading to the airport, or attending a special occasion, enjoy luxury transportation without compromise.'
   }
@@ -38,55 +38,7 @@ const VehiclesPage = () => {
   const [selectedForComparison, setSelectedForComparison] = useState([]);
   const [isCompareDrawerOpen, setIsCompareDrawerOpen] = useState(false);
 
-  // On-Page SEO: Title, Meta Description & JSON-LD Structured Data Schema
-  useEffect(() => {
-    document.title = "Executive Vehicles & Chauffeur Fleet | Everest Executive Limousine";
-    
-    // Inject Meta Description
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute(
-        "content",
-        "Travel in our black 2025 Lincoln Navigator L with Everest Executive Limo LLC. Spacious comfort for up to 6 passengers across Hershey, Harrisburg, Lancaster, Lebanon, and airports MDT, PHL, JFK, LGA, EWR, BWI, DCA."
-      );
-    }
-
-    // Inject JSON-LD Schema
-    const scriptId = 'vehicles-jsonld-schema';
-    let script = document.getElementById(scriptId);
-    if (!script) {
-      script = document.createElement('script');
-      script.id = scriptId;
-      script.type = 'application/ld+json';
-      script.textContent = JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "AutoRental",
-        "name": "Everest Executive Limo LLC — 2025 Lincoln Navigator L",
-        "image": "https://everestexecutivelimo.com/images/custom/fleet-suv.webp",
-        "description": "Private black 2025 Lincoln Navigator L luxury SUV transportation for up to 6 passengers in PA, NY, NJ, MD, and Washington D.C.",
-        "telephone": "+1-929-403-7867",
-        "priceRange": "$$$$",
-        "areaServed": ["Pennsylvania", "New York", "New Jersey", "Washington D.C."],
-        "makesOffer": VEHICLES_DATABASE.map(veh => ({
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Product",
-            "name": veh.name,
-            "category": veh.category,
-            "description": veh.description
-          },
-          "price": veh.priceFlat,
-          "priceCurrency": "USD"
-        }))
-      });
-      document.head.appendChild(script);
-    }
-
-    return () => {
-      const existing = document.getElementById(scriptId);
-      if (existing) existing.remove();
-    };
-  }, []);
+  // Page title, description, canonical and structured data are handled by <Seo /> and index.html.
 
   // Filter vehicles
   const filteredVehicles = VEHICLES_DATABASE.filter((veh) => {
@@ -139,7 +91,7 @@ const VehiclesPage = () => {
       />
 
       {/* 2. Search, Filter & Live Counter Strip */}
-      <section className="py-8 sm:py-12 bg-[#121215]/95 border-b border-[#24242C] sticky top-16 z-30 backdrop-blur-xl">
+      <section className="py-8 sm:py-6 bg-[#121215]/95 border-b border-[#24242C] sticky top-16 z-30 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             
@@ -203,7 +155,7 @@ const VehiclesPage = () => {
                 </button>
               )}
               <span className="text-[#C5A46D] font-medium hidden sm:inline">
-                ✓ Guaranteed Flat Rates • Zero Surge • All Tolls & Chauffeur Included
+                ✓ Clear Pricing • No Surge • Tolls, Parking & Fees Billed Separately
               </span>
             </div>
           </div>
@@ -211,7 +163,7 @@ const VehiclesPage = () => {
       </section>
 
       {/* 3. The 12-Vehicle Grid: 4 per row on Desktop, 3 per row on Mobile (GPU Accelerated) */}
-      <section className="py-10 sm:py-16 bg-[#0B0B0C] relative z-10 content-visibility-auto">
+      <section className="py-10 sm:py-8 bg-[#0B0B0C] relative z-10 content-visibility-auto">
         <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
           
           {/* Exact Required Grid: grid-cols-3 on mobile, lg:grid-cols-4 on desktop */}
@@ -229,7 +181,7 @@ const VehiclesPage = () => {
                     <div className="relative aspect-[16/11] w-full overflow-hidden bg-black/60">
                       <img
                         src={vehicle.image}
-                        alt={`${vehicle.name} executive chauffeur vehicle - Everest Executive Limousine`}
+                        alt={`${vehicle.name} executive chauffeur vehicle - Everest Executive Limo LLC`}
                         className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 filter brightness-95"
                         loading="lazy"
                         decoding="async"
@@ -248,7 +200,7 @@ const VehiclesPage = () => {
                       {/* Price Pill Tag */}
                       <div className="absolute bottom-2 right-2 sm:bottom-3 sm:right-3">
                         <span className="px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-md sm:rounded-lg bg-black/90 backdrop-blur-md border border-[#C5A46D]/30 font-mono text-[9px] sm:text-xs font-bold text-white shadow-sm">
-                          ${vehicle.priceFlat}+
+                          ${vehicle.priceHourly}/hr
                         </span>
                       </div>
                     </div>
@@ -283,7 +235,7 @@ const VehiclesPage = () => {
                           {vehicle.priceDisplay}
                         </div>
                         <p className="text-[10px] text-zinc-500 mt-0.5 line-clamp-1">
-                          Includes Flight Tracking & Tolls
+                          Tolls & Parking Additional
                         </p>
                       </div>
 
@@ -359,7 +311,7 @@ const VehiclesPage = () => {
       <ChauffeurStandardsSection />
 
       {/* 6. 2025 Lincoln Navigator L Rate & Executive Standards */}
-      <section className="py-16 md:py-24 bg-[#0E0E12] border-t border-[#202026] text-white">
+      <section className="py-8 md:py-12 bg-[#0E0E12] border-t border-[#202026] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Rate & Policy Card */}
@@ -428,7 +380,7 @@ const VehiclesPage = () => {
         </div>
       </section>
       {/* 7. Bottom Reservation Banner */}
-      <section className="py-16 md:py-20 bg-[#151518] border-t border-[#24242C] text-center">
+      <section className="py-8 md:py-10 bg-[#151518] border-t border-[#24242C] text-center">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-white mb-3">
             Ready to Experience First-Class Chauffeur Service?
