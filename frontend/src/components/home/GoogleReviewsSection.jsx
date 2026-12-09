@@ -44,21 +44,21 @@ const GoogleReviewsSection = () => {
   const hasReviews = reviews.length > 0;
 
   return (
-    <section className="py-12 md:py-16 bg-[#0B0B0C] text-white relative" aria-label="Google reviews">
+    <section className="py-8 md:py-10 bg-[#F7F4EE] text-[#141413] border-t border-black/10 relative" aria-label="Google reviews">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-8 md:mb-10">
-          <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#C5A46D]/10 border border-[#C5A46D]/20 text-[#C5A46D] text-xs uppercase tracking-[0.2em] font-semibold mb-5">
+        <div className="text-center mb-6 md:mb-8">
+          <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.14em] font-medium text-[#8C6D3B] mb-2">
             <GoogleLogo />
-            Google Reviews
+            <span>Google reviews</span>
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-white mb-3">
-            What Our Passengers Say
+          <h2 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-[#141413] mb-2">
+            What our passengers say
           </h2>
           {data?.rating && (
-            <div className="flex items-center justify-center gap-3 text-sm text-zinc-300">
-              <span className="font-serif text-2xl text-[#C5A46D]">{Number(data.rating).toFixed(1)}</span>
+            <div className="flex items-center justify-center gap-3 text-sm text-[#57534E]">
+              <span className="font-serif text-2xl text-[#8C6D3B] tabular-nums">{Number(data.rating).toFixed(1)}</span>
               <Stars n={Math.round(data.rating)} />
-              <span className="text-zinc-400">{data.total} Google reviews</span>
+              <span className="text-[#6E6D68]">{data.total} Google reviews</span>
             </div>
           )}
         </div>
@@ -66,34 +66,34 @@ const GoogleReviewsSection = () => {
         {hasReviews ? (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {reviews.slice(0, 3).map((r, i) => (
-              <article key={i} className="bg-[#131317] border border-[#242428] hover:border-[#C5A46D]/40 transition-colors rounded-2xl p-6 flex flex-col">
+              <article key={i} className="bg-white border border-[#E5DFD3] hover:border-[#8C6D3B]/40 transition-colors rounded-xl p-6 flex flex-col">
                 <Stars n={r.rating} />
-                <p className="text-zinc-300 text-sm leading-relaxed mt-4 flex-1">“{r.text}”</p>
-                <div className="mt-5 pt-4 border-t border-white/5 flex items-center justify-between text-xs">
-                  <span className="font-semibold text-white">{r.author}</span>
-                  <span className="text-zinc-500">{r.when}</span>
+                <p className="text-[#3F3D39] text-sm leading-relaxed mt-4 flex-1">“{r.text}”</p>
+                <div className="mt-5 pt-4 border-t border-black/10 flex items-center justify-between text-xs">
+                  <span className="font-semibold text-[#141413]">{r.author}</span>
+                  <span className="text-[#6E6D68]">{r.when}</span>
                 </div>
               </article>
             ))}
           </div>
         ) : (
-          <div className="max-w-2xl mx-auto text-center bg-[#131317] border border-[#242428] rounded-2xl p-8">
-            <p className="text-zinc-300 leading-relaxed">
+          <div className="max-w-2xl mx-auto text-center bg-white border border-[#E5DFD3] rounded-xl p-6">
+            <p className="text-sm text-[#57534E] leading-relaxed">
               Rode with Everest Executive Limo? Your Google review helps other travelers across Pennsylvania find a safe, professional ride.
             </p>
           </div>
         )}
 
         {reviewUrl && (
-          <div className="text-center mt-8">
+          <div className="text-center mt-6">
             <a
               href={reviewUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border border-[#C5A46D]/50 hover:bg-[#C5A46D] hover:text-[#0B0B0C] text-[#C5A46D] text-xs font-bold uppercase tracking-[0.15em] transition-colors"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#141413] hover:bg-[#292826] text-[#FAF8F4] text-xs font-semibold uppercase tracking-[0.12em] transition-colors"
             >
-              <span>{hasReviews ? 'Write a Google Review' : 'Review Us on Google'}</span>
-              <ExternalLink className="w-4 h-4" />
+              <span>{hasReviews ? 'Write a Google review' : 'Review us on Google'}</span>
+              <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>
         )}

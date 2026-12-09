@@ -5,10 +5,10 @@ import Button from './Button';
 
 const Footer = () => {
   return (
-    <footer className="bg-[#0B0B0C] border-t border-[#242428] text-zinc-400 pt-16 pb-12">
+    <footer className="bg-[#0B0B0C] border-t border-white/10 text-zinc-400 pt-8 pb-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Luxury CTA Strip */}
-        <div className="bg-gradient-to-r from-[#151517] via-[#1D1D20] to-[#151517] border border-[#2A2A2E] rounded-2xl p-6 sm:p-10 mb-16 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl">
+        <div className="bg-[#121215] border border-white/10 rounded-xl p-5 sm:p-8 mb-10 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="max-w-xl text-center md:text-left">
             <h3 className="font-serif text-2xl sm:text-3xl font-normal text-white mb-2">
               Ready for First-Class Ground Transportation?

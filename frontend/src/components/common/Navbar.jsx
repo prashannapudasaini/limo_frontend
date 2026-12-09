@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ArrowRight, ShieldCheck, Phone } from 'lucide-react';
-import LiveDispatchTicker from './LiveDispatchTicker';
 
 const navLinks = [
   { name: 'Home', path: '/' },
@@ -103,7 +102,6 @@ const Navbar = () => {
   return (
     <>
       <header className="fixed top-0 left-0 right-0 z-50">
-        <LiveDispatchTicker />
         <div
           className={`transition-all duration-300 ${
             isScrolled
@@ -153,8 +151,15 @@ const Navbar = () => {
                 })}
               </nav>
 
-              {/* Header Right Action: Instant Quote CTA */}
-              <div className="hidden sm:flex items-center gap-3">
+              {/* Header Right Action: Direct Phone & Instant Quote CTA */}
+              <div className="hidden sm:flex items-center gap-5">
+                <a
+                  href="tel:+19294037867"
+                  className="hidden md:inline-flex items-center gap-1.5 text-xs font-medium tracking-wide text-zinc-200 hover:text-[#C5A46D] transition-colors tabular-nums"
+                >
+                  <Phone className="w-3.5 h-3.5 text-[#C5A46D]" strokeWidth={1.6} />
+                  <span>(929) 403-7867</span>
+                </a>
                 <Link
                   to="/quote"
                   className="relative overflow-hidden group inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[#C5A46D] hover:bg-[#D5B982] text-[#0B0B0C] font-semibold text-xs tracking-wider transition-all duration-300 shadow-luxury-gold active:scale-95"

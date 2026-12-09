@@ -1,272 +1,209 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Users, Briefcase, ArrowRight, Sparkles, Car, Shield, MapPin, Clock } from 'lucide-react';
+import { Users, Briefcase, Clock, ArrowRight } from 'lucide-react';
 
-gsap.registerPlugin(ScrollTrigger);
-
-const fleetCards = [
+const fleetVehicles = [
   {
     id: 'navigator',
+    num: '01',
+    category: 'Black Luxury SUV',
     name: '2025 Lincoln Navigator L',
-    subtitle: 'Black Luxury SUV • Up to 6 passengers',
-    image: '/images/custom/fleet-escalade-front.webp',
-    link: '/fleet'
-  }
+    tagline: 'Spacious. Stylish. Versatile.',
+    description:
+      'Our black 2025 Lincoln Navigator L offers spacious comfort for groups of up to six passengers. Ideal for airport transfers, executive travel, and private reservations.',
+    exteriorImage: '/images/custom/fleet-suv.webp',
+    cabinImage: '/images/custom/fleet-escalade-front.webp',
+    passengers: '6',
+    luggage: '6 bags',
+    rate: '$125/hr · 3-hr min',
+  },
+  {
+    id: 'escalade-stretch',
+    num: '02',
+    category: 'Executive Stretch',
+    name: 'Cadillac Escalade Stretch Limousine',
+    tagline: 'Elevated Group Arrival.',
+    description:
+      'Reserved for weddings, milestone galas, and executive group travel requiring generous interior lounge seating and dignified arrival presentation.',
+    exteriorImage: '/images/custom/hero-jet-limo.webp',
+    cabinImage: '/images/custom/service-events.webp',
+    passengers: '8',
+    luggage: '6 bags',
+    rate: 'Custom quote',
+  },
+];
+
+const pricingLedger = [
+  { label: 'Navigator L hourly', value: '$125 / hr', detail: '3-hour minimum ($375)' },
+  { label: 'Additional time', value: '$62.50', detail: 'Per 30-minute increment' },
+  { label: 'Garage, tolls & parking', value: 'Itemized', detail: 'Calculated per route' },
+  { label: 'Driver gratuity', value: 'Optional', detail: 'Collected post-trip, separate' },
 ];
 
 const FleetShowcase = () => {
-  const sectionRef = useRef(null);
-  const leftImageRef = useRef(null);
+  const [views, setViews] = useState({
+    navigator: 'exterior',
+    'escalade-stretch': 'exterior',
+  });
 
-  // GSAP animations
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Left column entrance
-      gsap.from('.fleet-left-column', {
-        y: 50,
-        opacity: 0,
-        duration: 0.8,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 80%',
-          toggleActions: 'play none none reverse',
-        },
-      });
-
-      // Right cards stagger
-      gsap.from('.fleet-card-modern', {
-        y: 60,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.15,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 75%',
-          toggleActions: 'play none none reverse',
-        },
-      });
-
-      // Image parallax on scroll
-      if (leftImageRef.current) {
-        gsap.to(leftImageRef.current, {
-          yPercent: 15,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 1,
-          },
-        });
-      }
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
+  const setVehicleView = (id, mode) => {
+    setViews((prev) => ({ ...prev, [id]: mode }));
+  };
 
   return (
     <section
-      ref={sectionRef}
-      className="py-12 md:py-16 bg-[#0B0B0C] text-white relative overflow-hidden"
+      className="py-8 md:py-10 bg-[#0B0B0C] text-[#FAF8F4] border-t border-white/10"
       aria-label="Our Fleet - Luxury Transportation Vehicles"
     >
-      {/* Subtle background */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(197,164,109,0.03)_0%,transparent_70%)]" />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* Left Column: Hero Vehicle + Text */}
-          <div className="lg:col-span-6 fleet-left-column relative">
-            {/* Vehicle Name & Tagline */}
-            <div className="mb-8">
-              <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#C5A46D]/10 border border-[#C5A46D]/20 text-[#C5A46D] text-xs uppercase tracking-[0.2em] font-semibold mb-4">
-                <span className="w-2 h-2 rounded-full bg-[#C5A46D]" />
-                Our Fleet
-              </div>
-              <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl font-normal tracking-tight text-white leading-[1.05] mb-4">
-                Spacious. Stylish.
-                <br />
-                <span className="italic text-[#C5A46D]">Versatile.</span>
-              </h2>
-              <p className="text-lg text-zinc-400 leading-relaxed max-w-xl font-light">
-                Our black 2025 Lincoln Navigator L offers spacious comfort for groups of up to six passengers. Whether you're traveling for business, heading to the airport, or attending a special occasion, enjoy luxury transportation without compromise.
-              </p>
-            </div>
-
-            {/* Main Vehicle Image with Parallax */}
-            <div className="relative rounded-2xl overflow-hidden mb-8 border border-white/10 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.5)] bg-black">
-              <img
-                ref={leftImageRef}
-                src="/images/custom/fleet-suv.webp"
-                alt="2025 Lincoln Navigator L Black Luxury SUV - Everest Executive Limo LLC"
-                className="w-full h-80 md:h-96 object-cover object-center filter brightness-90 transition-transform duration-700"
-                loading="eager"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0C] via-transparent to-transparent opacity-90" />
-              {/* Gold accent line */}
-              <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C5A46D] to-transparent" />
-            </div>
-
-            {/* Key Specs Bar */}
-            <div className="mt-8 flex flex-wrap gap-4 md:gap-6 pt-6 border-t border-white/10">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-[#C5A46D]/10 border border-[#C5A46D]/20 flex items-center justify-center">
-                  <Users className="w-5 h-5 text-[#C5A46D]" />
-                </div>
-                <div>
-                  <div className="font-serif text-xl font-bold text-white">6</div>
-                  <div className="text-[11px] uppercase tracking-[0.1em] text-zinc-500">Passengers</div>
-                </div>
-              </div>
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-[#C5A46D]/10 border border-[#C5A46D]/20 flex items-center justify-center">
-                  <Briefcase className="w-5 h-5 text-[#C5A46D]" />
-                </div>
-                <div>
-                  <div className="font-serif text-xl font-bold text-white">6</div>
-                  <div className="text-[11px] uppercase tracking-[0.1em] text-zinc-500">Luggage</div>
-                </div>
-              </div>
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-[#C5A46D]/10 border border-[#C5A46D]/20 flex items-center justify-center">
-                  <Shield className="w-5 h-5 text-[#C5A46D]" />
-                </div>
-                <div>
-                  <div className="font-serif text-xl font-bold text-white">$125</div>
-                  <div className="text-[11px] uppercase tracking-[0.1em] text-zinc-500">/ hour</div>
-                </div>
-              </div>
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-[#C5A46D]/10 border border-[#C5A46D]/20 flex items-center justify-center">
-                  <MapPin className="w-5 h-5 text-[#C5A46D]" />
-                </div>
-                <div>
-                  <div className="font-serif text-xl font-bold text-white">3hr</div>
-                  <div className="text-[11px] uppercase tracking-[0.1em] text-zinc-500">Minimum</div>
-                </div>
-              </div>
-            </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-end mb-6 md:mb-8">
+          <div className="lg:col-span-7">
+            <span className="block text-xs font-medium tracking-[0.14em] uppercase text-[#C5A46D] mb-2">
+              Our fleet
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-white leading-[1.12]">
+              Two dedicated vehicles, prepared for every itinerary
+            </h2>
           </div>
 
-          {/* Right Column: Vehicle Card */}
-          <div className="lg:col-span-6 space-y-6">
-            {fleetCards.map((car) => {
-              return (
-                <Link
-                  key={car.id}
-                  to={car.link}
-                  className="fleet-card-modern group block bg-gradient-to-br from-[#151517] to-[#111114] border border-[#242428] rounded-2xl overflow-hidden hover:border-[#C5A46D]/40 transition-all duration-500 hover:shadow-[0_20px_40px_-15px_rgba(197,164,109,0.15)] hover:-translate-y-1 relative"
-                >
-                  {/* Vehicle Image Container */}
-                  <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-black/70">
-                    <img
-                      src={car.image}
-                      alt={`${car.name} black luxury SUV, front view`}
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#151517] via-transparent to-transparent opacity-85" />
-
-                    {/* Vehicle Badge */}
-                    <div className="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-[#C5A46D]/30 text-[10px] uppercase tracking-[0.1em] font-semibold text-[#C5A46D]">
-                      Luxury SUV
-                    </div>
-                  </div>
-
-                  {/* Vehicle Meta Bar */}
-                  <div className="p-5 md:p-6 flex items-center justify-between">
-                    <div>
-                      <h3 className="font-serif text-xl sm:text-2xl font-normal text-white group-hover:text-[#C5A46D] transition-colors">
-                        {car.name}
-                      </h3>
-                      <p className="text-sm text-zinc-400 mt-1">{car.subtitle}</p>
-                    </div>
-
-                    <div className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white shrink-0 group-hover:border-[#C5A46D] group-hover:bg-[#C5A46D] group-hover:text-[#0B0B0C] transition-all">
-                      <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
-
-            {/* CTA Button - Mobile */}
-            <div className="block lg:hidden pt-4 text-center">
-              <Link
-                to="/fleet"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border border-white/20 text-white text-xs font-semibold uppercase tracking-wider hover:border-[#C5A46D] hover:text-[#C5A46D] transition-colors"
-              >
-                <span>View Vehicle Details</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        {/* Pricing & Features Section */}
-        <div className="mt-10 pt-8 border-t border-white/10">
-          <div className="text-center mb-12 md:mb-16">
-            <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#C5A46D]/10 border border-[#C5A46D]/20 text-[#C5A46D] text-xs uppercase tracking-[0.2em] font-semibold mb-6">
-              <span className="w-2 h-2 rounded-full bg-[#C5A46D]" />
-              Transparent Pricing
-            </div>
-            <h3 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal text-white tracking-tight mb-4">
-              Simple, Clear Pricing
-              <br />
-              <span className="italic text-[#C5A46D]">No Surprises</span>
-            </h3>
-            <p className="text-sm text-zinc-400 max-w-xl mx-auto">Tolls, parking and applicable fees are not included. Gratuity is optional and chosen after your trip.</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              { icon: Clock, title: 'Hourly Rate', value: '$125/hr', detail: '3-hour minimum ($375)' },
-              { icon: Briefcase, title: 'Additional Time', value: '$62.50', detail: 'Per 30-minute increment' },
-              { icon: Car, title: 'Garage Travel', value: 'Charged', detail: 'Travel to and from the garage' },
-              { icon: Sparkles, title: 'Driver Gratuity', value: 'Optional', detail: 'Post-trip, never automatic' },
-            ].map((item, index) => (
-              <div
-                key={index}
-                className="group relative bg-gradient-to-br from-[#151517] to-[#111114] border border-[#242428] rounded-xl overflow-hidden hover:border-[#C5A46D]/40 transition-all duration-500 hover:shadow-[0_10px_30px_-10px_rgba(197,164,109,0.1)] hover:-translate-y-0.5 p-6 md:p-8"
-              >
-                <div className="w-12 h-12 rounded-xl bg-[#C5A46D]/10 border border-[#C5A46D]/20 flex items-center justify-center mb-4 transition-all duration-300 group-hover:border-[#C5A46D] group-hover:bg-[#C5A46D]/20">
-                  <item.icon className="w-6 h-6 text-[#C5A46D] transition-transform duration-300 group-hover:scale-110" />
-                </div>
-                <div className="font-serif text-2xl font-bold text-[#C5A46D] mb-1">{item.value}</div>
-                <h4 className="font-medium text-white mb-1">{item.title}</h4>
-                <p className="text-sm text-zinc-400">{item.detail}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Bottom CTA */}
-        <div className="mt-10 pt-8 border-t border-white/10 text-center">
-          <h3 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal text-white mb-4 tracking-tight">
-            Ready to Reserve Your Lincoln Navigator L?
-          </h3>
-          <p className="text-lg text-zinc-400 max-w-xl mx-auto mb-8 leading-relaxed font-light">
-            Advance private reservations with transparent pricing. Serving Hershey, Harrisburg, Lancaster, Lebanon, and long-distance to PA, NY, NJ, MD & Washington D.C.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col items-start lg:items-end justify-between gap-3">
+            <p className="text-sm text-zinc-400 leading-relaxed lg:text-right max-w-md">
+              Choose between our flagship black 2025 Lincoln Navigator L or our Cadillac Escalade Stretch Limousine.
+            </p>
             <Link
-              to="/booking"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#C5A46D] hover:bg-[#D5B982] text-[#0B0B0C] font-semibold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-[0_10px_30px_-10px_rgba(197,164,109,0.35)] hover:shadow-[0_20px_40px_-15px_rgba(197,164,109,0.25)]"
+              to="/fleet"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#C5A46D] hover:text-white transition-colors"
             >
-              <span>Book My Ride</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>View fleet details</span>
+              <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
             </Link>
-            <a
-              href="tel:+19294037867"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-transparent border-2 border-white/20 hover:border-[#C5A46D] text-white font-medium text-xs sm:text-sm uppercase tracking-wider hover:border-[#C5A46D] hover:text-[#C5A46D] hover:bg-white/5 transition-all"
-            >
-              <span>Call: (929) 403-7867</span>
-            </a>
           </div>
+        </div>
+
+        {/* Side-by-Side 2-Vehicle Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {fleetVehicles.map((vehicle) => {
+            const activeMode = views[vehicle.id] || 'exterior';
+            const imgSrc = activeMode === 'cabin' ? vehicle.cabinImage : vehicle.exteriorImage;
+
+            return (
+              <article
+                key={vehicle.id}
+                className="bg-[#121215] border border-white/10 rounded-xl overflow-hidden flex flex-col"
+              >
+                {/* Vehicle Image + Minimal View Toggle */}
+                <div className="relative h-60 sm:h-68 bg-black overflow-hidden border-b border-white/10">
+                  <img
+                    src={imgSrc}
+                    alt={`${vehicle.name} ${activeMode} view`}
+                    className="w-full h-full object-cover object-center"
+                    loading="lazy"
+                  />
+                  <div className="absolute top-3 right-3 flex items-center bg-black/80 border border-white/15 rounded-md p-0.5 text-[11px]">
+                    <button
+                      type="button"
+                      onClick={() => setVehicleView(vehicle.id, 'exterior')}
+                      className={`px-2.5 py-1 rounded transition-colors ${
+                        activeMode === 'exterior'
+                          ? 'bg-[#C5A46D] text-[#0B0B0C] font-semibold'
+                          : 'text-zinc-300 hover:text-white'
+                      }`}
+                    >
+                      Exterior
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setVehicleView(vehicle.id, 'cabin')}
+                      className={`px-2.5 py-1 rounded transition-colors ${
+                        activeMode === 'cabin'
+                          ? 'bg-[#C5A46D] text-[#0B0B0C] font-semibold'
+                          : 'text-zinc-300 hover:text-white'
+                      }`}
+                    >
+                      Cabin
+                    </button>
+                  </div>
+                </div>
+
+                {/* Vehicle Copy & Specs */}
+                <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-5">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-mono tabular-nums text-[#C5A46D]">{vehicle.num}</span>
+                      <span className="text-zinc-400">{vehicle.category}</span>
+                    </div>
+                    <h3 className="font-serif text-2xl font-normal text-white leading-tight">
+                      {vehicle.name}
+                    </h3>
+                    <p className="text-xs font-medium text-[#C5A46D]">{vehicle.tagline}</p>
+                    <p className="text-sm text-zinc-400 leading-relaxed pt-1">
+                      {vehicle.description}
+                    </p>
+                  </div>
+
+                  <div className="space-y-4">
+                    {/* 3-Column Spec Hairline Strip */}
+                    <div className="grid grid-cols-3 gap-3 py-3 border-y border-white/10 text-xs tabular-nums">
+                      <div>
+                        <span className="text-zinc-500 flex items-center gap-1 mb-0.5">
+                          <Users className="w-3.5 h-3.5 text-[#C5A46D]" strokeWidth={1.6} />
+                          Passengers
+                        </span>
+                        <span className="text-white font-medium">Up to {vehicle.passengers}</span>
+                      </div>
+                      <div>
+                        <span className="text-zinc-500 flex items-center gap-1 mb-0.5">
+                          <Briefcase className="w-3.5 h-3.5 text-[#C5A46D]" strokeWidth={1.6} />
+                          Luggage
+                        </span>
+                        <span className="text-white font-medium">{vehicle.luggage}</span>
+                      </div>
+                      <div>
+                        <span className="text-zinc-500 flex items-center gap-1 mb-0.5">
+                          <Clock className="w-3.5 h-3.5 text-[#C5A46D]" strokeWidth={1.6} />
+                          Rate
+                        </span>
+                        <span className="text-white font-medium">{vehicle.rate}</span>
+                      </div>
+                    </div>
+
+                    {/* Actions */}
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <Link
+                        to={`/booking?vehicle=${encodeURIComponent(vehicle.name)}`}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#C5A46D] hover:bg-[#D5B982] text-[#0B0B0C] text-xs font-semibold uppercase tracking-[0.12em] transition-colors"
+                      >
+                        <span>Book this vehicle</span>
+                        <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+                      </Link>
+                      <Link
+                        to="/quote"
+                        className="text-xs font-medium text-zinc-300 hover:text-[#C5A46D] transition-colors"
+                      >
+                        Calculate fare
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        {/* Compact Pricing & Policy Ledger */}
+        <div className="mt-6 pt-5 border-t border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          {pricingLedger.map((item) => (
+            <div key={item.label} className="space-y-0.5">
+              <div className="text-[11px] uppercase tracking-[0.12em] text-zinc-400">
+                {item.label}
+              </div>
+              <div className="font-serif text-lg text-[#C5A46D] tabular-nums">
+                {item.value}
+              </div>
+              <div className="text-xs text-zinc-500">{item.detail}</div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
