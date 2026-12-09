@@ -31,7 +31,7 @@ Thumbs.db
 
 # Backend & Python (isolated in limo_backend repository)
 backend/
-data/
+/data/
 .venv/
 requirements.txt
 __pycache__/
