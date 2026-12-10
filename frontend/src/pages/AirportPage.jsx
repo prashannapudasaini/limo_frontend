@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Plane, MapPin, Clock, ShieldCheck, ArrowRight, HelpCircle, ChevronDown, CheckCircle2, Car, Compass, UserCheck, Smartphone } from 'lucide-react';
+import FaqSection from '../components/common/FaqSection';
 import PageHero from '../components/common/PageHero';
 import GoogleReviewsSection from '../components/home/GoogleReviewsSection';
 import ChauffeurStandardsSection from '../components/common/ChauffeurStandardsSection';
@@ -100,7 +101,6 @@ const faqs = [
 
 const AirportPage = () => {
   const [airportsList, setAirportsList] = useState(confirmedAirports);
-  const [openFaq, setOpenFaq] = useState(null);
 
   useEffect(() => {
     getAirports()
@@ -117,9 +117,7 @@ const AirportPage = () => {
       .catch(err => console.warn('Could not load dynamic airports:', err));
   }, []);
 
-  const toggleFaq = (idx) => {
-    setOpenFaq(openFaq === idx ? null : idx);
-  };
+
 
   return (
     <div className="bg-[#0B0B0C] text-white">
@@ -174,7 +172,7 @@ const AirportPage = () => {
               >
                 <div>
                   {/* Airport Card Image */}
-                  <div className="relative h-44 w-full overflow-hidden bg-black/60">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-black/60">
                     <img
                       src={airport.image}
                       alt={airport.name}
@@ -260,7 +258,7 @@ const AirportPage = () => {
                 <img
                   src="/images/custom/service-airport.webp"
                   alt="Black luxury SUV for airport transfers"
-                  className="w-full h-[360px] sm:h-[440px] object-cover object-center group-hover:scale-105 transition-transform duration-700 filter brightness-95"
+                  className="w-full aspect-[16/9] object-cover object-center group-hover:scale-105 transition-transform duration-700 filter brightness-95"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
               </div>
@@ -294,48 +292,7 @@ const AirportPage = () => {
       {/* Chauffeur Standards & Security Protocol */}
       <ChauffeurStandardsSection />
 
-      {/* 5. Frequently Asked Questions */}
-      <section className="py-10 md:py-14 bg-[#151517] border-t border-[#242428]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-14">
-            <span className="text-[11px] sm:text-xs uppercase tracking-[0.3em] font-semibold text-[#C5A46D] block mb-2">
-              HELPFUL INFORMATION
-            </span>
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal text-white tracking-tight">
-              Airport Transportation FAQ
-            </h2>
-          </div>
-
-          <div className="space-y-4">
-            {faqs.map((faq, idx) => (
-              <div
-                key={idx}
-                className="bg-[#1D1D20] border border-[#2A2A2E] rounded-2xl overflow-hidden transition-colors"
-              >
-                <button
-                  onClick={() => toggleFaq(idx)}
-                  className="w-full p-6 text-left flex items-center justify-between gap-4 focus:outline-none"
-                >
-                  <span className="font-serif text-lg font-medium text-white">
-                    {faq.q}
-                  </span>
-                  <ChevronDown
-                    className={`w-5 h-5 text-[#C5A46D] transition-transform duration-300 shrink-0 ${
-                      openFaq === idx ? 'rotate-180' : ''
-                    }`}
-                  />
-                </button>
-
-                {openFaq === idx && (
-                  <div className="px-6 pb-6 pt-1 text-xs sm:text-sm text-zinc-300 leading-relaxed border-t border-white/5">
-                    {faq.a}
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <FaqSection id="airport-faq" eyebrow="Helpful information" title="Airport transportation FAQ" faqs={faqs} />
 
       <GoogleReviewsSection />
 

@@ -1,6 +1,9 @@
 import React, { useRef } from 'react';
 import { Phone, Clock, ShieldCheck, CheckCircle2, Sparkles, ArrowDown } from 'lucide-react';
 import PageHero from '../components/common/PageHero';
+import FaqSection from '../components/common/FaqSection';
+import GoogleReviewsSection from '../components/home/GoogleReviewsSection';
+import { FAQS } from '../data/faqs';
 import InstantFareCalculator from '../components/quote/InstantFareCalculator';
 import MultiStepBookingForm from '../components/booking/MultiStepBookingForm';
 
@@ -118,6 +121,9 @@ const QuotePage = () => {
           </div>
         </div>
       </section>
+
+      <FaqSection id="quote-faq" eyebrow="Pricing questions" title="Quote & pricing FAQ" faqs={FAQS.quote} />
+      <GoogleReviewsSection />
     </div>
   );
 };

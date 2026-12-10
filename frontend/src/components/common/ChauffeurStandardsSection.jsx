@@ -3,51 +3,51 @@ import { ShieldCheck, UserCheck, Lock, Radio, Award, Sparkles } from 'lucide-rea
 
 const standards = [
   {
+    icon: UserCheck,
+    title: 'Experienced Professional Chauffeur',
+    description: 'Over 10 years of driving in New York City, including work as a TLC-licensed driver and with limousine and chauffeur companies.'
+  },
+  {
     icon: ShieldCheck,
-    title: "10-Point Criminal & Background Vetting",
-    description: "Every chauffeur undergoes annual multi-state criminal record checks, motor vehicle background verification, and random drug screening."
+    title: 'Safety Comes First',
+    description: 'Careful, defensive driving, seat belts for every passenger and a route planned before pickup. Your safety and comfort are our top priorities.'
   },
   {
     icon: Lock,
-    title: "Strict Non-Disclosure Agreements (NDA)",
-    description: "Complete executive confidentiality. All chauffeurs are bound by legally enforceable NDAs to protect your conversations, privacy, and itineraries."
-  },
-  {
-    icon: UserCheck,
-    title: "Executive Chauffeur Dress Protocol",
-    description: "Uncompromising professional presentation: bespoke dark suit, pressed white dress shirt, dark silk tie, and white-glove luggage assistance."
+    title: 'Private Rides Only',
+    description: 'Every trip is a private reservation. You never share the vehicle with strangers, and your travel details stay between you and us.'
   },
   {
     icon: Radio,
-    title: "Early Arrival & Airport Staging",
-    description: "Share your airline and flight number when you book. Your chauffeur plans to arrive early and will coordinate your pickup point with you by phone."
+    title: 'Airport Pickups Planned Ahead',
+    description: 'Share your airline and flight number when you book. Your chauffeur plans to arrive early and confirms the pickup point with you by phone.'
   },
   {
     icon: Sparkles,
-    title: "Pristine Detailing & Vehicle Sanitization",
-    description: "Every vehicle is hand-washed, detailed, and sanitized before each charter, and kept comfortable for every ride."
+    title: 'Clean, Smoke-Free Vehicle',
+    description: 'The vehicle is cleaned before every trip and is always smoke-free and vape-free, so the cabin is fresh and comfortable.'
   },
   {
     icon: Award,
-    title: "PA PUC & USDOT Compliant Passenger Carrier",
-    description: "Fully licensed, insured, and certified for executive passenger transport throughout Pennsylvania, New York, New Jersey, and Washington D.C."
+    title: 'Clear Pricing, No Surprises',
+    description: 'You see the fare before you confirm. Tolls, parking and garage travel time are listed separately, and gratuity is always your choice.'
   }
 ];
 
 const ChauffeurStandardsSection = ({ className = '' }) => {
   return (
-    <section className={`py-16 md:py-24 bg-[#0E0E11] border-y border-[#202026] text-white ${className}`}>
+    <section className={`py-8 md:py-12 bg-[#0E0E11] border-y border-[#202026] text-white ${className}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-8">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1A1A22] border border-[#C5A46D]/30 text-[#C5A46D] text-[10px] uppercase tracking-[0.25em] font-semibold mb-3">
             <Award className="w-3.5 h-3.5" />
-            <span>The Everest Standard of Discretion</span>
+            <span>The Everest Standard</span>
           </div>
           <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-white mb-4">
-            Security, Discretion & Chauffeur Protocol
+            What to Expect on Every Ride
           </h2>
           <p className="text-sm sm:text-base text-zinc-400 leading-relaxed font-normal">
-            For high-profile executives, private aviation passengers, and discerning families, trust and discretion are paramount. Here is what you can expect on every single mile.
+            Safe, reliable and professional private transportation in Central Pennsylvania and beyond. Here is what every passenger can count on.
           </p>
         </div>
 

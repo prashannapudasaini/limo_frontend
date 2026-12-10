@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import GoogleAddressAutocomplete from './GoogleAddressAutocomplete';
 import { createBooking, calculateInstantQuote } from '../../services/api';
+import { VEHICLES } from '../../data/fleet';
 
 const AIRPORTS = [
   { code: "MDT", name: "Harrisburg International Airport (MDT)" },
@@ -39,6 +40,11 @@ const HALF_HOUR_RATE = HOURLY_RATE / 2; // $62.50
 
 const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
   const [searchParams] = useSearchParams();
+  const vehicleParam = searchParams.get('vehicle');
+  const [vehicleId, setVehicleId] = useState(
+    (VEHICLES.find((v) => v.id === vehicleParam || v.name === vehicleParam) || VEHICLES[0]).id
+  );
+  const vehicle = VEHICLES.find((v) => v.id === vehicleId) || VEHICLES[0];
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [submittedBooking, setSubmittedBooking] = useState(null);
@@ -64,7 +70,7 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
     phone: '',
     customer_notes: '',
     payment_method: 'card',
-    vehicle_preference: '2025 Lincoln Navigator L (Black Luxury SUV)'
+    vehicle_preference: (VEHICLES.find((v) => v.id === vehicleParam || v.name === vehicleParam) || VEHICLES[0]).bookingValue
   });
 
   const isHourly = formData.trip_type === 'hourly';
@@ -153,8 +159,8 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
       setError('Please enter a valid email address.');
       return;
     }
-    if (formData.passengers > 6) {
-      setError('Maximum passenger capacity is 6 for the 2025 Lincoln Navigator L.');
+    if (formData.passengers > vehicle.passengers) {
+      setError(`Maximum passenger capacity is ${vehicle.passengers} for the ${vehicle.name}.`);
       return;
     }
 
@@ -271,8 +277,37 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
           Book Your Ride
         </h2>
         <p className="text-xs sm:text-sm text-zinc-500">
-          2025 Lincoln Navigator L • Up to 6 Passengers • $125/hr (3-Hour Minimum)
+          Pickup, destination, date and time. See your price before you confirm.
         </p>
+      </div>
+
+      {/* Vehicle choice */}
+      <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Choose your vehicle">
+        {VEHICLES.map((v) => {
+          const active = v.id === vehicleId;
+          return (
+            <button
+              key={v.id}
+              type="button"
+              role="radio"
+              aria-checked={active}
+              onClick={() => {
+                setVehicleId(v.id);
+                setFormData((p) => ({
+                  ...p,
+                  vehicle_preference: v.bookingValue,
+                  passengers: Math.min(p.passengers, v.passengers),
+                }));
+              }}
+              className={`text-left rounded-xl border p-3 min-h-[44px] transition-all ${
+                active ? 'border-[#C5A46D] bg-[#C5A46D]/10 ring-1 ring-[#C5A46D]' : 'border-zinc-200 bg-white hover:border-zinc-300'
+              }`}
+            >
+              <span className="block text-xs sm:text-sm font-semibold text-zinc-900 leading-tight">{v.name}</span>
+              <span className="block text-[11px] text-zinc-500 mt-0.5">Up to {v.passengers} · {v.rateLabel}</span>
+            </button>
+          );
+        })}
       </div>
 
       {/* Trip Type Tabs: One-Way | Round Trip | Hourly */}
@@ -514,7 +549,7 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
               onChange={handleChange}
               className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-white border border-zinc-200 text-xs sm:text-sm text-zinc-900 focus:outline-none focus:border-[#C5A46D] min-h-[44px]"
             >
-              {[1, 2, 3, 4, 5, 6].map((n) => (
+              {Array.from({ length: vehicle.passengers }, (_, i) => i + 1).map((n) => (
                 <option key={n} value={n}>{n} {n === 1 ? 'passenger' : 'passengers'}</option>
               ))}
             </select>
@@ -593,12 +628,19 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
             <span className="text-[11px] uppercase tracking-wider font-semibold text-[#9A7B48] block">
               Estimated Transportation Fare
             </span>
-            <span className="text-xs text-zinc-500">2025 Lincoln Navigator L</span>
+            <span className="text-xs text-zinc-500">{vehicle.name}</span>
           </div>
-          <span className="font-serif text-2xl font-bold text-zinc-900">${Number(estTotal).toFixed(2)}</span>
+          <span className="font-serif text-2xl font-bold text-zinc-900">
+            {!vehicle.instantPrice ? 'Custom quote' : Number(estTotal) > 0 ? `$${Number(estTotal).toFixed(2)}` : <span className="text-sm font-sans font-medium text-zinc-500">Enter your trip</span>}
+          </span>
         </div>
+        {!vehicle.instantPrice && (
+          <p className="text-xs text-zinc-600 leading-relaxed">
+            Stretch limousine trips are priced per event. Send your request and we will confirm your all-inclusive price before you pay anything.
+          </p>
+        )}
 
-        <div className="space-y-1 text-xs text-zinc-600">
+        <div className={`space-y-1 text-xs text-zinc-600 ${vehicle.instantPrice ? '' : 'hidden'}`}>
           {isHourly ? (
             <>
               <div className="flex justify-between">
@@ -622,7 +664,7 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
           )}
           <div className="flex justify-between">
             <span>Garage Travel Time:</span>
-            <span>Admin-entered per route</span>
+            <span>Added for your pickup location</span>
           </div>
           <div className="flex justify-between">
             <span>Tolls &amp; Parking:</span>

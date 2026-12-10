@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { MapPin, ArrowRight, Plane, Route, Phone } from 'lucide-react';
 import PageHero from '../components/common/PageHero';
 import GoogleReviewsSection from '../components/home/GoogleReviewsSection';
+import FaqSection from '../components/common/FaqSection';
+import { FAQS } from '../data/faqs';
 import { AREA_GROUPS } from '../data/serviceAreas';
 
 const pricingPoints = [
@@ -158,6 +160,7 @@ const ServiceAreasPage = () => (
       </div>
     </section>
 
+    <FaqSection id="areas-faq" eyebrow="Service area questions" title="Service areas FAQ" faqs={FAQS.serviceAreas} />
     <GoogleReviewsSection />
   </div>
 );

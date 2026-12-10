@@ -7,6 +7,8 @@ import {
 import PageHero from '../components/common/PageHero';
 import NavigatorRateSheet from '../components/common/NavigatorRateSheet';
 import GoogleReviewsSection from '../components/home/GoogleReviewsSection';
+import FaqSection from '../components/common/FaqSection';
+import { FAQS } from '../data/faqs';
 import { getServices } from '../services/api';
 
 const services = [
@@ -77,7 +79,7 @@ const services = [
     title: "Weddings",
     icon: Heart,
     image: "/images/custom/service-events.webp",
-    description: "Refined black-and-gold presentation for weddings, bridal parties, and VIP family transportation in our immaculate 2025 Lincoln Navigator L.",
+    description: "Elegant wedding transportation for the couple, bridal party and family. Choose our black 2025 Lincoln Navigator L for up to six guests, or our Cadillac Escalade stretch limousine for up to eight.",
     benefits: [
       "Spacious black 2025 Lincoln Navigator L seating up to 6 guests",
       "Professional chauffeur in formal executive attire",
@@ -207,7 +209,7 @@ const ServicesPage = () => {
               <div className="bg-[#151517] border border-[#242428] rounded-3xl overflow-hidden shadow-2xl hover:border-[#C5A46D]/40 transition-colors">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 items-stretch">
                   {/* Service Photography */}
-                  <div className={`lg:col-span-6 relative min-h-[360px] sm:min-h-[460px] ${isEven ? 'order-1' : 'order-1 lg:order-2'}`}>
+                  <div className={`lg:col-span-6 relative aspect-[16/9] lg:aspect-auto lg:min-h-[420px] ${isEven ? 'order-1' : 'order-1 lg:order-2'}`}>
                     <img
                       src={service.image}
                       alt={service.title}
@@ -281,6 +283,7 @@ const ServicesPage = () => {
 
       <NavigatorRateSheet />
 
+      <FaqSection id="services-faq" eyebrow="Service questions" title="Services FAQ" faqs={FAQS.services} />
       <GoogleReviewsSection />
 
       {/* 4. Bottom Global CTA */}

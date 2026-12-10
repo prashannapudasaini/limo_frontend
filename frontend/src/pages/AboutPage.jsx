@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { ShieldCheck, Clock, Armchair, HeartHandshake, ArrowRight, CheckCircle2 } from 'lucide-react';
 import PageHero from '../components/common/PageHero';
 import GoogleReviewsSection from '../components/home/GoogleReviewsSection';
+import FaqSection from '../components/common/FaqSection';
+import { FAQS } from '../data/faqs';
 
 const values = [
   {
@@ -49,7 +51,7 @@ const AboutPage = () => {
                 <img
                   src="/images/custom/service-corporate.webp"
                   alt="Black luxury full-size SUV used by Everest Executive Limo LLC"
-                  className="w-full h-[480px] sm:h-[560px] object-cover object-center group-hover:scale-105 transition-transform duration-700 filter brightness-95"
+                  className="w-full aspect-[16/9] object-cover object-center group-hover:scale-105 transition-transform duration-700 filter brightness-95"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
                 
@@ -58,7 +60,7 @@ const AboutPage = () => {
                     PRIVATE & PROFESSIONAL
                   </span>
                   <p className="text-xs text-zinc-300 leading-relaxed font-normal">
-                    One professional chauffeur, one black luxury SUV, and your trip kept private.
+                    A professional chauffeur, a clean luxury vehicle, and your trip kept private.
                   </p>
                 </div>
               </div>
@@ -210,15 +212,15 @@ const AboutPage = () => {
               </div>
 
               <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-white leading-[1.15]">
-                Luxury SUV Transportation.
+                Luxury SUV & Limousine Service.
               </h2>
 
               <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-normal">
-                We offer luxury SUV transportation featuring vehicle models from 2025 through 2027, including our black 2025 Lincoln Navigator L with comfortable seating for up to six passengers.
+                We offer luxury SUV transportation featuring vehicle models from 2025 through 2027, including our black 2025 Lincoln Navigator L with comfortable seating for up to six passengers. For weddings and celebrations, we also offer a Cadillac Escalade stretch limousine for up to eight guests.
               </p>
 
               <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-normal">
-                One vehicle means one standard: every reservation is planned in advance, every ride is private, and your pricing is clear before you confirm.
+                Every reservation is planned in advance, every ride is private, and your pricing is clear before you confirm.
               </p>
 
               <Link to="/fleet" className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-luxury-gold hover:text-luxury-goldHover">
@@ -232,7 +234,7 @@ const AboutPage = () => {
                 <img
                   src="/images/custom/fleet-escalade-front.webp"
                   alt="Black full-size luxury SUV front view"
-                  className="w-full h-[400px] sm:h-[480px] object-cover object-center group-hover:scale-105 transition-transform duration-700 filter brightness-95"
+                  className="w-full aspect-[16/9] object-cover object-center group-hover:scale-105 transition-transform duration-700 filter brightness-95"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
               </div>
@@ -241,6 +243,7 @@ const AboutPage = () => {
         </div>
       </section>
 
+      <FaqSection id="about-faq" eyebrow="About us" title="Questions about Everest Executive Limo" faqs={FAQS.about} />
       <GoogleReviewsSection />
 
       {/* Section 6: CTA */}

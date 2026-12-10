@@ -1,413 +1,147 @@
-import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { Users, Briefcase, Check, ArrowRight, ShieldCheck, Search, Filter, Sparkles, Car, Phone, Star, CheckCircle2, Scale } from 'lucide-react';
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { Users, Briefcase, Check, ArrowRight, Clock } from 'lucide-react';
 import PageHero from '../components/common/PageHero';
 import ChauffeurStandardsSection from '../components/common/ChauffeurStandardsSection';
-import VehicleComparisonDrawer from '../components/vehicles/VehicleComparisonDrawer';
+import NavigatorRateSheet from '../components/common/NavigatorRateSheet';
+import FaqSection from '../components/common/FaqSection';
+import GoogleReviewsSection from '../components/home/GoogleReviewsSection';
+import { VEHICLES } from '../data/fleet';
+import { FAQS } from '../data/faqs';
 
-const VEHICLES_DATABASE = [
-  {
-    id: 'lincoln-navigator-l',
-    name: '2025 Lincoln Navigator L',
-    category: 'Luxury SUV',
-    tagline: 'Spacious. Stylish. Versatile.',
-    passengers: 6,
-    baggage: 6,
-    priceFlat: 250,
-    priceHourly: 125,
-    priceDisplay: '$125/hr • 3-hour minimum',
-    image: '/images/custom/fleet-suv.webp',
-    legroom: 'Full-size luxury SUV cabin',
-    noiseLevel: 'Quiet, comfortable ride',
-    amenities: ['Up to 6 Passengers', 'Spacious Luggage Space', 'Climate-Controlled Cabin', 'Leather Seating'],
-    seoKeywords: '2025 Lincoln Navigator L, black luxury SUV Hershey Harrisburg Lancaster Lebanon MDT PHL JFK',
-    description: 'Our black 2025 Lincoln Navigator L offers spacious comfort for groups of up to six passengers. Whether you’re traveling for business, heading to the airport, or attending a special occasion, enjoy luxury transportation without compromise.'
-  }
-];
+const VehiclesPage = () => (
+  <div className="bg-[#0B0B0C] text-white min-h-screen">
+    <PageHero
+      eyebrow="Our Fleet · Luxury SUV & Stretch Limousine"
+      title="Luxury Vehicles for Every Trip"
+      subtitle="Ride in a black 2025 Lincoln Navigator L for airport transfers, business travel and long-distance trips, or book our Cadillac Escalade stretch limousine for weddings and special events in Hershey, Harrisburg, Lancaster and Lebanon."
+      breadcrumb={[{ name: 'Fleet' }]}
+      backgroundImage="/images/custom/fleet-suv.webp"
+    />
 
-const CATEGORIES = [
-  'All Vehicles',
-  'Luxury SUV'
-];
-
-const VehiclesPage = () => {
-  const navigate = useNavigate();
-  const [selectedCategory, setSelectedCategory] = useState('All Vehicles');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [paxFilter, setPaxFilter] = useState('any'); // 'any', '3', '6', '10+'
-  const [selectedForComparison, setSelectedForComparison] = useState([]);
-  const [isCompareDrawerOpen, setIsCompareDrawerOpen] = useState(false);
-
-  // Page title, description, canonical and structured data are handled by <Seo /> and index.html.
-
-  // Filter vehicles
-  const filteredVehicles = VEHICLES_DATABASE.filter((veh) => {
-    const matchesCategory =
-      selectedCategory === 'All Vehicles' ||
-      veh.category.toLowerCase().includes(selectedCategory.toLowerCase());
-
-    const matchesSearch =
-      veh.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      veh.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      veh.seoKeywords.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      veh.description.toLowerCase().includes(searchQuery.toLowerCase());
-
-    let matchesPax = true;
-    if (paxFilter === '3') matchesPax = veh.passengers <= 3;
-    else if (paxFilter === '6') matchesPax = veh.passengers >= 4 && veh.passengers <= 7;
-    else if (paxFilter === '10+') matchesPax = veh.passengers >= 8;
-
-    return matchesCategory && matchesSearch && matchesPax;
-  });
-
-  const handleSelectVehicle = (vehicle) => {
-    navigate(`/booking?vehicle=${encodeURIComponent(vehicle.name)}&service=Executive%20Transportation`);
-  };
-
-  const toggleComparison = (vehicle, e) => {
-    e.stopPropagation();
-    setSelectedForComparison((prev) => {
-      const exists = prev.find((v) => v.id === vehicle.id);
-      if (exists) {
-        return prev.filter((v) => v.id !== vehicle.id);
-      }
-      if (prev.length >= 3) {
-        alert("You can compare up to 3 executive vehicles at a time.");
-        return prev;
-      }
-      return [...prev, vehicle];
-    });
-  };
-
-  return (
-    <div className="bg-[#0B0B0C] bg-aurora-glow text-white min-h-screen relative">
-      {/* 1. On-Page SEO Hero */}
-      <PageHero
-        eyebrow="2025 LINCOLN NAVIGATOR L • BLACK LUXURY SUV"
-        title="Spacious. Stylish. Versatile."
-        subtitle="Our black 2025 Lincoln Navigator L offers spacious comfort for groups of up to six passengers. Whether you’re traveling for business, heading to the airport, or attending a special occasion, enjoy luxury transportation without compromise."
-        breadcrumb={[{ name: "Fleet" }]}
-        backgroundImage="/images/custom/fleet-suv.webp"
-      />
-
-      {/* 2. Search, Filter & Live Counter Strip */}
-      <section className="py-8 sm:py-6 bg-[#121215]/95 border-b border-[#24242C] sticky top-16 z-30 backdrop-blur-xl">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            
-            {/* Category Tabs */}
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-2 lg:pb-0 no-scrollbar">
-              {CATEGORIES.map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold tracking-wider uppercase transition-all ${
-                    selectedCategory === cat
-                      ? 'bg-[#C5A46D] text-[#0B0B0C] shadow-luxury-gold font-bold'
-                      : 'bg-[#18181E] text-zinc-400 hover:text-white border border-[#272732]'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-
-            {/* Search & Capacity Filter Controls */}
-            <div className="flex items-center gap-2">
-              <div className="relative flex-1 sm:w-64">
-                <Search className="w-3.5 h-3.5 text-[#C5A46D] absolute left-3 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search model or keyword..."
-                  className="w-full bg-[#18181E] border border-[#272732] rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#C5A46D]"
-                />
-              </div>
-
-              <select
-                value={paxFilter}
-                onChange={(e) => setPaxFilter(e.target.value)}
-                className="bg-[#18181E] border border-[#272732] rounded-xl px-2.5 py-2 text-xs text-zinc-300 focus:outline-none focus:border-[#C5A46D]"
-              >
-                <option value="any">All Capacities</option>
-                <option value="3">1–3 Passengers</option>
-                <option value="6">4–7 Passengers</option>
-                <option value="10+">8+ Passengers</option>
-              </select>
-            </div>
-          </div>
-
-          {/* Active Results Summary & Comparison Prompt */}
-          <div className="flex items-center justify-between text-[11px] text-zinc-400 pt-3 border-t border-[#202028] mt-3">
-            <span>
-              Showing <strong className="text-white">{filteredVehicles.length}</strong> available executive vehicles
-            </span>
-            <div className="flex items-center gap-4">
-              {selectedForComparison.length > 0 && (
-                <button
-                  type="button"
-                  onClick={() => setIsCompareDrawerOpen(true)}
-                  className="text-xs font-bold text-[#C5A46D] hover:underline flex items-center gap-1 cursor-pointer"
-                >
-                  <Scale className="w-3.5 h-3.5" />
-                  <span>Compare ({selectedForComparison.length}) Vehicles Side-by-Side &rarr;</span>
-                </button>
-              )}
-              <span className="text-[#C5A46D] font-medium hidden sm:inline">
-                ✓ Clear Pricing • No Surge • Tolls, Parking & Fees Billed Separately
+    {/* Vehicles */}
+    <section className="py-8 md:py-12" aria-label="Our vehicles">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {VEHICLES.map((v) => (
+          <article key={v.id} className="bg-[#141418] border border-[#26262E] rounded-2xl overflow-hidden flex flex-col">
+            <div className="relative aspect-[16/9] bg-black">
+              <img src={v.image} alt={v.imageAlt} className="w-full h-full object-cover object-center" loading="lazy" />
+              <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/75 border border-[#C5A46D]/40 text-[10px] uppercase tracking-[0.18em] text-[#C5A46D]">
+                {v.category}
               </span>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. The 12-Vehicle Grid: 4 per row on Desktop, 3 per row on Mobile (GPU Accelerated) */}
-      <section className="py-10 sm:py-8 bg-[#0B0B0C] relative z-10 content-visibility-auto">
-        <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
-          
-          {/* Exact Required Grid: grid-cols-3 on mobile, lg:grid-cols-4 on desktop */}
-          <div className="grid grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-4 lg:gap-6">
-            {filteredVehicles.map((vehicle) => {
-              const isCompared = selectedForComparison.some((v) => v.id === vehicle.id);
-
-              return (
-                <article
-                  key={vehicle.id}
-                  className="bg-[#141418] border border-[#24242C] rounded-xl sm:rounded-2xl lg:rounded-3xl overflow-hidden flex flex-col justify-between hover:border-[#C5A46D]/60 hover-luxury-glow transition-all duration-300 shadow-xl group hover:shadow-[0_12px_30px_rgba(197,164,109,0.15)] gpu-accelerate"
-                >
-                  <div>
-                    {/* Vehicle Image Container */}
-                    <div className="relative aspect-[16/11] w-full overflow-hidden bg-black/60">
-                      <img
-                        src={vehicle.image}
-                        alt={`${vehicle.name} executive chauffeur vehicle - Everest Executive Limo LLC`}
-                        className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 filter brightness-95"
-                        loading="lazy"
-                        decoding="async"
-                        width="360"
-                        height="248"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#141418] via-transparent to-transparent opacity-85" />
-                      
-                      {/* Category Pill Tag */}
-                      <div className="absolute top-2 left-2 sm:top-3 sm:left-3">
-                        <span className="px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded-md sm:rounded-full bg-black/80 backdrop-blur-md border border-[#C5A46D]/40 text-[8px] sm:text-[10px] uppercase tracking-wider font-semibold text-[#C5A46D] block">
-                          {vehicle.category}
-                        </span>
-                      </div>
-
-                      {/* Price Pill Tag */}
-                      <div className="absolute bottom-2 right-2 sm:bottom-3 sm:right-3">
-                        <span className="px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-md sm:rounded-lg bg-black/90 backdrop-blur-md border border-[#C5A46D]/30 font-mono text-[9px] sm:text-xs font-bold text-white shadow-sm">
-                          ${vehicle.priceHourly}/hr
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Body Content */}
-                    <div className="p-2 sm:p-4 lg:p-5 space-y-1.5 sm:space-y-3">
-                      {/* Title & Tagline */}
-                      <div>
-                        <h3 className="font-serif text-[11px] sm:text-sm lg:text-base font-semibold text-white group-hover:text-[#C5A46D] transition-colors leading-tight line-clamp-1">
-                          {vehicle.name}
-                        </h3>
-                        <p className="text-[9px] sm:text-[11px] text-zinc-400 line-clamp-1 mt-0.5">
-                          {vehicle.tagline}
-                        </p>
-                      </div>
-
-                      {/* Passenger & Baggage Specs */}
-                      <div className="flex items-center justify-between py-1.5 sm:py-2.5 border-y border-[#26262F] text-[9px] sm:text-xs text-zinc-300">
-                        <div className="flex items-center gap-1 sm:gap-1.5">
-                          <Users className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#C5A46D] shrink-0" />
-                          <span><strong className="text-white">{vehicle.passengers}</strong> <span className="hidden sm:inline">Pax</span></span>
-                        </div>
-                        <div className="flex items-center gap-1 sm:gap-1.5">
-                          <Briefcase className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#C5A46D] shrink-0" />
-                          <span><strong className="text-white">{vehicle.baggage}</strong> <span className="hidden sm:inline">Bags</span></span>
-                        </div>
-                      </div>
-
-                      {/* Pricing Detail */}
-                      <div className="hidden sm:block">
-                        <div className="text-[11px] font-semibold text-[#C5A46D]">
-                          {vehicle.priceDisplay}
-                        </div>
-                        <p className="text-[10px] text-zinc-500 mt-0.5 line-clamp-1">
-                          Tolls & Parking Additional
-                        </p>
-                      </div>
-
-                      {/* Amenities (Desktop only to prevent mobile clutter) */}
-                      <div className="hidden lg:flex flex-wrap gap-1 pt-1">
-                        {vehicle.amenities.slice(0, 2).map((item, idx) => (
-                          <span key={idx} className="text-[9px] px-1.5 py-0.5 rounded bg-[#1C1C24] text-zinc-400 border border-[#2B2B36]">
-                            {item}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Dual Action: Choose Vehicle + Side-by-Side Compare */}
-                  <div className="p-2 sm:p-4 lg:p-5 pt-0 space-y-1.5">
-                    <button
-                      type="button"
-                      onClick={() => handleSelectVehicle(vehicle)}
-                      className="w-full relative overflow-hidden py-1.5 sm:py-2.5 rounded-lg sm:rounded-xl bg-[#C5A46D] hover:bg-[#D5B982] text-[#0B0B0C] font-bold text-[9px] sm:text-xs uppercase tracking-wider transition-all duration-200 shadow-luxury-gold hover:shadow-luxury-glow flex items-center justify-center gap-1 active:scale-95 cursor-pointer"
-                    >
-                      <span className="absolute inset-0 w-1/3 h-full bg-gradient-to-r from-transparent via-white/30 to-transparent -skew-x-12 animate-shimmer pointer-events-none" />
-                      <span className="relative z-10">Choose</span>
-                      <ArrowRight className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 hidden sm:inline relative z-10" />
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={(e) => toggleComparison(vehicle, e)}
-                      className={`w-full py-1 sm:py-1.5 rounded-md sm:rounded-lg text-[8px] sm:text-[11px] font-semibold border transition-all ${
-                        isCompared
-                          ? 'bg-[#C5A46D]/20 border-[#C5A46D] text-[#C5A46D]'
-                          : 'bg-[#18181E] border-[#2A2A36] text-zinc-400 hover:text-white hover:border-zinc-500'
-                      }`}
-                    >
-                      {isCompared ? '✓ Added' : '+ Compare'}
-                    </button>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-
-          {/* Empty Search Fallback */}
-          {filteredVehicles.length === 0 && (
-            <div className="text-center py-16 bg-[#141418] border border-[#26262F] rounded-3xl max-w-xl mx-auto p-8">
-              <Car className="w-10 h-10 text-[#C5A46D] mx-auto mb-3 opacity-60" />
-              <h3 className="font-serif text-xl text-white mb-2">No Matching Vehicles Found</h3>
-              <p className="text-xs text-zinc-400 mb-6">
-                Try clearing your search query or adjusting your passenger filters.
-              </p>
-              <button
-                onClick={() => { setSelectedCategory('All Vehicles'); setSearchQuery(''); setPaxFilter('any'); }}
-                className="px-6 py-2.5 rounded-xl bg-[#C5A46D] text-[#0B0B0C] font-semibold text-xs uppercase"
-              >
-                Reset All Filters
-              </button>
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* 4. Side-by-Side Vehicle Comparison Drawer Component */}
-      <VehicleComparisonDrawer
-        selectedVehicles={selectedForComparison}
-        onRemoveVehicle={(id) => setSelectedForComparison(prev => prev.filter(v => v.id !== id))}
-        onClearAll={() => setSelectedForComparison([])}
-        isOpen={isCompareDrawerOpen}
-        onClose={() => setIsCompareDrawerOpen(!isCompareDrawerOpen)}
-      />
-
-      {/* 5. Chauffeur Standards & Discretion Protocol Section */}
-      <ChauffeurStandardsSection />
-
-      {/* 6. 2025 Lincoln Navigator L Rate & Executive Standards */}
-      <section className="py-8 md:py-12 bg-[#0E0E12] border-t border-[#202026] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Rate & Policy Card */}
-            <div className="lg:col-span-5 bg-[#141418] border border-[#C5A46D]/50 rounded-3xl p-8 space-y-5 shadow-2xl">
+            <div className="p-5 sm:p-6 flex-1 flex flex-col gap-4">
               <div>
-                <span className="text-[11px] uppercase tracking-[0.25em] font-semibold text-[#C5A46D] block mb-1">
-                  2025 LINCOLN NAVIGATOR L
-                </span>
-                <h2 className="font-serif text-3xl text-white">
-                  Rate: $125 per hour
-                </h2>
-                <p className="text-xs text-zinc-400 mt-1">
-                  Up to 6 passengers &bull; Advance private reservations
-                </p>
+                <h2 className="font-serif text-2xl sm:text-3xl text-white leading-tight">{v.name}</h2>
+                <p className="text-sm text-[#C5A46D] mt-1">{v.tagline}</p>
               </div>
-              <ul className="space-y-3 text-xs sm:text-sm text-zinc-300 border-t border-[#24242C] pt-4">
-                <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#C5A46D] shrink-0 mt-0.5" />
-                  <span>A 3-hour minimum reservation applies.</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#C5A46D] shrink-0 mt-0.5" />
-                  <span>Additional hours are billed in 30-minute increments.</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#C5A46D] shrink-0 mt-0.5" />
-                  <span>Travel time to and from the garage is charged.</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#C5A46D] shrink-0 mt-0.5" />
-                  <span>Driver gratuity is always optional and collected separately after your trip.</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#C5A46D] shrink-0 mt-0.5" />
-                  <span>Tolls, parking, and applicable fees are not included.</span>
-                </li>
-              </ul>
-              <Link
-                to="/booking"
-                className="inline-flex items-center justify-center gap-2 w-full py-3.5 rounded-xl bg-[#C5A46D] hover:bg-[#D5B982] text-[#0B0B0C] font-bold text-xs uppercase tracking-wider transition-all"
-              >
-                <span>Book My Ride</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
+              <p className="text-sm text-zinc-300 leading-relaxed">{v.description}</p>
 
-            {/* Executive Messaging */}
-            <div className="lg:col-span-7 bg-[#141418] border border-[#26262E] rounded-3xl p-8 sm:p-10 space-y-5">
-              <span className="text-[11px] sm:text-xs uppercase tracking-[0.3em] font-semibold text-[#C5A46D] block">
-                LUXURY GROUND TRANSPORTATION FOR PROFESSIONALS
-              </span>
-              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-white leading-tight">
-                Executive transportation designed for efficiency, privacy, and professionalism.
-              </h2>
-              <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-                Your business schedule demands more than just a ride — it requires dependable, discreet, and detail-oriented service. Everest Executive Limo LLC provides refined transportation for corporate meetings, conferences, business travel, and airport transfers.
-              </p>
-              <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-                Whether you’re welcoming a business client, traveling to an important meeting, or preparing for a high-stakes presentation, our professional chauffeur service and luxury 2025 Lincoln Navigator L help you arrive comfortably and on time.
-              </p>
-              <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-                With personalized service, attention to detail, and a commitment to punctuality, Everest Executive Limo LLC delivers a seamless, professional travel experience across Hershey, Harrisburg, Lancaster, Lebanon, and airports MDT, PHL, JFK, LGA, EWR, BWI, and DCA.
-              </p>
+              <div className="grid grid-cols-3 gap-3 py-3 border-y border-white/10 text-xs">
+                <div>
+                  <span className="flex items-center gap-1 text-zinc-500 mb-0.5"><Users className="w-3.5 h-3.5 text-[#C5A46D]" />Passengers</span>
+                  <span className="text-white font-medium">Up to {v.passengers}</span>
+                </div>
+                <div>
+                  <span className="flex items-center gap-1 text-zinc-500 mb-0.5"><Briefcase className="w-3.5 h-3.5 text-[#C5A46D]" />Luggage</span>
+                  <span className="text-white font-medium">{v.luggage} bags</span>
+                </div>
+                <div>
+                  <span className="flex items-center gap-1 text-zinc-500 mb-0.5"><Clock className="w-3.5 h-3.5 text-[#C5A46D]" />Rate</span>
+                  <span className="text-white font-medium">{v.rateLabel}</span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                <div>
+                  <h3 className="text-[11px] uppercase tracking-[0.18em] text-zinc-500 mb-2">Best for</h3>
+                  <ul className="space-y-1.5">
+                    {v.bestFor.map((b) => (
+                      <li key={b} className="flex items-start gap-2 text-zinc-300"><Check className="w-4 h-4 text-[#C5A46D] shrink-0 mt-0.5" />{b}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <h3 className="text-[11px] uppercase tracking-[0.18em] text-zinc-500 mb-2">Features</h3>
+                  <ul className="space-y-1.5">
+                    {v.features.map((f) => (
+                      <li key={f} className="flex items-start gap-2 text-zinc-300"><Check className="w-4 h-4 text-[#C5A46D] shrink-0 mt-0.5" />{f}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <div className="mt-auto flex flex-wrap gap-3 pt-2">
+                <Link
+                  to={`/booking?vehicle=${v.id}`}
+                  className="inline-flex items-center justify-center gap-2 flex-1 sm:flex-none whitespace-nowrap px-6 py-3 rounded-xl bg-[#C5A46D] hover:bg-[#D5B982] text-[#0B0B0C] font-bold text-xs uppercase tracking-wider transition-colors"
+                >
+                  Book My Ride <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  to={v.instantPrice ? '/quote' : '/contact'}
+                  className="inline-flex items-center justify-center flex-1 sm:flex-none whitespace-nowrap px-6 py-3 rounded-xl border border-white/15 text-white text-xs uppercase tracking-wider hover:border-[#C5A46D] transition-colors"
+                >
+                  {v.instantPrice ? 'See my price' : 'Request a quote'}
+                </Link>
+              </div>
             </div>
-          </div>
-        </div>
-      </section>
-      {/* 7. Bottom Reservation Banner */}
-      <section className="py-8 md:py-10 bg-[#151518] border-t border-[#24242C] text-center">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal text-white mb-3">
-            Ready to Experience First-Class Chauffeur Service?
-          </h2>
-          <p className="text-xs sm:text-sm text-zinc-400 max-w-lg mx-auto mb-6">
-            Reserve our black 2025 Lincoln Navigator L online in minutes with transparent pricing.
+          </article>
+        ))}
+      </div>
+    </section>
+
+    {/* Choosing a vehicle: plain-language guidance */}
+    <section className="py-8 md:py-12 border-t border-[#202026] bg-[#0E0E12]">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-10">
+        <div>
+          <span className="text-[11px] uppercase tracking-[0.3em] font-semibold text-[#C5A46D]">Which vehicle should I book?</span>
+          <h2 className="font-serif text-2xl sm:text-3xl text-white mt-2 mb-3">Pick the right ride for your trip</h2>
+          <p className="text-sm text-zinc-300 leading-relaxed">
+            For airport rides, business meetings, hotel transfers and trips to New York, New Jersey, Maryland or Washington, D.C., the
+            Lincoln Navigator L is the best choice. It is quiet, roomy and fits up to six people with their luggage.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <Link
-              to="/booking"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#C5A46D] text-[#0B0B0C] font-semibold text-xs uppercase tracking-wider hover:bg-[#D5B982] transition-all shadow-luxury-gold"
-            >
-              <span>Book My Ride</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-            <a
-              href="tel:+19294037867"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white/5 border border-white/20 text-white font-medium text-xs tracking-wider hover:bg-white/10 transition-all"
-            >
-              <Phone className="w-3.5 h-3.5 text-[#C5A46D]" />
-              <span>Call Now: (929) 403-7867</span>
-            </a>
-          </div>
         </div>
-      </section>
-    </div>
-  );
-};
+        <div className="md:pt-8">
+          <p className="text-sm text-zinc-300 leading-relaxed">
+            For weddings, proms, anniversaries, galas and group nights out, choose the Cadillac Escalade stretch limousine. It seats up
+            to eight guests and makes a memorable arrival. Not sure? Call or WhatsApp us at{' '}
+            <a href="tel:+19294037867" className="text-[#C5A46D] hover:underline">(929) 403-7867</a> and we will help you choose.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <NavigatorRateSheet className="border-t border-[#202026]" />
+
+    {/* Client copy: Luxury ground transportation for professionals */}
+    <section className="py-8 md:py-12 bg-[#0E0E12] border-t border-[#202026]">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+        <span className="text-[11px] sm:text-xs uppercase tracking-[0.3em] font-semibold text-[#C5A46D] block">
+          Luxury ground transportation for professionals
+        </span>
+        <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl text-white leading-tight">
+          Executive transportation designed for efficiency, privacy, and professionalism.
+        </h2>
+        <p className="text-sm text-zinc-300 leading-relaxed">
+          Your business schedule demands more than just a ride — it requires dependable, discreet, and detail-oriented service. Everest
+          Executive Limo LLC provides refined transportation for corporate meetings, conferences, business travel, and airport transfers.
+        </p>
+        <p className="text-sm text-zinc-300 leading-relaxed">
+          Whether you’re welcoming a business client, traveling to an important meeting, or preparing for a high-stakes presentation, our
+          professional chauffeur service and luxury 2025 Lincoln Navigator L help you arrive comfortably and on time.
+        </p>
+        <p className="text-sm text-zinc-300 leading-relaxed">
+          With personalized service, attention to detail, and a commitment to punctuality, Everest Executive Limo LLC delivers a seamless,
+          professional travel experience.
+        </p>
+      </div>
+    </section>
+
+    <ChauffeurStandardsSection />
+    <FaqSection id="fleet-faq" eyebrow="Vehicle questions" title="Fleet FAQ" faqs={FAQS.fleet} />
+    <GoogleReviewsSection />
+  </div>
+);
 
 export default VehiclesPage;

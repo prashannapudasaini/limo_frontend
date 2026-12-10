@@ -71,7 +71,7 @@ const WhyChooseUs = () => {
               <img
                 src="/images/custom/why-passenger.webp"
                 alt="Passenger relaxing inside black luxury SUV rear leather cabin"
-                className="w-full h-60 sm:h-72 object-cover object-center"
+                className="w-full aspect-[16/9] object-cover object-center"
                 loading="lazy"
               />
             </div>

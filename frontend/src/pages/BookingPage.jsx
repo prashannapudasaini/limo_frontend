@@ -3,6 +3,15 @@ import { useSearchParams } from 'react-router-dom';
 import PageHero from '../components/common/PageHero';
 import MultiStepBookingForm from '../components/booking/MultiStepBookingForm';
 import { Phone, MapPin, CheckCircle2 } from 'lucide-react';
+import FaqSection from '../components/common/FaqSection';
+import { FAQS } from '../data/faqs';
+
+const STEPS = [
+  ['Enter your trip', 'Pickup address or airport, destination, date, time and number of passengers.'],
+  ['Review your price', 'See your fare before you confirm. Tolls, parking and garage travel time are listed separately.'],
+  ['Tap Book My Ride', 'Add your name, phone and email. You get a booking reference right away.'],
+  ['We confirm your ride', 'Our team confirms your reservation and pickup details by phone or email before the trip.'],
+];
 
 const BookingPage = () => {
   const [searchParams] = useSearchParams();
@@ -12,15 +21,15 @@ const BookingPage = () => {
     <div className="bg-luxury-bg text-white">
       <PageHero
         eyebrow="RESERVATION & BOOKING"
-        title="Book Your Ride."
-        subtitle="Simple booking, transparent pricing, and private 2025 Lincoln Navigator L transportation for up to 6 passengers."
+        title="Book Your Luxury Ride Online."
+        subtitle="Book a private black 2025 Lincoln Navigator L or our Cadillac Escalade stretch limousine in minutes. Airport transfers, hourly chauffeur service and long-distance trips from Hershey, Harrisburg, Lancaster and Lebanon, PA."
         breadcrumb={[{ name: "Booking" }]}
         backgroundImage="/images/custom/fleet-suv.webp"
       />
 
       <section className="py-8 md:py-12 bg-[#0B0B0C]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
             {/* Multi-Step Booking Form */}
             <div className="lg:col-span-8">
               <MultiStepBookingForm preselectedService={preselectedService} />
@@ -59,7 +68,7 @@ const BookingPage = () => {
                   <div className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-luxury-gold shrink-0 mt-0.5" />
                     <p className="text-zinc-400 leading-normal">
-                      <strong className="text-white">Professional Chauffeurs:</strong> Experienced, discreet drivers in formal executive attire.
+                      <strong className="text-white">Professional Chauffeurs:</strong> Over 10 years of professional driving experience, courteous and discreet.
                     </p>
                   </div>
 
@@ -100,6 +109,25 @@ const BookingPage = () => {
           </div>
         </div>
       </section>
+
+      {/* How booking works */}
+      <section className="py-8 md:py-12 bg-[#0E0E12] border-t border-[#202026]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span className="text-[11px] uppercase tracking-[0.3em] font-semibold text-[#C5A46D] block mb-2">How it works</span>
+          <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl text-white mb-6">Book your private car service in four simple steps</h2>
+          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {STEPS.map(([title, text], i) => (
+              <li key={title} className="bg-[#141418] border border-[#26262E] rounded-2xl p-5">
+                <span className="font-mono text-sm text-[#C5A46D]">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="font-serif text-lg text-white mt-1 mb-1.5">{title}</h3>
+                <p className="text-sm text-zinc-400 leading-relaxed">{text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <FaqSection id="booking-faq" eyebrow="Booking questions" title="Booking & payment FAQ" faqs={FAQS.booking} />
     </div>
   );
 };

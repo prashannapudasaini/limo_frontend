@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, Clock, Send, CheckCircle2, AlertCircle, ArrowRight } from 'lucide-react';
 import PageHero from '../components/common/PageHero';
 import GoogleReviewsSection from '../components/home/GoogleReviewsSection';
+import FaqSection from '../components/common/FaqSection';
+import { FAQS } from '../data/faqs';
 import { submitContact } from '../services/api';
 
 const ContactPage = () => {
@@ -215,7 +217,7 @@ const ContactPage = () => {
                 <img
                   src="/images/custom/fleet-escalade-front.webp"
                   alt="Everest Executive Limo LLC Black Luxury SUV"
-                  className="w-full h-52 object-cover object-center filter brightness-90"
+                  className="w-full aspect-[16/9] object-cover object-center filter brightness-90"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4">
                   <p className="text-xs text-zinc-300 font-serif italic">
@@ -380,6 +382,7 @@ const ContactPage = () => {
         </div>
       </section>
 
+      <FaqSection id="contact-faq" eyebrow="Contact" title="Contact FAQ" faqs={FAQS.contact} />
       <GoogleReviewsSection />
     </div>
   );

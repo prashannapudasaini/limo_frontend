@@ -40,7 +40,7 @@ const MobileVipDock = () => {
           }`}
         >
           <Calendar className="w-3.5 h-3.5" />
-          <span>Book Ride</span>
+          <span>Book My Ride</span>
         </Link>
 
         {/* 4. Call */}
@@ -50,7 +50,6 @@ const MobileVipDock = () => {
         >
           <div className="relative">
             <Phone className="w-4 h-4 mb-1" />
-            <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
           </div>
           <span className="text-[10px] tracking-wider uppercase font-medium">Call</span>
         </a>

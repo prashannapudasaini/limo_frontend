@@ -12,7 +12,7 @@ const rows = [
 ];
 
 const NavigatorRateSheet = ({ className = '' }) => (
-  <section className={`py-12 md:py-16 bg-[#0B0B0C] ${className}`} aria-label="2025 Lincoln Navigator L rates">
+  <section className={`py-8 md:py-12 bg-[#0B0B0C] ${className}`} aria-label="2025 Lincoln Navigator L rates">
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="bg-[#151517] border border-[#C5A46D]/30 rounded-3xl overflow-hidden grid grid-cols-1 md:grid-cols-2">
         <div className="p-8 md:p-10 border-b md:border-b-0 md:border-r border-white/10">

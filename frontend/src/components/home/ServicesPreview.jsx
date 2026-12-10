@@ -199,7 +199,7 @@ const ServicesPreview = () => {
 
           {/* Right: Crisp White Detail Panel */}
           <div className="lg:col-span-7 bg-white border border-[#E5DFD3] rounded-xl overflow-hidden flex flex-col">
-            <div className="relative h-52 sm:h-60 bg-[#141416] overflow-hidden">
+            <div className="relative aspect-[16/9] bg-[#141416] overflow-hidden">
               <img
                 src={activeService.image}
                 alt={activeService.alt}

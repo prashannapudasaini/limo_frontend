@@ -8,15 +8,15 @@ export const ROUTES = {
   '/': {
     title: 'Limousine Service in Hershey & Harrisburg, PA | Everest Executive Limo',
     description:
-      'Private black luxury SUV limousine service in Hershey, Harrisburg, Lancaster & Lebanon, PA. Airport transfers to MDT, PHL, JFK, LGA, EWR, BWI & DCA. Book in advance.',
+      'Limo and private car service in Hershey, Harrisburg, Lancaster & Lebanon, PA. Luxury SUV and stretch limousine, airport transfers to MDT, PHL, JFK, LGA, EWR, BWI & DCA.',
     h1: 'Private Luxury SUV Limousine Service in Central Pennsylvania',
     body:
-      'Everest Executive Limo LLC provides private black luxury SUV transportation with a professional chauffeur. Airport transfers to MDT, PHL, JFK, LGA, EWR, BWI and DCA, corporate travel, weddings, events and long-distance trips between Pennsylvania, New York, New Jersey, Maryland and Washington DC. Advance booking and clear pricing.',
+      'Everest Executive Limo LLC provides private black luxury SUV and stretch limousine transportation with a professional chauffeur. Airport transfers to MDT, PHL, JFK, LGA, EWR, BWI and DCA, corporate travel, weddings, events and long-distance trips between Pennsylvania, New York, New Jersey, Maryland and Washington DC. Advance booking and clear pricing.',
   },
   '/services': {
     title: 'Chauffeur & Limo Services in PA | Airport, Corporate, Weddings',
     description:
-      'Airport transfers, corporate transportation, private chauffeur, hotel transfers, weddings, galas and long-distance travel in a black 2025 Lincoln Navigator L.',
+      'Airport transfers, corporate car service, private chauffeur, hotel transfers, wedding limo, galas and long-distance travel in Hershey, Harrisburg, Lancaster & Lebanon, PA.',
     h1: 'Private Luxury SUV Transportation Services',
     body:
       'Airport transfers, corporate transportation, private chauffeur service, hotel transfers, weddings, special events and galas, and long-distance travel. $125 per hour with a 3-hour minimum. Serving Hershey, Harrisburg, Lancaster and Lebanon, Pennsylvania.',
@@ -38,18 +38,18 @@ export const ROUTES = {
       'Primary service areas include Hershey, Harrisburg, Lancaster, Lebanon, Palmyra, Hummelstown, Annville, Elizabethtown, Lititz and Ephrata, with long-distance transportation to New York, New Jersey, Maryland and Washington DC.',
   },
   '/fleet': {
-    title: '2025 Lincoln Navigator L Black Luxury SUV | Everest Executive Limo',
+    title: 'Our Fleet: Lincoln Navigator L & Escalade Stretch Limo | Everest',
     description:
-      'Our black 2025 Lincoln Navigator L seats up to six passengers. $125 per hour, 3-hour minimum. Private luxury SUV transportation in Pennsylvania.',
-    h1: '2025 Lincoln Navigator L: Spacious. Stylish. Versatile.',
+      'Black 2025 Lincoln Navigator L for up to 6 passengers ($125/hr, 3-hour minimum) and a Cadillac Escalade stretch limousine for weddings and events in Pennsylvania.',
+    h1: 'Luxury Vehicles for Every Trip',
     body:
-      'A black full-size luxury SUV with comfortable seating for up to six passengers, driven by a professional chauffeur.',
+      'A black 2025 Lincoln Navigator L for up to six passengers and a Cadillac Escalade stretch limousine for up to eight, driven by a professional chauffeur.',
   },
   '/booking': {
     title: 'Book a Luxury SUV Ride in Pennsylvania | Everest Executive Limo',
     description:
-      'Reserve a private black luxury SUV in minutes. Enter pickup, destination, date and time, review your price, then tap Book My Ride.',
-    h1: 'Book Your Ride',
+      'Book a private luxury SUV or stretch limo online in minutes. Enter pickup, destination, date and time, review your price, then tap Book My Ride.',
+    h1: 'Book Your Luxury Ride Online',
     body: 'Simple booking with clear pricing for airport, corporate, event and long-distance trips.',
   },
   '/quote': {

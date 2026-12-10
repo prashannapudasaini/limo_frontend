@@ -96,32 +96,22 @@ const LuxuryConciergeChat = () => {
   };
 
   return (
-    <div className="fixed bottom-16 lg:bottom-5 right-4 sm:right-5 z-40 print:hidden">
+    <div className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] lg:bottom-5 right-4 sm:right-5 z-40 print:hidden">
       {/* Floating Launcher Button */}
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="group flex items-center gap-2.5 px-4 py-3 rounded-full bg-gradient-to-r from-luxury-surface via-luxury-card to-luxury-surface border border-luxury-gold/50 text-luxury-gold shadow-luxury hover:border-luxury-gold hover:shadow-luxury-glow transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-luxury-gold/50 active:scale-95"
-          aria-label="Open AI Chatbot"
+          className="flex items-center justify-center w-12 h-12 rounded-full bg-luxury-surface border border-luxury-gold/60 text-luxury-gold shadow-lg shadow-black/40 hover:border-luxury-gold transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-luxury-gold/50 active:scale-95"
+          aria-label="Open AI chat assistant"
+          title="Ask a question"
         >
-          <div className="w-8 h-8 rounded-full bg-luxury-gold/15 flex items-center justify-center text-luxury-gold relative">
-            <Sparkles className="w-4 h-4 animate-pulse" />
-            <span className="absolute top-0 right-0 w-2 h-2 rounded-full bg-luxury-gold ring-2 ring-luxury-bg"></span>
-          </div>
-          <div className="flex flex-col text-left">
-            <span className="text-xs font-semibold tracking-wider text-luxury-textPrimary group-hover:text-luxury-gold transition-colors">
-              AI Chatbot
-            </span>
-            <span className="text-[10px] text-luxury-textSecondary uppercase tracking-wider">
-              Ask a Question
-            </span>
-          </div>
+          <Sparkles className="w-5 h-5" />
         </button>
       )}
 
       {/* Chat Window */}
       {isOpen && (
-        <div className="w-[92vw] sm:w-[380px] h-[520px] max-h-[85vh] bg-luxury-surface border border-luxury-border rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-fade-in backdrop-blur-xl">
+        <div className="w-[calc(100vw-2rem)] sm:w-[380px] h-[520px] max-h-[calc(100dvh-8rem)] lg:max-h-[85vh] bg-luxury-surface border border-luxury-border rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-fade-in backdrop-blur-xl">
           {/* Header */}
           <div className="bg-luxury-bg px-4 py-3.5 border-b border-luxury-border flex items-center justify-between">
             <div className="flex items-center gap-2.5">
