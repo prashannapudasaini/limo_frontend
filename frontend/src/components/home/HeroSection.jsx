@@ -63,7 +63,7 @@ const HeroSection = () => {
   return (
     <section 
       className="relative min-h-screen flex flex-col justify-between pt-32 pb-6 overflow-hidden bg-[#0B0B0C] text-white"
-      aria-label="Everest Executive Limousine - Premier Airport & Corporate Chauffeur Transportation"
+      aria-label="Everest Executive Limo LLC - Premier Airport & Corporate Chauffeur Transportation"
     >
       {/* Background Photography: Black Luxury SUV */}
       <div className="absolute inset-0 z-0 overflow-hidden">

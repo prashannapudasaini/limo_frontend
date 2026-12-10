@@ -45,7 +45,7 @@ const RouteMapPreview = ({
         </div>
 
         <div className="flex items-center gap-3 text-[10px] text-zinc-400">
-          <span className="text-emerald-400 font-medium">● FlightAware® & GPS Synced</span>
+          <span className="text-emerald-400 font-medium">● Route preview</span>
           <span className="hidden sm:inline text-zinc-600">•</span>
           <span className="hidden sm:inline">Real-Time Traffic Routing</span>
         </div>

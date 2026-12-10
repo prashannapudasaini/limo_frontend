@@ -4,28 +4,28 @@ import ServicesPreview from '../components/home/ServicesPreview';
 import FleetShowcase from '../components/home/FleetShowcase';
 import WhyChooseUs from '../components/home/WhyChooseUs';
 import AirportCoverage from '../components/home/AirportCoverage';
-import TestimonialsSection from '../components/home/TestimonialsSection';
+import GoogleReviewsSection from '../components/home/GoogleReviewsSection';
 
 const HomePage = () => {
   return (
     <div className="relative overflow-x-hidden bg-[#0B0B0C] text-white">
-      {/* 1. Hero with Jet, Chauffeur, Mercedes S-Class, Trust Bar & Scroll Indicator */}
+      {/* 1. Hero (Black #0B0B0C) */}
       <HeroSection />
 
-      {/* 2. Our Services (Light Background #F7F5F0, 2-column header, 4 luxury service cards) */}
+      {/* 2. Our Services (Creamy White #F7F4EE) */}
       <ServicesPreview />
 
-      {/* 3. Our Fleet (Dark #0B0B0C, Cadillac Escalade front, Executive Sedan & Luxury SUV cards) */}
+      {/* 3. Our Fleet (Black #0B0B0C — 2025 Lincoln Navigator L & Escalade Stretch) */}
       <FleetShowcase />
 
-      {/* 4. Why Choose Everest (Light #F7F5F0, 4 circular features, rear leather cabin passenger) */}
+      {/* 4. Why Choose Everest Executive (Creamy White #F7F4EE) */}
       <WhyChooseUs />
 
-      {/* 5. Airport Transportation (Dark #0B0B0C, Runway backdrop, 5 airport glass cards: MDT, PHL, JFK, LGA, EWR) */}
+      {/* 5. Airport Transportation (Black #0B0B0C — 7 Northeast Airports & Corridors) */}
       <AirportCoverage />
 
-      {/* 6. Verified Executive Client Reviews & Testimonials Social Proof */}
-      <TestimonialsSection />
+      {/* 6. Google Reviews (Creamy White #F7F4EE, above Black Footer CTA) */}
+      <GoogleReviewsSection />
     </div>
   );
 };

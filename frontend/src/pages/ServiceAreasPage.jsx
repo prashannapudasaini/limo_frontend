@@ -1,235 +1,165 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Navigation, CheckCircle2, ArrowRight, ShieldCheck, Plane } from 'lucide-react';
+import { MapPin, ArrowRight, Plane, Route, Phone } from 'lucide-react';
 import PageHero from '../components/common/PageHero';
-import { getServiceAreas } from '../services/api';
+import GoogleReviewsSection from '../components/home/GoogleReviewsSection';
+import { AREA_GROUPS } from '../data/serviceAreas';
 
-const regions = [
-  {
-    id: "pa",
-    state: "Pennsylvania",
-    status: "Primary Operations Base",
-    cities: [
-      "Harrisburg (State Capitol & Central PA Operations)",
-      "Hershey (The Hotel Hershey & Medical Center)",
-      "Lancaster (Historic Downtown & Commercial Corridors)",
-      "York (Industrial & Executive Centers)",
-      "Center City Philadelphia & Main Line (Wayne, Radnor, Villanova)",
-      "Mechanicsburg, Camp Hill & Cumberland Valley"
-    ],
-    airports: ["MDT (Harrisburg)", "PHL (Philadelphia)"],
-    description: "Our core operational territory and fleet staging headquarters. Serving corporate executives, government officials, healthcare leadership, and private travelers 24 hours a day, 7 days a week."
-  },
-  {
-    id: "ny",
-    state: "New York",
-    status: "Confirmed Tri-State Region",
-    cities: [
-      "Manhattan (Midtown, Financial District, Hudson Yards)",
-      "Brooklyn (DUMBO, Brooklyn Heights)",
-      "Queens & Long Island Regional Access",
-      "White Plains & Westchester Executive Parks"
-    ],
-    airports: ["JFK (John F. Kennedy)", "LGA (LaGuardia)"],
-    description: "Scheduled point-to-point executive charters between Pennsylvania and New York City. Avoid crowded Amtrak cars or flight delays with private, quiet cabin transit."
-  },
-  {
-    id: "nj",
-    state: "New Jersey",
-    status: "Confirmed Transit Corridor",
-    cities: [
-      "Princeton (University & Pharmaceutical Research Campuses)",
-      "Newark & Jersey City Financial Waterfront",
-      "Morristown, Summit & Somerset Corporate Corridors",
-      "Cherry Hill & Mount Laurel Corporate Centers"
-    ],
-    airports: ["EWR (Newark Liberty)"],
-    description: "Dedicated chauffeured transportation along the I-95 and New Jersey Turnpike corridors, connecting major life sciences campuses, financial offices, and Newark Airport."
-  },
-  {
-    id: "dc",
-    state: "Washington D.C.",
-    status: "Confirmed Capital Region",
-    cities: [
-      "Downtown Washington D.C. (K Street, Penn Quarter)",
-      "Capitol Hill & Federal Agency Headquarters",
-      "Georgetown & Embassy Row",
-      "Arlington & Alexandria, VA (Crystal City, Pentagon City)"
-    ],
-    airports: ["Direct Regional Connection to PA Hubs"],
-    description: "Executive ground transit for trade delegations, corporate leadership, and state officials traveling between Central Pennsylvania and the nation's capital."
-  }
+const pricingPoints = [
+  ['Hourly chauffeur rate', 'Charges apply to the applicable driving and service hours, including the time required to travel from our Pennsylvania operating area to your pickup location.'],
+  ['Pickup and drop-off travel', 'Travel time from our operating area to your pickup location and the journey to your final destination are included in your customized quote.'],
+  ['Fuel charges', 'Applicable fuel expenses are included in the quoted transportation price.'],
+  ['Tolls and E-ZPass', 'Applicable highway tolls and E-ZPass charges are included.'],
+  ['Additional travel expenses', 'Any other necessary transportation expenses are disclosed in advance.'],
 ];
 
-const ServiceAreasPage = () => {
-  const [regionsList, setRegionsList] = useState(regions);
-  const [selectedRegion, setSelectedRegion] = useState("pa");
+const airports = ['MDT', 'PHL', 'JFK', 'LGA', 'EWR', 'BWI', 'DCA'];
+const paAreas = ['Hershey', 'Harrisburg', 'Lancaster', 'Lebanon', 'Palmyra', 'Hummelstown', 'Annville', 'Elizabethtown', 'Lititz', 'Ephrata'];
+const corridors = ['Pennsylvania', 'New York', 'New Jersey', 'Maryland', 'Washington, D.C.'];
 
-  useEffect(() => {
-    getServiceAreas()
-      .then(data => {
-        if (Array.isArray(data) && data.length > 0) {
-          const activeOnly = data.filter(r => r.is_active !== false);
-          if (activeOnly.length > 0) {
-            setRegionsList(activeOnly.map(r => ({
-              id: r.key || String(r.id),
-              state: r.state,
-              status: r.status,
-              cities: Array.isArray(r.cities) ? r.cities : [],
-              airports: Array.isArray(r.airports) ? r.airports : [],
-              description: r.description
-            })));
-          }
-        }
-      })
-      .catch(err => console.warn('Could not load dynamic service areas:', err));
-  }, []);
+const ServiceAreasPage = () => (
+  <div className="bg-luxury-bg text-white">
+    <PageHero
+      eyebrow="SERVICE AREAS"
+      title="Pennsylvania Roots. Long-Distance Reach."
+      subtitle="Private luxury SUV transportation from Hershey, Harrisburg, Lancaster, Lebanon and surrounding Pennsylvania communities, with extended pickup service across the Mid-Atlantic and Northeast."
+      breadcrumb={[{ name: 'Service Areas' }]}
+      backgroundImage="/images/custom/service-chauffeur.webp"
+    />
 
-  const activeRegion = regionsList.find((r) => r.id === selectedRegion) || regionsList[0];
-
-  return (
-    <div className="bg-luxury-bg text-white">
-      {/* Hero */}
-      <PageHero
-        eyebrow="SERVICE COVERAGE"
-        title="Wherever Your Journey Takes You."
-        subtitle="Explore the locations and destinations served by Everest Executive Limousine."
-        breadcrumb={[{ name: "Service Areas" }]}
-        backgroundImage="/images/custom/service-chauffeur.webp"
-      />
-
-      {/* 1. Introduction */}
-      <section className="py-20 md:py-24 bg-[#0B0B0C]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto text-center space-y-4">
-            <span className="text-[11px] sm:text-xs uppercase tracking-[0.3em] font-semibold text-luxury-gold">
-              REGIONAL EXCELLENCE
-            </span>
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal text-white tracking-tight">
-              Focused Ground Coverage Across the Mid-Atlantic
-            </h2>
-            <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-normal">
-              We do not claim vague nationwide coverage. We concentrate our fleet, chauffeurs, and dispatch intelligence strictly across four confirmed, high-demand regional territories: Pennsylvania, New York, New Jersey, and Washington D.C.
-            </p>
+    {/* Primary PA focus */}
+    <section className="py-10 md:py-14 bg-[#0B0B0C]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="bg-[#151517] border border-[#C5A46D]/30 rounded-2xl p-6">
+          <div className="flex items-center gap-2 text-[#C5A46D] text-xs uppercase tracking-[0.2em] font-semibold mb-3">
+            <MapPin className="w-4 h-4" /> Primary PA Service Areas
           </div>
-        </div>
-      </section>
-
-      {/* 2. Interactive Regional Explorer */}
-      <section className="py-20 md:py-28 bg-[#151517] border-y border-luxury-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Region Selector Tabs */}
-          <div className="flex flex-wrap items-center justify-center gap-3 mb-12 sm:mb-16">
-            {regionsList.map((region) => (
-              <button
-                key={region.id}
-                onClick={() => setSelectedRegion(region.id)}
-                className={`px-6 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all duration-200 focus:outline-none ${selectedRegion === region.id
-                    ? 'bg-luxury-gold text-luxury-bg shadow-luxury-gold'
-                    : 'bg-luxury-card text-zinc-400 hover:text-white border border-luxury-border'
-                  }`}
-              >
-                {region.state}
-              </button>
+          <p className="text-sm text-zinc-300 leading-relaxed mb-4">
+            Our home base is Palmyra, PA. We serve Hershey, Harrisburg, Lancaster, Lebanon and the surrounding communities.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {paAreas.map((a) => (
+              <span key={a} className="px-3 py-1 rounded-lg bg-black/50 border border-white/10 text-xs text-zinc-200">{a}</span>
             ))}
           </div>
+        </div>
 
-          {/* Active Region Detailed Layout */}
-          <div className="bg-luxury-card border border-luxury-border rounded-3xl p-8 sm:p-12 shadow-2xl">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-              {/* Left Column: Region Details */}
-              <div className="lg:col-span-6 space-y-6">
-                <div>
-                  <span className="px-3.5 py-1 rounded-full bg-luxury-gold/15 border border-luxury-gold/30 text-[10px] uppercase tracking-wider text-luxury-gold font-semibold inline-block mb-3">
-                    {activeRegion.status}
-                  </span>
-                  <h3 className="font-serif text-3xl sm:text-4xl font-normal text-white">
-                    {activeRegion.state}
-                  </h3>
-                </div>
-
-                <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-normal">
-                  {activeRegion.description}
-                </p>
-
-                {/* Airport Hub Connections */}
-                <div className="p-4 rounded-xl bg-luxury-surface border border-luxury-border">
-                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-luxury-gold mb-2">
-                    <Plane className="w-4 h-4" />
-                    <span>Connected Airport Gateways:</span>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {activeRegion.airports.map((ap, apIdx) => (
-                      <span
-                        key={apIdx}
-                        className="px-3 py-1 rounded-lg bg-black/50 border border-white/10 text-xs text-zinc-200"
-                      >
-                        {ap}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="pt-2">
-                  <Link
-                    to="/booking"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-luxury-gold text-luxury-bg font-semibold text-xs uppercase tracking-wider hover:bg-luxury-goldHover transition-all shadow-luxury-gold"
-                  >
-                    <span>Request Travel in {activeRegion.state}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </div>
-
-              {/* Right Column: Confirmed Cities & Corridors */}
-              <div className="lg:col-span-6 bg-luxury-surface border border-luxury-border rounded-2xl p-6 sm:p-8 space-y-4">
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-white">
-                  <MapPin className="w-4 h-4 text-luxury-gold" />
-                  <span>Key Cities & Commercial Corridors</span>
-                </div>
-
-                <ul className="divide-y divide-white/5 space-y-3 pt-2">
-                  {activeRegion.cities.map((city, cIdx) => (
-                    <li key={cIdx} className="pt-3 flex items-start gap-3 text-xs sm:text-sm text-zinc-300">
-                      <CheckCircle2 className="w-4 h-4 text-luxury-gold shrink-0 mt-0.5" />
-                      <span>{city}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+        <div className="bg-[#151517] border border-[#242428] rounded-2xl p-6">
+          <div className="flex items-center gap-2 text-[#C5A46D] text-xs uppercase tracking-[0.2em] font-semibold mb-3">
+            <Plane className="w-4 h-4" /> Airport Transportation
+          </div>
+          <p className="text-sm text-zinc-300 leading-relaxed mb-4">
+            Private transfers to the major airports serving our region and beyond. Fares are shown before you book.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {airports.map((a) => (
+              <Link key={a} to={`/quote?airport=${a}`} className="px-3 py-1 rounded-lg bg-[#C5A46D]/10 border border-[#C5A46D]/30 text-xs font-mono font-bold text-[#C5A46D] hover:bg-[#C5A46D] hover:text-[#0B0B0C] transition-colors">{a}</Link>
+            ))}
           </div>
         </div>
-      </section>
 
-      {/* 3. Location-Based Enquiry CTA */}
-      <section className="py-20 md:py-28 bg-[#0B0B0C] text-center border-t border-luxury-border">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal text-white mb-4 tracking-tight">
-            Planning a Route Beyond Our Core Corridors?
-          </h2>
-          <p className="text-sm sm:text-base text-zinc-400 max-w-xl mx-auto mb-8 font-normal">
-            For specialized long-distance charters, multi-day roadshows, or interstate itineraries originating in our coverage zones, our executive dispatch desk will craft a customized itinerary.
+        <div className="bg-[#151517] border border-[#242428] rounded-2xl p-6">
+          <div className="flex items-center gap-2 text-[#C5A46D] text-xs uppercase tracking-[0.2em] font-semibold mb-3">
+            <Route className="w-4 h-4" /> Long-Distance Travel
+          </div>
+          <p className="text-sm text-zinc-300 leading-relaxed mb-4">
+            Comfortable private travel between Pennsylvania and our neighboring regions.
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link
-              to="/booking"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-luxury-gold text-luxury-bg font-semibold text-xs sm:text-sm uppercase tracking-wider hover:bg-luxury-goldHover transition-all shadow-luxury-gold hover:shadow-luxury-glow w-full sm:w-auto"
-            >
-              <span>Request a Quote</span>
+          <div className="flex flex-wrap gap-2">
+            {corridors.map((a) => (
+              <span key={a} className="px-3 py-1 rounded-lg bg-black/50 border border-white/10 text-xs text-zinc-200">{a}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* Extended pickup service */}
+    <section className="py-10 md:py-14 bg-[#151517] border-y border-luxury-border">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-3xl mx-auto mb-8">
+          <span className="text-[11px] uppercase tracking-[0.3em] font-semibold text-luxury-gold">EXTENDED PICKUP SERVICE</span>
+          <h2 className="font-serif text-3xl sm:text-4xl font-normal text-white mt-2 mb-3">We Come to You, Up to About 3 Hours Away</h2>
+          <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
+            We can travel approximately 3 hours from our Pennsylvania service area to pick up passengers at their requested location, subject to availability and advance reservations.
+          </p>
+        </div>
+
+        <div className="bg-[#121216] border border-[#242428] rounded-2xl p-6 sm:p-8">
+          <h3 className="font-serif text-xl text-white mb-4">How Our Long-Distance Pricing Works</h3>
+          <p className="text-sm text-zinc-400 mb-4">Long-distance transportation is priced based on the total trip requirements, including:</p>
+          <dl className="divide-y divide-white/10">
+            {pricingPoints.map(([k, v]) => (
+              <div key={k} className="py-3 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-6">
+                <dt className="text-sm font-semibold text-[#C5A46D]">{k}</dt>
+                <dd className="sm:col-span-2 text-sm text-zinc-300 leading-relaxed">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div className="mt-6 bg-[#121216] border border-[#C5A46D]/30 rounded-2xl p-6 sm:p-8 text-center">
+          <h3 className="font-serif text-xl sm:text-2xl text-white mb-2">Your Price, Explained Upfront</h3>
+          <p className="text-sm text-zinc-300 leading-relaxed max-w-2xl mx-auto">
+            We believe in honest, transparent pricing. Before confirming your reservation, we provide a clear, all-inclusive price covering the agreed transportation service and applicable travel expenses. No unexpected charges or surprise fees.
+          </p>
+          <p className="text-sm text-zinc-400 leading-relaxed max-w-2xl mx-auto mt-3">
+            Whether you need transportation between Pennsylvania, New York, New Jersey, Maryland, Delaware, Washington, D.C., Virginia or other destinations, our professional chauffeur service is ready to help.
+          </p>
+          <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <Link to="/booking" className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-luxury-gold text-luxury-bg font-bold text-xs uppercase tracking-wider hover:bg-luxury-goldHover transition-colors">
+              <span>Request a Long-Distance Quote</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
-            <Link
-              to="/contact"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white font-medium text-xs sm:text-sm tracking-wider transition-all w-full sm:w-auto"
-            >
-              <span>Contact Dispatch</span>
-            </Link>
+            <a href="tel:+19294037867" className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full border border-white/20 hover:border-luxury-gold text-white hover:text-luxury-gold font-bold text-xs uppercase tracking-wider transition-colors">
+              <Phone className="w-4 h-4" />
+              <span>(929) 403-7867</span>
+            </a>
           </div>
         </div>
-      </section>
-    </div>
-  );
-};
+      </div>
+    </section>
+
+    {/* Area tables */}
+    <section className="py-10 md:py-14 bg-[#0B0B0C]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-8">
+          <span className="text-[11px] uppercase tracking-[0.3em] font-semibold text-luxury-gold">WHERE WE TRAVEL</span>
+          <h2 className="font-serif text-3xl sm:text-4xl font-normal text-white mt-2">Service Areas &amp; Airports by State</h2>
+        </div>
+
+        <div className="space-y-8">
+          {AREA_GROUPS.map((g) => (
+            <div key={g.state}>
+              <h3 className="font-serif text-xl sm:text-2xl text-[#C5A46D] mb-3">{g.state}</h3>
+              <div className="overflow-x-auto rounded-2xl border border-[#242428]">
+                <table className="w-full min-w-[560px] table-fixed text-left text-sm">
+                  <thead className="bg-[#1A1A1E] text-[11px] uppercase tracking-wider text-zinc-400">
+                    <tr>
+                      {g.headers.map((h) => (
+                        <th key={h} className="w-1/3 px-4 py-3 font-semibold">{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-white/5 bg-[#121216]">
+                    {g.rows.map((r) => (
+                      <tr key={r[0]}>
+                        <td className="px-4 py-3 font-medium text-white">{r[0]}</td>
+                        <td className="px-4 py-3 text-zinc-300">{r[1]}</td>
+                        <td className="px-4 py-3 text-zinc-300">{r[2]}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <GoogleReviewsSection />
+  </div>
+);
 
 export default ServiceAreasPage;

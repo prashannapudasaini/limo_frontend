@@ -10,13 +10,13 @@ const PrivacyPolicyPage = () => {
       <PageHero
         eyebrow="LEGAL & TRANSPARENCY"
         title="Privacy Policy"
-        subtitle="How Everest Executive Limousine collects, protects, and handles your personal and itinerary information."
+        subtitle="How Everest Executive Limo LLC collects, protects, and handles your personal and itinerary information."
         breadcrumb={[{ name: "Privacy Policy" }]}
         backgroundImage="/images/custom/service-corporate.webp"
       />
 
       {/* Main Document Section */}
-      <section className="py-20 md:py-28 bg-[#0B0B0C]">
+      <section className="py-10 md:py-14 bg-[#0B0B0C]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header Card */}
           <div className="bg-[#151517] border border-[#242428] rounded-2xl p-6 sm:p-8 mb-12 shadow-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -25,7 +25,7 @@ const PrivacyPolicyPage = () => {
                 Official Company Policy
               </span>
               <h2 className="font-serif text-2xl font-normal text-white">
-                Everest Executive Limousine
+                Everest Executive Limo LLC
               </h2>
               <p className="text-xs text-zinc-400 mt-1">
                 Effective Date: January 1, 2026 &bull; Last Updated: November 2026
@@ -51,7 +51,7 @@ const PrivacyPolicyPage = () => {
                 </h3>
               </div>
               <p>
-                Everest Executive Limousine ("we," "our," or "the Company") collects information directly provided by clients and prospective passengers when requesting quotations, coordinating itineraries, or contacting our dispatch operations.
+                Everest Executive Limo LLC ("we," "our," or "the Company") collects information directly provided by clients and prospective passengers when requesting quotations, coordinating itineraries, or contacting our dispatch operations.
               </p>
               <p>
                 The personal data collected may include:
@@ -138,7 +138,6 @@ const PrivacyPolicyPage = () => {
               </p>
               <ul className="list-disc pl-6 space-y-2 text-zinc-300 text-xs sm:text-sm">
                 <li><strong className="text-white">Google Maps Places API:</strong> Powers real-time address validation and destination autocomplete suggestions. Subject to Google's Privacy Policy.</li>
-                <li><strong className="text-white">Aviation Tracking Gateways:</strong> Provides real-time flight status monitoring (FlightAware radar feeds) for commercial airport arrivals.</li>
                 <li><strong className="text-white">Secure SMTP Email Relays:</strong> Dispatches immediate confirmation emails and booking reference receipts.</li>
               </ul>
             </div>
@@ -157,7 +156,7 @@ const PrivacyPolicyPage = () => {
                 We implement comprehensive administrative, technical, and physical safeguards designed to secure personal data from unauthorized access, accidental destruction, alteration, or disclosure. All web communications utilize TLS/SSL encryption.
               </p>
               <p>
-                Furthermore, all Everest Executive Limousine chauffeurs and dispatch personnel are bound by strict non-disclosure obligations, ensuring high-profile and executive travelers enjoy total itinerary privacy.
+                Furthermore, all Everest Executive Limo LLC chauffeurs and dispatch personnel are bound by strict non-disclosure obligations, ensuring high-profile and executive travelers enjoy total itinerary privacy.
               </p>
             </div>
 
@@ -183,10 +182,10 @@ const PrivacyPolicyPage = () => {
                   Privacy Inquiries & Compliance Desk:
                 </div>
                 <div className="text-xs text-zinc-300 space-y-1">
-                  <div><strong>Company:</strong> Everest Executive Limousine</div>
-                  <div><strong>Email:</strong> <a href="mailto:privacy@everestlimo.com" className="text-[#C5A46D] hover:underline">privacy@everestlimo.com</a></div>
+                  <div><strong>Company:</strong> Everest Executive Limo LLC</div>
+                  <div><strong>Contact:</strong> <a href="/contact" className="text-[#C5A46D] hover:underline">Send us a message</a></div>
                   <div><strong>Telephone:</strong> <a href="tel:+19294037867" className="text-white hover:underline">+1 (929) 403-7867</a></div>
-                  <div><strong>Location:</strong> Harrisburg, Pennsylvania, United States</div>
+                  <div><strong>Location:</strong> Palmyra, Pennsylvania, United States</div>
                 </div>
               </div>
             </div>

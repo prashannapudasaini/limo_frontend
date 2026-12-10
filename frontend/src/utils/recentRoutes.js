@@ -1,5 +1,5 @@
 /**
- * Everest Executive Limousine - Executive Route Memory Utility
+ * Everest Executive Limo LLC - Executive Route Memory Utility
  * Saves and restores frequent executive transfer itineraries for rapid 1-tap re-booking.
  * Ideal for frequent flyers, executive corporate travelers, and corporate executive assistants.
  */
@@ -11,7 +11,7 @@ export const saveRecentRoute = ({
   dropoff = '',
   service_type = 'Airport Transportation',
   airport_code = 'MDT',
-  vehicle_preference = 'Executive Luxury Sedan',
+  vehicle_preference = '2025 Lincoln Navigator L',
   passengers = 1,
   luggage = 1
 }) => {

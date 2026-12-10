@@ -1,5 +1,5 @@
 /**
- * Everest Executive Limousine - Executive Calendar Integration Utility
+ * Everest Executive Limo LLC - Executive Calendar Integration Utility
  * Generates seamless 1-click Google Calendar URLs and downloadable Apple / Outlook (.ics) files.
  * Optimizes travel management for Executive Assistants, VIP Corporate Travelers, and Flight Crews.
  */
@@ -39,7 +39,7 @@ export const calculateEndDateTime = (dateStr, timeStr, durationHours = 2) => {
  * Generate 1-Click Direct Google Calendar Sync URL
  */
 export const generateGoogleCalendarUrl = ({
-  title = "Everest Executive Limousine Chauffeur Service",
+  title = "Everest Executive Limo LLC Chauffeur Service",
   description = "",
   location = "",
   startDate = "",
@@ -51,12 +51,12 @@ export const generateGoogleCalendarUrl = ({
   const dtEnd = calculateEndDateTime(startDate, startTime, durationHours);
 
   const fullDescription = [
-    `EVEREST EXECUTIVE LIMOUSINE - VIP DISPATCH CONFIRMATION`,
+    `EVEREST EXECUTIVE LIMO LLC - RESERVATION CONFIRMATION`,
     referenceCode ? `Booking Reference: ${referenceCode}` : '',
     description,
-    `24/7 Priority Chauffeur Dispatch: +1 (929) 403-7867`,
-    `Website: https://everestexecutivelimo.com`,
-    `Service: FlightAware tracked luxury airport transfer & corporate black car transportation.`
+    `Reservations: +1 (929) 403-7867`,
+    `Website: https://rideeverest.com`,
+    `Service: Private luxury SUV transportation.`
   ].filter(Boolean).join('\n\n');
 
   const params = new URLSearchParams({
@@ -65,7 +65,7 @@ export const generateGoogleCalendarUrl = ({
     dates: `${dtStart}/${dtEnd}`,
     details: fullDescription,
     location: location || 'Harrisburg / PA Regional Airport Transfer',
-    sprop: 'website:everestexecutivelimo.com'
+    sprop: 'website:rideeverest.com'
   });
 
   return `https://calendar.google.com/calendar/render?${params.toString()}`;
@@ -75,7 +75,7 @@ export const generateGoogleCalendarUrl = ({
  * Generate RFC 5545 iCalendar (.ics) content for Apple Calendar, Outlook, and mobile devices
  */
 export const generateIcsContent = ({
-  title = "Everest Executive Limousine Chauffeur Service",
+  title = "Everest Executive Limo LLC Chauffeur Service",
   description = "",
   location = "",
   startDate = "",
@@ -85,7 +85,7 @@ export const generateIcsContent = ({
 }) => {
   const dtStart = formatCalendarDateTime(startDate, startTime);
   const dtEnd = calculateEndDateTime(startDate, startTime, durationHours);
-  const uid = `${Date.now()}-${referenceCode || 'eel'}@everestexecutivelimo.com`;
+  const uid = `${Date.now()}-${referenceCode || 'eel'}@rideeverest.com`;
   const now = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
 
   const cleanText = (str) => (str || '').replace(/\n/g, '\\n').replace(/,/g, '\\,');
@@ -93,7 +93,7 @@ export const generateIcsContent = ({
   return [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Everest Executive Limousine//Executive Chauffeur Dispatch System//EN',
+    'PRODID:-//Everest Executive Limo LLC//Executive Chauffeur Dispatch System//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',
@@ -102,18 +102,18 @@ export const generateIcsContent = ({
     `DTSTART:${dtStart}`,
     `DTEND:${dtEnd}`,
     `SUMMARY:${cleanText(title)}`,
-    `DESCRIPTION:${cleanText(`Everest Executive Limousine VIP Transfer\\nReference: ${referenceCode || 'PENDING'}\\n24/7 Dispatch Desk: +1 (929) 403-7867\\n${description}`)}`,
+    `DESCRIPTION:${cleanText(`Everest Executive Limo LLC Reservation\\nReference: ${referenceCode || 'PENDING'}\\nReservations: +1 (929) 403-7867\\n${description}`)}`,
     `LOCATION:${cleanText(location || 'Executive Pickup Location')}`,
     'STATUS:CONFIRMED',
     'BEGIN:VALARM',
     'TRIGGER:-PT120M',
     'ACTION:DISPLAY',
-    'DESCRIPTION:Everest Executive Limousine: Chauffeur staging in 2 hours. FlightAware tracking active.',
+    'DESCRIPTION:Everest Executive Limo LLC: your ride is in 2 hours.',
     'END:VALARM',
     'BEGIN:VALARM',
     'TRIGGER:-PT30M',
     'ACTION:DISPLAY',
-    'DESCRIPTION:Everest Executive Limousine: Chauffeur on site with personalized signage.',
+    'DESCRIPTION:Everest Executive Limo LLC: Chauffeur on site with personalized signage.',
     'END:VALARM',
     'END:VEVENT',
     'END:VCALENDAR'

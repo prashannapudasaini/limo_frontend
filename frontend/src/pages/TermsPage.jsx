@@ -16,7 +16,7 @@ const TermsPage = () => {
       />
 
       {/* Main Content Section */}
-      <section className="py-20 md:py-28 bg-[#0B0B0C]">
+      <section className="py-10 md:py-14 bg-[#0B0B0C]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header Card */}
           <div className="bg-[#151517] border border-[#242428] rounded-2xl p-6 sm:p-8 mb-12 shadow-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -25,7 +25,7 @@ const TermsPage = () => {
                 Standard Terms of Service
               </span>
               <h2 className="font-serif text-2xl font-normal text-white">
-                Everest Executive Limousine
+                Everest Executive Limo LLC
               </h2>
               <p className="text-xs text-zinc-400 mt-1">
                 Applicable to All Private Chauffeur & Executive Ground Charters &bull; Version 2026.1
@@ -51,7 +51,7 @@ const TermsPage = () => {
                 </h3>
               </div>
               <p>
-                By accessing, browsing, or submitting information through the Everest Executive Limousine website, you agree to comply with and be bound by these Terms and Conditions. This website is provided to facilitate executive ground transportation inquiries, fleet browsing, and dispatch coordination.
+                By accessing, browsing, or submitting information through the Everest Executive Limo LLC website, you agree to comply with and be bound by these Terms and Conditions. This website is provided to facilitate executive ground transportation inquiries, fleet browsing, and dispatch coordination.
               </p>
               <p>
                 Any transmission of itinerary data constitutes authorization for our dispatch desk to communicate with you via telephone, email, or SMS regarding your requested itinerary.
@@ -88,11 +88,11 @@ const TermsPage = () => {
                 </h3>
               </div>
               <p>
-                All quotations issued by Everest Executive Limousine are all-inclusive of vehicle, professional chauffeur, standard tolls, and base airport arrival fees, unless specifically itemized otherwise.
+                Each quotation issued by Everest Executive Limo LLC states what it includes. Hourly service excludes tolls, parking and applicable fees. Long-distance quotations list applicable fuel and tolls up front. Driver gratuity is always optional and separate from the transportation fare.
               </p>
               <ul className="list-disc pl-6 space-y-2 text-zinc-300 text-xs sm:text-sm">
                 <li><strong className="text-white">Route Alterations:</strong> Unscheduled stops, multi-city route modifications, or extended waiting time requested by the passenger during the trip will be billed at our standard hourly charter rate.</li>
-                <li><strong className="text-white">Commercial Aviation Delays:</strong> We monitor published airline schedules. Arrival pickups include a complimentary 45-minute grace period for domestic flights and 60 minutes for international flights from recorded touchdown.</li>
+                <li><strong className="text-white">Commercial Aviation Delays:</strong> Please share your airline and flight number when you book. Waiting time and any grace period are stated in your booking confirmation and in our Passenger Rules; additional waiting charges may apply.</li>
                 <li><strong className="text-white">Invoicing:</strong> Corporate clients with pre-approved billing arrangements receive consolidated net-30 invoicing. Private clients finalize billing through secure digital payment authorizations.</li>
               </ul>
             </div>
@@ -112,7 +112,7 @@ const TermsPage = () => {
               </p>
               <ul className="list-disc pl-6 space-y-2 text-zinc-300 text-xs sm:text-sm">
                 <li><strong className="text-white">Airport Transfers & Standard One-Way:</strong> Cancellations made more than 12 hours prior to scheduled pickup incur no cancellation charge. Cancellations within 12 hours may be subject to a dispatch fee.</li>
-                <li><strong className="text-white">Executive Sprinter & Multi-Hour Charters:</strong> Cancellations made more than 24 to 48 hours prior to scheduled charter time incur no fee. Late cancellations within 24 hours may incur a partial charter retention fee.</li>
+                <li><strong className="text-white">Multi-Hour Reservations:</strong> Cancellations made more than 24 to 48 hours prior to scheduled charter time incur no fee. Late cancellations within 24 hours may incur a partial charter retention fee.</li>
                 <li><strong className="text-white">Weather Emergencies:</strong> Cancellations or delays caused by severe FAA airport ground stops or severe state-declared winter road closures are rescheduled without penalty.</li>
               </ul>
             </div>
@@ -148,7 +148,7 @@ const TermsPage = () => {
                 </h3>
               </div>
               <p>
-                Everest Executive Limousine operates in full compliance with Pennsylvania Public Utility Commission (PA PUC) carrier licensing, Federal Motor Carrier Safety Administration (FMCSA), and USDOT regulations.
+                Everest Executive Limo LLC operates in accordance with applicable federal, state and local transportation laws and regulations.
               </p>
               <p>
                 While we employ proactive dispatch monitoring and backup vehicle staging, the Company is not liable for indirect transit delays resulting from unforeseen extreme traffic gridlock, highway closures, severe weather, or force majeure events beyond human control. In any rare mechanical incident, a replacement luxury vehicle is immediately mobilized.

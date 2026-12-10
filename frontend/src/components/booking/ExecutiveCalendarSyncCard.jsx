@@ -7,15 +7,15 @@ const ExecutiveCalendarSyncCard = ({ booking, className = '' }) => {
 
   if (!booking) return null;
 
-  const title = `Everest Executive Limo: ${booking.vehicle_preference || 'Executive Sedan'} - ${booking.pickup_location || 'Pickup'} to ${booking.dropoff_location || 'Destination'}`;
+  const title = `Everest Executive Limo: ${booking.vehicle_preference || '2025 Lincoln Navigator L'} - ${booking.pickup_location || 'Pickup'} to ${booking.dropoff_location || 'Destination'}`;
   const location = `${booking.pickup_location || 'Harrisburg, PA'} → ${booking.dropoff_location || 'Airport / City Destination'}`;
   const description = [
     `SERVICE: ${booking.service_type || 'Airport Transportation'}`,
-    `VEHICLE: ${booking.vehicle_preference || 'Executive Luxury Class'}`,
+    `VEHICLE: ${booking.vehicle_preference || '2025 Lincoln Navigator L'}`,
     `PASSENGER: ${booking.full_name || 'Executive Passenger'} (${booking.phone || 'Contact on file'})`,
-    booking.flight_number ? `FLIGHT NUMBER: ${booking.flight_number} (${booking.airline || ''}) - Live Radar Monitored` : '',
-    `SPECIAL REQUESTS: ${booking.special_requests || 'Standard Executive Service'}`,
-    `DISPATCH HOTLINE: +1 (929) 403-7867 (24/7 Monitored)`
+    booking.flight_number ? `FLIGHT NUMBER: ${booking.flight_number} (${booking.airline || ''})` : '',
+    `SPECIAL REQUESTS: ${booking.special_requests || 'None'}`,
+    `RESERVATIONS: +1 (929) 403-7867`
   ].filter(Boolean).join('\n');
 
   const googleUrl = generateGoogleCalendarUrl({

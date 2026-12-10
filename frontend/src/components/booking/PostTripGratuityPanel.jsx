@@ -63,6 +63,7 @@ const PostTripGratuityPanel = ({
     e.preventDefault();
     setSubmitting(true);
     setError(null);
+    let redirecting = false;
 
     try {
       const isNone = selectionMode === 'none' || computedGratuity <= 0;
@@ -79,13 +80,21 @@ const PostTripGratuityPanel = ({
       };
 
       const res = await submitPostTripGratuity(referenceCode, payload);
+      if (res?.checkout_url) {
+        // Card gratuity: the customer approves the charge on Stripe. Nothing is charged before that.
+        window.location.assign(res.checkout_url);
+        redirecting = true;
+        return;
+      }
       setReceipt(res);
       if (onReceiptReady) onReceiptReady(res);
     } catch (err) {
       console.error('Gratuity submission error:', err);
-      setError('Could not save your preference right now. Please try again.');
+      const detail = err?.response?.data?.detail;
+      const known = [409, 503].includes(err?.response?.status) && typeof detail === 'string';
+      setError(known ? detail : 'Could not save your preference right now. Please try again.');
     } finally {
-      setSubmitting(false);
+      if (!redirecting) setSubmitting(false);
     }
   };
 
@@ -444,7 +453,7 @@ const PostTripGratuityPanel = ({
         className="w-full py-4 rounded-xl bg-[#C5A46D] hover:bg-[#D5B982] text-[#0B0B0C] font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-lg disabled:opacity-60 min-h-[52px]"
       >
         <Heart className="w-4 h-4" />
-        <span>{submitting ? 'Generating Receipt...' : 'Confirm & View Payment Receipt'}</span>
+        <span>{submitting ? (gratuityMethod === 'card' && computedGratuity > 0 ? 'Opening secure payment...' : 'Generating Receipt...') : (gratuityMethod === 'card' && computedGratuity > 0 && selectionMode !== 'none' ? 'Continue to Secure Card Payment' : 'Confirm & View Payment Receipt')}</span>
         <ArrowRight className="w-4 h-4" />
       </button>
     </form>

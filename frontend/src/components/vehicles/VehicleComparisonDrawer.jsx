@@ -151,14 +151,14 @@ const VehicleComparisonDrawer = ({
                         {/* Pricing Highlight */}
                         <div className="bg-[#121216] border border-[#24242E] rounded-xl p-3 mb-4">
                           <span className="text-[10px] uppercase tracking-wider text-zinc-400 block">
-                            Starting Flat Rate
+                            Hourly Rate (3-hour minimum)
                           </span>
                           <div className="flex items-baseline gap-1.5 mt-0.5">
                             <span className="font-serif text-2xl font-bold text-[#C5A46D]">
-                              ${vehicle.priceFlat}
+                              ${vehicle.priceHourly}/hr
                             </span>
                             <span className="text-[11px] text-zinc-400">
-                              (or ${vehicle.priceHourly}/hr)
+                              (airport fares quoted per trip)
                             </span>
                           </div>
                         </div>
@@ -229,7 +229,7 @@ const VehicleComparisonDrawer = ({
                 <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
                 <span>All vehicle quotations are guaranteed flat rates with zero surge pricing.</span>
               </div>
-              <span className="text-zinc-500">Need advice? Call 24/7 Dispatch at (929) 403-7867</span>
+              <span className="text-zinc-500">Questions? Call us at (929) 403-7867</span>
             </div>
           </div>
         </div>

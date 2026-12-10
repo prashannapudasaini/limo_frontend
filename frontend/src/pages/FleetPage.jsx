@@ -77,7 +77,7 @@ const FleetPage = () => {
       />
 
       {/* Fleet Introduction */}
-      <section className="py-16 md:py-20 bg-[#0B0B0C]">
+      <section className="py-8 md:py-10 bg-[#0B0B0C]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <span className="text-[11px] sm:text-xs uppercase tracking-[0.3em] font-semibold text-[#C5A46D] block mb-2">
@@ -272,7 +272,7 @@ const FleetPage = () => {
       </div>
 
       {/* Pricing Information */}
-      <section className="py-20 md:py-28 bg-[#151517] border-t border-[#242428]">
+      <section className="py-10 md:py-14 bg-[#151517] border-t border-[#242428]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center space-y-6">
             <span className="text-[11px] sm:text-xs uppercase tracking-[0.3em] font-semibold text-[#C5A46D] block mb-2">
@@ -316,7 +316,7 @@ const FleetPage = () => {
       <ChauffeurStandardsSection />
 
       {/* Bottom CTA */}
-      <section className="py-20 md:py-28 bg-[#151517] border-t border-[#242428] text-center">
+      <section className="py-10 md:py-14 bg-[#151517] border-t border-[#242428] text-center">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal text-white mb-4 tracking-tight">
             Ready to Reserve Your 2025 Lincoln Navigator L?

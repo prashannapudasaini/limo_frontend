@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, Clock, Send, CheckCircle2, AlertCircle, ArrowRight } from 'lucide-react';
 import PageHero from '../components/common/PageHero';
+import GoogleReviewsSection from '../components/home/GoogleReviewsSection';
 import { submitContact } from '../services/api';
 
 const ContactPage = () => {
@@ -93,7 +94,7 @@ const ContactPage = () => {
       </section>
 
       {/* Main Contact Section */}
-      <section className="py-20 md:py-28 bg-[#0B0B0C]">
+      <section className="py-10 md:py-14 bg-[#0B0B0C]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             {/* Left: Contact Info & Details */}
@@ -378,6 +379,8 @@ const ContactPage = () => {
           </div>
         </div>
       </section>
+
+      <GoogleReviewsSection />
     </div>
   );
 };

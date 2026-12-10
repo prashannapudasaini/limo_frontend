@@ -676,6 +676,10 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
         <ShieldCheck className="w-3.5 h-3.5 text-[#9A7B48]" />
         <span>Gratuity is always optional and never charged automatically.</span>
       </p>
+      <p className="text-[11px] text-zinc-500 text-center">
+        By booking you agree to our <Link to="/terms-and-conditions" className="underline hover:text-[#9A7B48]">Terms</Link> and{' '}
+        <Link to="/passenger-rules" className="underline hover:text-[#9A7B48]">Passenger Rules</Link>.
+      </p>
     </form>
   );
 };
