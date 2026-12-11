@@ -17,6 +17,13 @@ export default defineConfig({
       }
     }
   },
+  // `vite preview` (used for smoke tests) talks to the same local API.
+  preview: {
+    port: 4173,
+    proxy: {
+      '/api': { target: 'http://127.0.0.1:5000', changeOrigin: true, secure: false },
+    },
+  },
   build: {
     target: 'esnext',
     minify: 'esbuild',

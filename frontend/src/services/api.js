@@ -4,7 +4,10 @@ const api = axios.create({
   baseURL: '/api',
   headers: {
     'Content-Type': 'application/json',
+    // Required by the server on cookie-authenticated changes (CSRF defence); a cross-site form cannot send it.
+    'X-Requested-With': 'XMLHttpRequest',
   },
+  withCredentials: true,
   timeout: 10000,
 });
 
@@ -450,4 +453,37 @@ export const createTeamMember = async (data) => {
 export const updateTeamMember = async (id, data) => {
   const response = await api.patch(`/admin/team/${id}`, data);
   return response.data;
+};
+
+
+// ================= CUSTOMER ACCOUNTS (session cookie, HttpOnly) =================
+export const customerRegister = (data) => api.post('/customer/register', data).then((r) => r.data);
+export const customerVerifyEmail = (email, code) => api.post('/customer/verify-email', { email, code }).then((r) => r.data);
+export const customerResendVerification = (email) => api.post('/customer/resend-verification', { email }).then((r) => r.data);
+export const customerLogin = (email, password) => api.post('/customer/login', { email, password }).then((r) => r.data);
+export const customerLogout = () => api.post('/customer/logout').then((r) => r.data);
+export const customerMe = () => api.get('/customer/me').then((r) => r.data.customer);
+export const customerUpdateProfile = (data) => api.patch('/customer/me', data).then((r) => r.data.customer);
+export const customerForgotPassword = (email) => api.post('/customer/forgot-password', { email }).then((r) => r.data);
+export const customerResetPassword = (email, token, password) =>
+  api.post('/customer/reset-password', { email, token, password }).then((r) => r.data);
+export const customerChangePassword = (current_password, new_password) =>
+  api.post('/customer/change-password', { current_password, new_password }).then((r) => r.data);
+export const customerBookings = () => api.get('/customer/bookings').then((r) => r.data.bookings);
+
+// ================= PAYMENTS =================
+export const getZelleInstructions = (ref) => api.get(`/payments/zelle/${encodeURIComponent(ref)}`).then((r) => r.data);
+export const reportZelleSent = (ref, confirmation) =>
+  api.post(`/payments/zelle/${encodeURIComponent(ref)}/sent`, { confirmation: confirmation || null }).then((r) => r.data);
+export const reviewZellePayment = (ref, received, note) =>
+  api.post(`/payments/zelle/${encodeURIComponent(ref)}/review`, { received, note: note || null }).then((r) => r.data);
+export const createCardCheckout = (reference_code) =>
+  api.post('/payments/create-checkout-session', { reference_code }).then((r) => r.data);
+
+// Friendly message from an API error.
+export const apiErrorMessage = (err, fallback = 'Something went wrong. Please try again.') => {
+  const detail = err?.response?.data?.detail;
+  if (typeof detail === 'string') return detail;
+  if (Array.isArray(detail) && detail[0]?.msg) return 'Please check the form and try again.';
+  return fallback;
 };

@@ -54,6 +54,6 @@ const urls = Object.keys(ROUTES)
 writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
 writeFileSync(
   join(dist, 'robots.txt'),
-  `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /receipt/\nDisallow: /trip-complete/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`
+  `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /receipt/\nDisallow: /trip-complete/\nDisallow: /account\nDisallow: /pay/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`
 );
 console.log(`seo-shells: wrote ${count} route shells, sitemap.xml and robots.txt for ${SITE_URL}`);

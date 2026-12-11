@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useCustomerAuth } from '../../context/CustomerAuthContext';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ArrowRight, ShieldCheck, Phone } from 'lucide-react';
+import { Menu, X, ArrowRight, ShieldCheck, Phone, UserRound } from 'lucide-react';
 
 const navLinks = [
   { name: 'Home', path: '/' },
@@ -14,6 +15,7 @@ const navLinks = [
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { customer } = useCustomerAuth();
   const location = useLocation();
 
   const toggleButtonRef = useRef(null);
@@ -151,8 +153,15 @@ const Navbar = () => {
                 })}
               </nav>
 
-              {/* Header Right Action: Direct Phone & Instant Quote CTA */}
+              {/* Header Right Action: Account, Direct Phone & Instant Quote CTA */}
               <div className="hidden sm:flex items-center gap-5">
+                <Link
+                  to={customer ? '/account' : '/login'}
+                  className="inline-flex items-center gap-1.5 text-xs font-medium tracking-wide text-zinc-200 hover:text-[#C5A46D] transition-colors"
+                >
+                  <UserRound className="w-3.5 h-3.5 text-[#C5A46D]" strokeWidth={1.6} />
+                  <span>{customer ? 'My Account' : 'Sign In'}</span>
+                </Link>
                 <a
                   href="tel:+19294037867"
                   className="hidden md:inline-flex items-center gap-1.5 text-xs font-medium tracking-wide text-zinc-200 hover:text-[#C5A46D] transition-colors tabular-nums"
@@ -263,6 +272,14 @@ const Navbar = () => {
             >
               <span>Instant Fare Calculator</span>
               <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+
+            <Link
+              to={customer ? '/account' : '/login'}
+              className="flex items-center justify-center gap-2 py-3 rounded-xl border border-zinc-800 text-xs text-zinc-300 hover:text-[#C5A46D] transition-colors"
+            >
+              <UserRound className="w-3.5 h-3.5 text-[#C5A46D]" />
+              <span>{customer ? 'My Account' : 'Sign In / Create Account'}</span>
             </Link>
 
             <a

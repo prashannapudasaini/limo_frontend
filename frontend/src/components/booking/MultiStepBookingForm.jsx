@@ -8,6 +8,7 @@ import {
 import GoogleAddressAutocomplete from './GoogleAddressAutocomplete';
 import { createBooking, calculateInstantQuote } from '../../services/api';
 import { VEHICLES } from '../../data/fleet';
+import { useCustomerAuth } from '../../context/CustomerAuthContext';
 
 const AIRPORTS = [
   { code: "MDT", name: "Harrisburg International Airport (MDT)" },
@@ -40,6 +41,7 @@ const HALF_HOUR_RATE = HOURLY_RATE / 2; // $62.50
 
 const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
   const [searchParams] = useSearchParams();
+  const { customer } = useCustomerAuth();
   const vehicleParam = searchParams.get('vehicle');
   const [vehicleId, setVehicleId] = useState(
     (VEHICLES.find((v) => v.id === vehicleParam || v.name === vehicleParam) || VEHICLES[0]).id
@@ -65,9 +67,9 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
     duration_hours: Number(searchParams.get('duration')) || 3,
     passengers: 2,
     airport_code: searchParams.get('airport') || 'MDT',
-    full_name: '',
-    email: '',
-    phone: '',
+    full_name: customer?.full_name || '',
+    email: customer?.email || '',
+    phone: customer?.phone || '',
     customer_notes: '',
     payment_method: 'card',
     vehicle_preference: (VEHICLES.find((v) => v.id === vehicleParam || v.name === vehicleParam) || VEHICLES[0]).bookingValue
@@ -222,7 +224,7 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
             Thank You, {submittedBooking.full_name}!
           </h3>
           <p className="text-xs sm:text-sm text-zinc-600 mt-2 max-w-lg mx-auto">
-            Your private 2025 Lincoln Navigator L request has been received. We will confirm your reservation and final details shortly.
+            Your {submittedBooking.vehicle_preference || 'ride'} request has been received. We will confirm your reservation and final details shortly. You can pay now or later from My Account.
           </p>
         </div>
 
@@ -242,11 +244,19 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
         </div>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+          {Number(submittedBooking.transportation_fare || submittedBooking.estimated_quote || 0) > 0 && (
+            <Link
+              to={`/pay/${submittedBooking.reference_code}`}
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#C5A46D] hover:bg-[#D5B982] text-[#0B0B0C] font-semibold text-xs uppercase tracking-wider"
+            >
+              Pay Now
+            </Link>
+          )}
           <Link
-            to={`/receipt/${submittedBooking.reference_code}`}
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#C5A46D] hover:bg-[#D5B982] text-[#0B0B0C] font-semibold text-xs uppercase tracking-wider"
+            to="/account"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-zinc-300 text-zinc-900 font-semibold text-xs uppercase tracking-wider hover:border-zinc-500"
           >
-            View Receipt &amp; Post-Trip Gratuity
+            My Bookings
           </Link>
           <button
             type="button"

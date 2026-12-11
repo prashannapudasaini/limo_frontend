@@ -96,6 +96,6 @@ export const ROUTES = {
 };
 
 // Pages that should never be indexed.
-export const NOINDEX_PREFIXES = ['/admin', '/receipt', '/trip-complete'];
+export const NOINDEX_PREFIXES = ['/admin', '/receipt', '/trip-complete', '/account', '/pay', '/login', '/register', '/verify-email', '/forgot-password', '/reset-password'];
 
 export const isNoIndex = (pathname) => NOINDEX_PREFIXES.some((p) => pathname.startsWith(p));

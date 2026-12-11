@@ -23,6 +23,19 @@ import TripReceiptPage from './pages/TripReceiptPage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import TermsPage from './pages/TermsPage';
 import NotFoundPage from './pages/NotFoundPage';
+import { CustomerAuthProvider } from './context/CustomerAuthContext';
+import RequireCustomer from './components/auth/RequireCustomer';
+
+// Customer account pages (small; split so the home page stays light)
+const LoginPage = lazy(() => import('./pages/account/AuthPages').then((m) => ({ default: m.LoginPage })));
+const RegisterPage = lazy(() => import('./pages/account/AuthPages').then((m) => ({ default: m.RegisterPage })));
+const VerifyEmailPage = lazy(() => import('./pages/account/AuthPages').then((m) => ({ default: m.VerifyEmailPage })));
+const ForgotPasswordPage = lazy(() => import('./pages/account/AuthPages').then((m) => ({ default: m.ForgotPasswordPage })));
+const ResetPasswordPage = lazy(() => import('./pages/account/AuthPages').then((m) => ({ default: m.ResetPasswordPage })));
+const AccountPage = lazy(() => import('./pages/account/AccountPage'));
+const PayPage = lazy(() => import('./pages/account/AccountPage').then((m) => ({ default: m.PayPage })));
+const PageFallback = () => <div className="min-h-[60vh] bg-[#0B0B0C]" />;
+const Lazy = ({ children }) => <Suspense fallback={<PageFallback />}>{children}</Suspense>;
 
 // Admin pages are code-split: the public site never downloads admin code.
 const AdminLayout = lazy(() => import('./components/admin/AdminLayout'));
@@ -111,6 +124,7 @@ const PublicLayout = () => {
 function App() {
   return (
     <AuthProvider>
+      <CustomerAuthProvider>
       <ScrollToTop />
       <Routes>
         {/* Public Website Routes */}
@@ -134,8 +148,17 @@ function App() {
           <Route path="/book-now" element={<Navigate to="/booking" replace />} />
           
           <Route path="/contact" element={<ContactPage />} />
-          <Route path="/receipt/:referenceCode" element={<TripReceiptPage />} />
-          <Route path="/trip-complete/:referenceCode" element={<TripReceiptPage />} />
+          <Route path="/receipt/:referenceCode" element={<RequireCustomer><TripReceiptPage /></RequireCustomer>} />
+          <Route path="/trip-complete/:referenceCode" element={<RequireCustomer><TripReceiptPage /></RequireCustomer>} />
+
+          {/* Customer accounts */}
+          <Route path="/login" element={<Lazy><LoginPage /></Lazy>} />
+          <Route path="/register" element={<Lazy><RegisterPage /></Lazy>} />
+          <Route path="/verify-email" element={<Lazy><VerifyEmailPage /></Lazy>} />
+          <Route path="/forgot-password" element={<Lazy><ForgotPasswordPage /></Lazy>} />
+          <Route path="/reset-password" element={<Lazy><ResetPasswordPage /></Lazy>} />
+          <Route path="/account" element={<RequireCustomer><Lazy><AccountPage /></Lazy></RequireCustomer>} />
+          <Route path="/pay/:referenceCode" element={<RequireCustomer><Lazy><PayPage /></Lazy></RequireCustomer>} />
           
           {/* Legal Pages & Aliases */}
           <Route path="/passenger-rules" element={<PassengerRulesPage />} />
@@ -175,6 +198,7 @@ function App() {
           <Route path="team" element={<AdminPage min={3}><AdminTeamPage /></AdminPage>} />
         </Route>
       </Routes>
+      </CustomerAuthProvider>
     </AuthProvider>
   );
 }

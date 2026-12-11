@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 import Badge from '../common/Badge';
 import Button from '../common/Button';
-import { updateBookingStatus, deleteBooking } from '../../services/api';
+import { updateBookingStatus, deleteBooking, reviewZellePayment, apiErrorMessage } from '../../services/api';
 
 const STATUS_OPTIONS = [
   "New Request",
@@ -44,6 +44,19 @@ const BookingDetailModal = ({ booking, onClose, onUpdated, onDeleted }) => {
     parking_amount: parkingAmount !== '' ? parseFloat(parkingAmount) : 0,
     additional_fees: additionalFees !== '' ? parseFloat(additionalFees) : 0
   });
+
+  const handleZelle = async (received) => {
+    setActionLoading(received ? 'zelle-ok' : 'zelle-no');
+    try {
+      const res = await reviewZellePayment(booking.reference_code, received);
+      if (onUpdated) onUpdated({ ...booking, payment_status: res.payment_status });
+      setSuccessMsg(received ? 'Zelle payment confirmed. Booking marked paid.' : 'Marked as not received. The customer can report it again.');
+    } catch (err) {
+      setSuccessMsg(apiErrorMessage(err));
+    } finally {
+      setActionLoading(null);
+    }
+  };
 
   const handleUpdateWithStatus = async (newStatus, actionKey) => {
     setActionLoading(actionKey);
@@ -136,6 +149,35 @@ const BookingDetailModal = ({ booking, onClose, onUpdated, onDeleted }) => {
             <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-700 flex items-center gap-2 animate-fade-in text-xs">
               <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
               <span>{successMsg}</span>
+            </div>
+          )}
+
+          {booking.payment_status === 'zelle_pending_verification' && (
+            <div className="border border-amber-300 bg-amber-50 rounded-xl p-3 sm:p-4 space-y-2 text-amber-900">
+              <span className="text-[11px] font-semibold block">Zelle payment to check</span>
+              <p className="text-xs">
+                The customer says they sent this payment by Zelle
+                {booking.zelle_confirmation ? <> (confirmation <span className="font-mono">{booking.zelle_confirmation}</span>)</> : null}.
+                Check your business bank app for a payment with memo <span className="font-mono">{booking.reference_code}</span> before you confirm.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  disabled={actionLoading !== null}
+                  onClick={() => handleZelle(true)}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs disabled:opacity-50"
+                >
+                  <Check className="w-3.5 h-3.5" /> Money received, mark paid
+                </button>
+                <button
+                  type="button"
+                  disabled={actionLoading !== null}
+                  onClick={() => handleZelle(false)}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white border border-amber-400 text-amber-900 font-semibold text-xs disabled:opacity-50"
+                >
+                  Not received
+                </button>
+              </div>
             </div>
           )}
 
