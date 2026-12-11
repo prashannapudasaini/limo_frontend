@@ -16,23 +16,25 @@ const VehiclesPage = () => (
       title="Luxury Vehicles for Every Trip"
       subtitle="Ride in a black 2025 Lincoln Navigator L for airport transfers, business travel and long-distance trips, or book our Cadillac Escalade stretch limousine for weddings and special events in Hershey, Harrisburg, Lancaster and Lebanon."
       breadcrumb={[{ name: 'Fleet' }]}
-      backgroundImage="/images/custom/fleet-suv.webp"
+      backgroundImage="/images/custom/escalade-stretch-exterior.webp"
     />
 
     {/* Vehicles */}
     <section className="py-8 md:py-12" aria-label="Our vehicles">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
         {VEHICLES.map((v) => (
-          <article key={v.id} className="bg-[#141418] border border-[#26262E] rounded-2xl overflow-hidden flex flex-col">
-            <div className="relative aspect-[16/9] bg-black">
-              <img src={v.image} alt={v.imageAlt} className="w-full h-full object-cover object-center" loading="lazy" />
+          <article key={v.id} className="bg-[#141418] border border-[#26262E] hover:border-[#C5A46D]/40 transition-colors rounded-2xl overflow-hidden flex flex-col">
+            <Link to={`/fleet/${v.id}`} className="relative aspect-[16/9] bg-black block group overflow-hidden">
+              <img src={v.image} alt={v.imageAlt} className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]" loading="lazy" />
               <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/75 border border-[#C5A46D]/40 text-[10px] uppercase tracking-[0.18em] text-[#C5A46D]">
                 {v.category}
               </span>
-            </div>
+            </Link>
             <div className="p-5 sm:p-6 flex-1 flex flex-col gap-4">
               <div>
-                <h2 className="font-serif text-2xl sm:text-3xl text-white leading-tight">{v.name}</h2>
+                <Link to={`/fleet/${v.id}`} className="hover:text-[#C5A46D] transition-colors">
+                  <h2 className="font-serif text-2xl sm:text-3xl text-white leading-tight hover:text-[#C5A46D] transition-colors">{v.name}</h2>
+                </Link>
                 <p className="text-sm text-[#C5A46D] mt-1">{v.tagline}</p>
               </div>
               <p className="text-sm text-zinc-300 leading-relaxed">{v.description}</p>
@@ -73,16 +75,16 @@ const VehiclesPage = () => (
 
               <div className="mt-auto flex flex-wrap gap-3 pt-2">
                 <Link
-                  to={`/booking?vehicle=${v.id}`}
+                  to={`/fleet/${v.id}`}
                   className="inline-flex items-center justify-center gap-2 flex-1 sm:flex-none whitespace-nowrap px-6 py-3 rounded-xl bg-[#C5A46D] hover:bg-[#D5B982] text-[#0B0B0C] font-bold text-xs uppercase tracking-wider transition-colors"
                 >
-                  Book My Ride <ArrowRight className="w-4 h-4" />
+                  View details &amp; book <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
-                  to={v.instantPrice ? '/quote' : '/contact'}
+                  to={v.instantPrice ? '/quote' : `/booking?vehicle=${v.id}`}
                   className="inline-flex items-center justify-center flex-1 sm:flex-none whitespace-nowrap px-6 py-3 rounded-xl border border-white/15 text-white text-xs uppercase tracking-wider hover:border-[#C5A46D] transition-colors"
                 >
-                  {v.instantPrice ? 'See my price' : 'Request a quote'}
+                  {v.instantPrice ? 'See my price' : 'Quick booking'}
                 </Link>
               </div>
             </div>

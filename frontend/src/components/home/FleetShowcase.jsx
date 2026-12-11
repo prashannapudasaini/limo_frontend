@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Users, Briefcase, Clock, ArrowRight } from 'lucide-react';
 import { VEHICLES } from '../../data/fleet';
@@ -11,6 +11,17 @@ const pricingLedger = [
 ];
 
 const FleetShowcase = () => {
+  const [views, setViews] = useState({
+    navigator: 'exterior',
+    'escalade-stretch': 'exterior',
+  });
+
+  const setVehicleView = (id, mode, e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setViews((prev) => ({ ...prev, [id]: mode }));
+  };
+
   return (
     <section
       className="py-8 md:py-10 bg-[#0B0B0C] text-[#FAF8F4] border-t border-white/10"
@@ -24,19 +35,19 @@ const FleetShowcase = () => {
               Our fleet
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-white leading-[1.12]">
-              A black luxury SUV and a stretch limousine
+              Two dedicated vehicles, prepared for every itinerary
             </h2>
           </div>
 
           <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col items-start lg:items-end justify-between gap-3">
             <p className="text-sm text-zinc-400 leading-relaxed lg:text-right max-w-md">
-              Book the black 2025 Lincoln Navigator L for airport, business and long-distance trips, or our Cadillac Escalade stretch limousine for weddings and events.
+              Select either vehicle to view photos, specs, and reserve directly online.
             </p>
             <Link
               to="/fleet"
               className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#C5A46D] hover:text-white transition-colors"
             >
-              <span>View fleet details</span>
+              <span>Compare both vehicles</span>
               <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
             </Link>
           </div>
@@ -44,31 +55,64 @@ const FleetShowcase = () => {
 
         {/* Side-by-Side 2-Vehicle Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {VEHICLES.map((vehicle, idx) => {
+          {VEHICLES.map((vehicle) => {
+            const activeMode = views[vehicle.id] || 'exterior';
+            const imgSrc = activeMode === 'cabin' ? vehicle.cabinImage : vehicle.image;
+
             return (
               <article
                 key={vehicle.id}
-                className="bg-[#121215] border border-white/10 rounded-xl overflow-hidden flex flex-col"
+                className="bg-[#121215] border border-white/10 hover:border-[#C5A46D]/40 transition-colors rounded-xl overflow-hidden flex flex-col"
               >
-                <div className="relative aspect-[16/9] bg-black overflow-hidden border-b border-white/10">
+                {/* Clickable Vehicle Image + Minimal View Toggle */}
+                <Link
+                  to={`/fleet/${vehicle.id}`}
+                  className="relative h-60 sm:h-68 bg-black overflow-hidden border-b border-white/10 block group"
+                >
                   <img
-                    src={vehicle.image}
-                    alt={vehicle.imageAlt}
-                    className="w-full h-full object-cover object-center"
+                    src={imgSrc}
+                    alt={`${vehicle.name} ${activeMode} view`}
+                    className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
                     loading="lazy"
                   />
-                </div>
+                  <div className="absolute top-3 right-3 z-10 flex items-center bg-black/80 border border-white/15 rounded-md p-0.5 text-[11px]">
+                    <button
+                      type="button"
+                      onClick={(e) => setVehicleView(vehicle.id, 'exterior', e)}
+                      className={`px-2.5 py-1 rounded transition-colors ${
+                        activeMode === 'exterior'
+                          ? 'bg-[#C5A46D] text-[#0B0B0C] font-semibold'
+                          : 'text-zinc-300 hover:text-white'
+                      }`}
+                    >
+                      Exterior
+                    </button>
+                    <button
+                      type="button"
+                      onClick={(e) => setVehicleView(vehicle.id, 'cabin', e)}
+                      className={`px-2.5 py-1 rounded transition-colors ${
+                        activeMode === 'cabin'
+                          ? 'bg-[#C5A46D] text-[#0B0B0C] font-semibold'
+                          : 'text-zinc-300 hover:text-white'
+                      }`}
+                    >
+                      Cabin
+                    </button>
+                  </div>
+                </Link>
 
                 {/* Vehicle Copy & Specs */}
                 <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-5">
                   <div className="space-y-2">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-mono tabular-nums text-[#C5A46D]">{String(idx + 1).padStart(2, '0')}</span>
+                      <span className="font-mono tabular-nums text-[#C5A46D]">{vehicle.num}</span>
                       <span className="text-zinc-400">{vehicle.category}</span>
                     </div>
-                    <h3 className="font-serif text-2xl font-normal text-white leading-tight">
-                      {vehicle.name}
-                    </h3>
+                    <Link to={`/fleet/${vehicle.id}`} className="block group">
+                      <h3 className="font-serif text-2xl font-normal text-white group-hover:text-[#C5A46D] transition-colors leading-tight">
+                        {vehicle.name}
+                      </h3>
+                    </Link>
                     <p className="text-xs font-medium text-[#C5A46D]">{vehicle.tagline}</p>
                     <p className="text-sm text-zinc-400 leading-relaxed pt-1">
                       {vehicle.description}
@@ -104,17 +148,17 @@ const FleetShowcase = () => {
                     {/* Actions */}
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <Link
-                        to={`/booking?vehicle=${vehicle.id}`}
+                        to={`/fleet/${vehicle.id}`}
                         className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#C5A46D] hover:bg-[#D5B982] text-[#0B0B0C] text-xs font-semibold uppercase tracking-[0.12em] transition-colors"
                       >
-                        <span>Book this vehicle</span>
+                        <span>View details &amp; book</span>
                         <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
                       </Link>
                       <Link
-                        to={vehicle.instantPrice ? '/quote' : '/contact'}
+                        to={vehicle.instantPrice ? '/quote' : `/booking?vehicle=${vehicle.id}`}
                         className="text-xs font-medium text-zinc-300 hover:text-[#C5A46D] transition-colors"
                       >
-                        {vehicle.instantPrice ? 'Calculate fare' : 'Ask for a quote'}
+                        {vehicle.instantPrice ? 'Calculate fare' : 'Quick booking'}
                       </Link>
                     </div>
                   </div>

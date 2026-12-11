@@ -40,8 +40,8 @@ const services = [
     num: '03',
     serviceParam: 'Private Hourly Chauffeur',
     title: 'Private Chauffeur Service',
-    image: '/images/custom/fleet-escalade-front.webp',
-    alt: 'Dedicated hourly chauffeur vehicle parked curb-side',
+    image: '/images/custom/navigator-cabin.webp',
+    alt: '2025 Lincoln Navigator L black leather captain-chair interior',
     description:
       'As-directed hourly travel at $125/hr with a 3-hour minimum. Additional time is billed in 30-minute increments ($62.50), with garage travel, tolls, and parking itemized.',
     highlights: [
@@ -56,7 +56,7 @@ const services = [
     num: '04',
     serviceParam: 'Corporate & Executive Travel',
     title: 'Hotel Transfers',
-    image: '/images/custom/fleet-suv.webp',
+    image: '/images/custom/navigator-exterior.webp',
     alt: 'Black 2025 Lincoln Navigator L outside resort entrance',
     description:
       'Direct private transfers between premier resorts and hotels—including The Hotel Hershey—and regional offices or airport terminals.',
@@ -72,8 +72,8 @@ const services = [
     num: '05',
     serviceParam: 'Special Events Transportation',
     title: 'Weddings',
-    image: '/images/custom/hero-jet-limo.webp',
-    alt: 'Luxury wedding and executive stretch limousine arrival',
+    image: '/images/custom/escalade-stretch-exterior.webp',
+    alt: 'Black Cadillac Escalade stretch limousine parked outside estate entrance',
     description:
       'Composed, formal transportation for couples, wedding parties, and family guests, with either the 2025 Lincoln Navigator L or Cadillac Escalade Stretch Limousine.',
     highlights: [
@@ -88,8 +88,8 @@ const services = [
     num: '06',
     serviceParam: 'Special Events Transportation',
     title: 'Special Events & Galas',
-    image: '/images/custom/service-events.webp',
-    alt: 'Evening gala arrival in private black chauffeur vehicle',
+    image: '/images/custom/escalade-stretch-cabin.webp',
+    alt: 'Cadillac Escalade stretch limousine stitched leather J-lounge cabin',
     description:
       'Private door-to-door transportation for galas, concerts, and sporting evenings across Central Pennsylvania, Philadelphia, New York, New Jersey, and Washington, D.C.',
     highlights: [
@@ -104,8 +104,8 @@ const services = [
     num: '07',
     serviceParam: 'Corporate & Executive Travel',
     title: 'Long-Distance Travel',
-    image: '/images/custom/fleet-suv.webp',
-    alt: 'Black 2025 Lincoln Navigator L ready for interstate travel',
+    image: '/images/custom/navigator-highway.webp',
+    alt: 'Black 2025 Lincoln Navigator L cruising on a twilight highway',
     description:
       'Non-stop intercity travel connecting Hershey, Harrisburg, Lancaster, and Lebanon with destinations across New York, New Jersey, Maryland, and Washington, D.C.',
     highlights: [

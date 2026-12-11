@@ -39,10 +39,10 @@ const HOURLY_RATE = 125;
 const MIN_HOURS = 3;
 const HALF_HOUR_RATE = HOURLY_RATE / 2; // $62.50
 
-const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
+const MultiStepBookingForm = ({ preselectedService = '', preselectedVehicleId = '', className = '' }) => {
   const [searchParams] = useSearchParams();
   const { customer } = useCustomerAuth();
-  const vehicleParam = searchParams.get('vehicle');
+  const vehicleParam = preselectedVehicleId || searchParams.get('vehicle');
   const [vehicleId, setVehicleId] = useState(
     (VEHICLES.find((v) => v.id === vehicleParam || v.name === vehicleParam) || VEHICLES[0]).id
   );
@@ -74,6 +74,19 @@ const MultiStepBookingForm = ({ preselectedService = '', className = '' }) => {
     payment_method: 'card',
     vehicle_preference: (VEHICLES.find((v) => v.id === vehicleParam || v.name === vehicleParam) || VEHICLES[0]).bookingValue
   });
+
+  useEffect(() => {
+    if (!preselectedVehicleId) return;
+    const matched = VEHICLES.find((v) => v.id === preselectedVehicleId || v.name === preselectedVehicleId);
+    if (matched) {
+      setVehicleId(matched.id);
+      setFormData((prev) => ({
+        ...prev,
+        vehicle_preference: matched.bookingValue,
+        passengers: Math.min(prev.passengers, matched.passengers),
+      }));
+    }
+  }, [preselectedVehicleId]);
 
   const isHourly = formData.trip_type === 'hourly';
 

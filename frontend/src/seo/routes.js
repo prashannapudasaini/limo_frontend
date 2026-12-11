@@ -2,7 +2,7 @@
 // and by scripts/seo-shells.mjs, which writes a static HTML shell per route after
 // the build so crawlers and link previews see real titles and copy without JS.
 export const SITE_NAME = 'Everest Executive Limo LLC';
-export const DEFAULT_IMAGE = '/images/custom/fleet-suv.webp';
+export const DEFAULT_IMAGE = '/images/custom/navigator-exterior.webp';
 
 export const ROUTES = {
   '/': {
@@ -44,6 +44,22 @@ export const ROUTES = {
     h1: 'Luxury Vehicles for Every Trip',
     body:
       'A black 2025 Lincoln Navigator L for up to six passengers and a Cadillac Escalade stretch limousine for up to eight, driven by a professional chauffeur.',
+  },
+  '/fleet/navigator': {
+    title: '2025 Lincoln Navigator L | Black Luxury SUV | Everest Executive Limo',
+    description:
+      'Reserve our black 2025 Lincoln Navigator L in Hershey, Harrisburg, Lancaster & Lebanon, PA. Up to 6 passengers, $125/hr with 3-hour minimum.',
+    h1: '2025 Lincoln Navigator L — Black Luxury SUV',
+    body:
+      'Spacious. Stylish. Versatile. Book our black 2025 Lincoln Navigator L for airport transfers, business travel, and long-distance trips across PA, NY, NJ, MD and DC.',
+  },
+  '/fleet/escalade-stretch': {
+    title: 'Cadillac Escalade Stretch Limousine | Weddings & Events | Everest',
+    description:
+      'Book our black Cadillac Escalade stretch limousine for up to 8 passengers for weddings, proms, and galas across Central Pennsylvania.',
+    h1: 'Cadillac Escalade Stretch Limousine',
+    body:
+      'Elongated black Cadillac Escalade stretch limousine with leather J-lounge cabin seating up to eight guests for weddings and milestone occasions.',
   },
   '/booking': {
     title: 'Book a Luxury SUV Ride in Pennsylvania | Everest Executive Limo',

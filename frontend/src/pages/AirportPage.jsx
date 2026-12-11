@@ -56,7 +56,7 @@ const confirmedAirports = [
     serviceDetails: "Private transfers between Pennsylvania and Newark Liberty along the I-78 corridor.",
     pickupInfo: "Your chauffeur coordinates the exact pickup point with you by phone before arrival.",
     dropoffInfo: "Dropped off at the departures level, with luggage assistance.",
-    image: "/images/custom/fleet-sedan.webp"
+    image: "/images/custom/navigator-highway.webp"
   },
   {
     code: "BWI",
@@ -66,7 +66,7 @@ const confirmedAirports = [
     serviceDetails: "Private transfers between Central Pennsylvania and BWI Thurgood Marshall.",
     pickupInfo: "Your chauffeur coordinates the exact pickup point with you by phone before arrival.",
     dropoffInfo: "Dropped off at the departures level, with luggage assistance.",
-    image: "/images/custom/service-chauffeur.webp"
+    image: "/images/custom/navigator-exterior.webp"
   },
   {
     code: "DCA",
@@ -127,7 +127,7 @@ const AirportPage = () => {
         title="Airport Transfers to MDT, PHL, JFK, LGA, EWR, BWI & DCA."
         subtitle="Private black luxury SUV transportation from Hershey, Harrisburg, Lancaster and Lebanon, booked in advance with clear pricing."
         breadcrumb={[{ name: "Airport Transportation" }]}
-        backgroundImage="/images/custom/fleet-suv.webp"
+        backgroundImage="/images/custom/airport-tarmac.webp"
       />
 
       {/* 2. Introduction */}

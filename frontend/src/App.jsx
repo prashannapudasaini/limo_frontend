@@ -14,6 +14,7 @@ import ServicesPage from './pages/ServicesPage';
 import AirportPage from './pages/AirportPage';
 import ServiceAreasPage from './pages/ServiceAreasPage';
 import VehiclesPage from './pages/VehiclesPage';
+import VehicleDetailPage from './pages/VehicleDetailPage';
 import Seo from './seo/Seo';
 import PassengerRulesPage from './pages/PassengerRulesPage';
 import BookingPage from './pages/BookingPage';
@@ -135,8 +136,10 @@ function App() {
           <Route path="/airport-transportation" element={<AirportPage />} />
           <Route path="/service-areas" element={<ServiceAreasPage />} />
           
-          {/* Canonical Fleet Route */}
+          {/* Canonical Fleet Route & Vehicle Detail Pages */}
           <Route path="/fleet" element={<VehiclesPage />} />
+          <Route path="/fleet/:vehicleId" element={<VehicleDetailPage />} />
+          <Route path="/vehicle/:vehicleId" element={<VehicleDetailPage />} />
           <Route path="/vehicles" element={<Navigate to="/fleet" replace />} />
           
           {/* Canonical Booking Route */}

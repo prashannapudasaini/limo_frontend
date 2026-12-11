@@ -48,7 +48,7 @@ const services = [
     serviceParam: "Private Hourly Chauffeur",
     title: "Private Chauffeur Service",
     icon: Clock,
-    image: "/images/custom/fleet-suv.webp",
+    image: "/images/custom/navigator-cabin.webp",
     description: "Dedicated hourly private chauffeur service at $125/hr (3-hour minimum) in our black 2025 Lincoln Navigator L. Enjoy flexible point-to-point or multi-stop travel tailored to your advance reservation.",
     benefits: [
       "$125/hr rate with a 3-hour minimum reservation",
@@ -63,7 +63,7 @@ const services = [
     serviceParam: "Corporate & Executive Travel",
     title: "Hotel Transfers",
     icon: Building2,
-    image: "/images/custom/fleet-suv.webp",
+    image: "/images/custom/navigator-exterior.webp",
     description: "Seamless door-to-door private SUV transfers connecting premier resorts and hotels in Hershey, Harrisburg, Lancaster, Lebanon, Philadelphia, New York, and Washington D.C.",
     benefits: [
       "Private luxury transfers to Hershey-area hotels, resorts and regional hotels",
@@ -78,7 +78,7 @@ const services = [
     serviceParam: "Special Events Transportation",
     title: "Weddings",
     icon: Heart,
-    image: "/images/custom/service-events.webp",
+    image: "/images/custom/escalade-stretch-exterior.webp",
     description: "Elegant wedding transportation for the couple, bridal party and family. Choose our black 2025 Lincoln Navigator L for up to six guests, or our Cadillac Escalade stretch limousine for up to eight.",
     benefits: [
       "Spacious black 2025 Lincoln Navigator L seating up to 6 guests",
@@ -93,7 +93,7 @@ const services = [
     serviceParam: "Special Events Transportation",
     title: "Special Events & Galas",
     icon: Award,
-    image: "/images/custom/service-events.webp",
+    image: "/images/custom/escalade-stretch-cabin.webp",
     description: "Arrive in comfort and style for galas, concerts, sporting events, and milestone evenings across Central Pennsylvania, Philadelphia, New York, New Jersey, and D.C.",
     benefits: [
       "Private group comfort for up to 6 passengers in our 2025 Lincoln Navigator L",
@@ -108,7 +108,7 @@ const services = [
     serviceParam: "Corporate & Executive Travel",
     title: "Long-Distance Travel",
     icon: Compass,
-    image: "/images/custom/fleet-suv.webp",
+    image: "/images/custom/navigator-highway.webp",
     description: "Private long-distance ground transportation between Pennsylvania (Hershey, Harrisburg, Lancaster, Lebanon) and New York, New Jersey, Maryland, and Washington D.C.",
     benefits: [
       "Direct city-to-city travel across PA, NY, NJ, MD, and Washington D.C.",
@@ -168,7 +168,7 @@ const ServicesPage = () => {
         title="Private Luxury SUV Transportation."
         subtitle="Serving Hershey, Harrisburg, Lancaster, Lebanon, and connecting Pennsylvania with New York, New Jersey, Maryland, and Washington D.C. in our black 2025 Lincoln Navigator L."
         breadcrumb={[{ name: "Services" }]}
-        backgroundImage="/images/custom/fleet-suv.webp"
+        backgroundImage="/images/custom/navigator-highway.webp"
       />
 
       {/* 2. Corporate Transportation Section */}
